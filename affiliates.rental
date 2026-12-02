@@ -4,28 +4,6 @@
       <!-- page and other top info -->
       <div class="page_top_info" id="page_top_info"></div>
 
-      <style>
-        .authorized.nightmode .container-fluid .card {
-    background-color: #10271b !important;
-    border: 1px solid #295238;
-    color: #effaf1;
-}
-        @media (max-width: 450px) {
-          .secction-afiliates #affiliates .sm_aff_item {
-            display: flex;
-            gap: 10px;
-          }
-          .secction-afiliates .sm_content {
-            font-size: 12px;
-          }
-          .secction-afiliates #affiliates .affiliate_wrap {
-            display: grid;
-            grid-template-columns: repeat(1, 1fr);
-            gap: 20px;
-          }
-        }
-      </style>
-
       <section class="secction-afiliates">
         <div id="affiliates">
           <div class="container-fluid">

@@ -1,17 +1,5 @@
 <div class="main_container header_toggling" id="main_container">
     <div class="sidebar">
-      <style>
-        li {
-          list-style: none !important;
-        }
-        .sidebar_menu .nav-item.active .menu_item {
-          background: var(--brand-gradient-deep);
-          background: var(--brand-gradient-contrast-fallback);
-          background: var(--brand-gradient-contrast);
-          box-shadow: 0 8px 22px rgba(0, 40, 17, 0.35);
-          border: 2px solid #9ce823;
-        }
-      </style>
       <button class="btn_nav_close" onclick="toggleSidebar()">
         <i class="far fa-times-circle"></i>
       </button>

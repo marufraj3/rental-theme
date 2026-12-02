@@ -1,18 +1,3 @@
-<style>
-  .unauthorized .card.card_v2 {
-    margin-top: 0px !important;
-}
-  .nightmode .mon h4{
-  color: white !important;
-  }
-  .mon{
-  padding: 10px 0px 0px 10px;
-    font-size: 10px;
-  }
-  .mon h4{
-  font-size: 20px !important;
-  }
-</style>
 <div class="main_container" id="main_container">
      <div class="content_area ">
           <div class="content">
