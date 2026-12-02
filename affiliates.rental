@@ -6,8 +6,9 @@
 
       <style>
         .authorized.nightmode .container-fluid .card {
-    background-color: rgb(0 0 0) !important;
-    color: white;
+    background-color: #10271b !important;
+    border: 1px solid #295238;
+    color: #effaf1;
 }
         @media (max-width: 450px) {
           .secction-afiliates #affiliates .sm_aff_item {

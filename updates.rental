@@ -8,32 +8,32 @@
       border-radius: 10px ;
     }
      .update.decreased {
-      background: orange !important;
-      color:#fff;
+      background: #d99600 !important;
+      color:#1c1600;
     }
      .update.increased {
-    background: blue !important;
+    background: #1f8120 !important;
       color: #fff;
     }
      .update.enabled {
-      background: green !important;
+      background: #1f8120 !important;
       color: #fff;
     }
      .update.disabled {
-      background: black !important;
+      background: #294632 !important;
       color: #fff;
     }
      .update.min {
       background: #f3b82d !important;
-      color: #100223;
+      color: #0b1f14;
     }
      .update.name {
-      background: #ff5287 !important;
+      background: #087825 !important;
       color: #fff;
     }
      .update.max {
-      background: #ff5568 !important;
-      color: #fff;
+      background: #5fbd1d !important;
+      color: #08270f;
     }
     
      .col-md-12{

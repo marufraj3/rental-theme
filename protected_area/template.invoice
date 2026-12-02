@@ -12,16 +12,16 @@
 		<style>
 		body{
     margin-top:20px;
-    color: #484b51;
+    color: #233b2a;
 }
 .text-secondary-d1 {
-    color: #728299!important;
+    color: #5c7364!important;
 }
 .page-header {
     margin: 0 0 1rem;
     padding-bottom: 1rem;
     padding-top: .5rem;
-    border-bottom: 1px dotted #e2e2e2;
+    border-bottom: 1px dotted #cfe3d3;
     display: -ms-flexbox;
     display: flex;
     -ms-flex-pack: justify;
@@ -36,7 +36,7 @@
     font-weight: 300;
 }
 .brc-default-l1 {
-    border-color: #dce9f0!important;
+    border-color: #d7e9dc!important;
 }
 
 .ml-n1, .mx-n1 {
@@ -57,11 +57,11 @@ hr {
 }
 
 .text-grey-m2 {
-    color: #888a8d!important;
+    color: #6c8974!important;
 }
 
 .text-success-m2 {
-    color: #86bd68!important;
+    color: #5fbd1d!important;
 }
 
 .font-bolder, .text-600 {
@@ -72,7 +72,7 @@ hr {
     font-size: 110%!important;
 }
 .text-blue {
-    color: #478fcc!important;
+    color: #087825!important;
 }
 .pb-25, .py-25 {
     padding-bottom: .75rem!important;
@@ -82,10 +82,12 @@ hr {
     padding-top: .75rem!important;
 }
 .bgc-default-tp1 {
-    background-color: rgba(121,169,197,.92)!important;
+    background: var(--brand-gradient-deep) !important;
+    background: var(--brand-gradient-contrast-fallback) !important;
+    background: var(--brand-gradient-contrast) !important;
 }
 .bgc-default-l4, .bgc-h-default-l4:hover {
-    background-color: #f3f8fa!important;
+    background-color: #e8f3ea!important;
 }
 .page-header .page-tools {
     -ms-flex-item-align: end;
@@ -93,9 +95,9 @@ hr {
 }
 
 .btn-light {
-    color: #757984;
-    background-color: #f5f6f9;
-    border-color: #dddfe4;
+    color: #52705c;
+    background-color: #f0f7f1;
+    border-color: #d5e4d8;
 }
 .w-2 {
     width: 1rem;
@@ -105,14 +107,14 @@ hr {
     font-size: 120%!important;
 }
 .text-primary-m1 {
-    color: #4087d4!important;
+    color: #087825!important;
 }
 
 .text-danger-m1 {
     color: #dd4949!important;
 }
 .text-blue-m2 {
-    color: #68a3d5!important;
+    color: #40a61e!important;
 }
 .text-150 {
     font-size: 150%!important;
@@ -121,7 +123,20 @@ hr {
     font-size: 60%!important;
 }
 .text-grey-m1 {
-    color: #7b7d81!important;
+    color: #52705c!important;
+}
+.text-blue-d2,
+.text-primary-m1 {
+    color: #087825!important;
+}
+.text-secondary-d1,
+.text-secondary-d2,
+.text-secondary-d3,
+.text-secondary-m1 {
+    color: #52705c!important;
+}
+.text-success-d3 {
+    color: #238e22!important;
 }
 .align-bottom {
     vertical-align: bottom!important;

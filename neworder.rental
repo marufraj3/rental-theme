@@ -10,23 +10,26 @@
     font-weight: normal !important;
 }
       a{
-     color: black;
+     color: #087825;
       }
       .coli{
-      background: #E9F2FC;
+      background: #e8f3ea;
+      border: 1px solid #d4e7d7;
     border-radius: 10px;
       }
       .card{
       border: 0px solid !important;
       }
       .nightmode a{
-      color: #007bff;
+      color: #40a61e;
       }
      .nightmode .announcement_inner .left_ann p{
       color: white;
       }
       .nightmode .btn_announcement{
-      background: #0F172A;
+      background: #10271b;
+      border: 1px solid #295238;
+      color: #effaf1;
       }
       @media only screen and (max-width: 550px) {
     .announcement_inner {
@@ -89,7 +92,9 @@
 }
 .btn_announcement {
     border-radius: 10px;
-    background: #F0ECFC;
+    background: #e8f3ea;
+    border: 1px solid #d4e7d7;
+    color: #087825;
     font-size: 12px;
     font-family: var(--font-text);
     font-weight: 600;
@@ -107,14 +112,16 @@
     }
 }
       .nightmode .border-solid{
-      background: #0F172A;
+      background: #10271b;
+      border: 1px solid #295238;
       color: white;
       }
       .border-solid {
-   border: 0px solid #ddd;
+   border: 1px solid #d4e7d7;
+    border-radius: 8px;
     height: 25px;
     padding-left: 5px;
-    background: #E9F2FC;
+    background: #e8f3ea;
 }
       .fab{
       font-size: 20px;
@@ -134,7 +141,8 @@
     }
 }
       li.selected {
-            background-color: #00a0ff; /* সিলেক্ট হলে ব্যাকগ্রাউন্ড কালার */
+            background: var(--brand-gradient-deep); /* সিলেক্ট হলে ব্যাকগ্রাউন্ড কালার */
+            background: var(--brand-gradient-contrast);
             color: white; /* সিলেক্ট হলে টেক্সট কালার */
         }
     .fuk{
@@ -142,14 +150,14 @@
       }
       a.forget-pass, .form-group {
     font-size: 15px;
-    color: #000000 !important;
+    color: #173522 !important;
 }
       .nightmode marquee{
       color: white;
       
       }
       .currency-name-span{
-      color: black;
+      color: #087825;
       }
       .nightmode span{
       color: white;
@@ -180,9 +188,11 @@
    flex-direction: row;
    align-items: center;
    gap: 5px;
-   background: white;
-  padding: 5px;
+   background: #ffffff;
+   padding: 5px;
+   border: 1px solid #deeadf;
    border-radius: 10px;
+   box-shadow: 0 8px 22px rgba(0, 101, 40, 0.08);
 
 }
 
@@ -203,8 +213,8 @@
 }
 
 .nightmode .user_statistic_wraper .statistic__item{
-   background: #182741;
-   
+   background: #10271b;
+   border: 1px solid #295238;
    box-shadow: none;
 }
 .nightmode .statistic__item .user__data h4,
@@ -254,14 +264,16 @@
    }
 
  .nightmode  #category_filter .stats-wrap {
-background-color: #3d8dff;
+background: #10271b;
+border: 1px solid #295238;
 
 }
 #category_filter .stats-wrap {
-background-color: #ffff;
+background-color: #ffffff;
+border: 1px solid #deeadf;
 border-radius: 12px;
 padding: 20px 15px;
-box-shadow: 0 7px 26px 0 rgb(201 195 195 / 78%);
+box-shadow: 0 10px 26px rgba(0, 101, 40, 0.12);
 margin-bottom: 0px;
 margin-top: 20px;
 }
@@ -276,8 +288,9 @@ justify-content: center;
 align-items: center;
 width: 40px;
 height: 40px;
-background-color:#3d8dff ;
-color: #ffff;
+background: var(--brand-gradient-deep);
+background: var(--brand-gradient-contrast);
+color: #ffffff;
 border-radius: 50%;
 font-size: 20px;
 }
@@ -288,10 +301,10 @@ color: #fff;
 margin-bottom: 0;
 }
 .stats-txt{
-color: #3d8dff;
+color: #087825;
 }
 .stats-title{
-color: #3d8dff;
+color: #087825;
 }
 .nightmode .stats-title {
 font-size: 30px;
@@ -323,7 +336,7 @@ width: 50px;
    }
    .news-wrapper-023904 .news-wrap::before {
      content: "";
-     background: #bebebe;
+     background: #9fbfaa;
      height: 100%;
      width: 1px;
      display: block;
@@ -341,32 +354,33 @@ width: 50px;
      height: 16px;
      display: block;
      background-color: #ffffff;
-     border: 5px solid #3d8dff;
+     border: 5px solid #40a61e;
      border-radius: 500px;
      position: absolute;
      left: 8px;
      top: 0;
    }
    .news-wrapper-023904 #myTabs li a {
-     border: 2px solid #3d8dff;
+     border: 2px solid #40a61e;
+     color: #087825;
      padding: 10px 10px;
    }
    .news-wrapper-023904 .news-wrapper-023904 .date {
      position: relative;
      font-size: 12px;
-     color: #3d8dff;
+     color: #087825;
      margin: 0;
    }
    .news-wrapper-023904 .date::before {
      content: "\f073";
      font-family: "Font Awesome 5 Pro";
      font-weight: 900;
-     color: #3d8dff;
+     color: #087825;
    }
    .news-wrapper-023904 .news-desc p {
      font-size: 14px;
      display: block;
-     color: #2d2b32;
+     color: #173522;
      font-weight: 400;
    }
    .nightmode        .news-wrapper-023904 .news-desc p{
@@ -477,7 +491,7 @@ width: 50px;
                                 <h4>Announcement</h4>
                                 <p class="mb-0">
                                   Join our <a href="https://t.me/mabdsmmm" target="_blank" style="
-    color: #007bff;
+    color: #40a61e;
    
 ">Telegram Channel</a> to
                                     get all updates.
@@ -579,13 +593,13 @@ width: 50px;
   margin: 0 auto;
   max-width: 700px;
   padding: 15px 50px 15px 20px;
-  background: radial-gradient(circle 248px at center, #00a0ff 0%, #00a0ff 47%, #00a0ff 100%);
+  background: radial-gradient(circle 248px at center, #5fbd1d 0%, #5fbd1d 47%, #5fbd1d 100%);
   color: white;
   font-weight: 600;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   font-size: 14px;
   border-radius: 6px;
-  box-shadow: 0 6px 16px rgba(255, 75, 43, 0.5);
+  box-shadow: 0 6px 16px rgba(0, 101, 40, 0.35);
   text-align: center;
   user-select: none;
   cursor: default;
@@ -600,14 +614,14 @@ width: 50px;
   <span>𝐘𝐨𝐮𝐫 𝐁𝐚𝐥𝐚𝐧𝐜𝐞 𝐈𝐬 𝐑𝐮𝐧𝐧𝐢𝐧𝐠 𝐋𝐨𝐰!</span>
   <a href="/addfunds" target="_blank" 
      style="
-       background: #FFF8E1;
+       background: #eff8f0;
        padding: 6px 16px;
        border-radius: 6px;
-       border: 2px solid #d94f4f;
+       border: 2px solid #087825;
        font-weight: 700;
        color: black;
        text-decoration: none;
-       box-shadow: 0 4px 8px rgba(238, 9, 121, 0.6);
+       box-shadow: 0 4px 8px rgba(0, 101, 40, 0.25);
        font-size: 14px;
        letter-spacing: 0.05em;
        user-select: none;
@@ -630,7 +644,7 @@ width: 50px;
         padding: 4px 8px;
         transition: color 0.3s ease;
       "
-      onmouseover="this.style.color='#ffd6d6';"
+      onmouseover="this.style.color='#dff0e2';"
       onmouseout="this.style.color='rgba(255, 255, 255, 0.9)';">×</span>
 </div>
         <!-- New Orders Part -->
@@ -929,7 +943,7 @@ width: 50px;
                      <div class="fuk">
                     <div class="position-relative">
                      
-<h3 class="text-center"><span style="text-align: CENTER"><span style="font-size: 21px"><span style=""><u style="text-decoration: underline"><strong style="font-weight: bold;color: red;">Please Follow</strong></u></span></span></span></h3>
+<h3 class="text-center"><span style="text-align: CENTER"><span style="font-size: 21px"><span style=""><u style="text-decoration: underline"><strong style="font-weight: bold;color: #7b4b00;">Please Follow</strong></u></span></span></span></h3>
 <h3 class="text-center"></h3>
 <p class="text-center"><span style="color: var(--color-id-502)"><span style="font-size: 13px"><span style="text-align: CENTER"><strong style="font-weight: bold">No Refill : There Is No Guarantee in any Case</strong></span></span></span></p>
 <p class="text-center"><span style="font-size: 14px"><span style="text-align: CENTER"><span style="">Refill : If Drop You Will Get Back</span></span></span></p>
@@ -940,13 +954,13 @@ width: 50px;
 <p class="text-center"></p>
 <p class="text-center"><span style="font-size: 14px"><span style="text-align: CENTER"><span style="color: var(--color-id-425)">⚠️ If You Order Wrong Link You Will Not Get Refill/Refund</span></span></span></p>
 <p class="text-center"></p>
-<p class="text-center"><span style="font-size: 14px"><span style="text-align: CENTER"><span style="color: red;">Place Your Order Quantity This Way:</span></span></span></p>
+<p class="text-center"><span style="font-size: 14px"><span style="text-align: CENTER"><span style="color: #7b4b00;">Place Your Order Quantity This Way:</span></span></span></p>
 <p class="text-center"><span style="font-size: 14px"><span style="text-align: CENTER"><span style="color: var(--color-id-425)">100, 200, 300, 500,10000</span></span></span></p>
 <p class="text-center"><span style="font-size: 14px"><span style="text-align: CENTER"><span style="color: var(--color-id-425)">Don't Place Your Order Quantity This Way:</span></span></span></p>
 <p class="text-center"><span style="font-size: 14px"><span style="text-align: CENTER"><span style="color: var(--color-id-425)">55, 61, 77,122, 788 , 1023, 5079</span></span></span></p>
                               </div>
            <div class="new-order__content-text">
-                          <p class="text-center"><span style="font-size: 16px"><span style="text-align: CENTER"><span style="color: #efa20f;"><strong style="font-weight: bold">Use 100% Non Drop &amp; Lifetime Garanteed service. &nbsp;For Best suppprt</strong></span></span></span></p>
+                          <p class="text-center"><span style="font-size: 16px"><span style="text-align: CENTER"><span style="color: #087825;"><strong style="font-weight: bold">Use 100% Non Drop &amp; Lifetime Garanteed service. &nbsp;For Best suppprt</strong></span></span></span></p>
                       </div></div> </div>
                     <div><br>
 

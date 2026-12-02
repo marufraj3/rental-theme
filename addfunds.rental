@@ -16,15 +16,18 @@
         }
    a.forget-pass, .form-group {
     font-size: 15px;
-    color: #000000 !important;
+    color: #173522 !important;
 }
    .border-solid {
-   border: 0px solid; 
-    background: #E9F2FC;
+   border: 1px solid #d4e7d7;
+    border-radius: 10px;
+    background: #e8f3ea;
     padding: 7px;
 }
    .nightmode .border-solid{
-   background: #0F172A;
+   background: #10271b;
+   border: 1px solid #295238;
+   border-radius: 10px;
    color: white !important;
    }
     </style>
