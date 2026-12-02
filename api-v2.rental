@@ -1,0 +1,593 @@
+<div class="main_container" id="main_container">
+  <div class="content_area">
+    <div class="content">
+      <!-- page and other top info -->
+      <div class="page_top_info" id="page_top_info"></div>
+       <section class="api-section">
+         <section id="api">
+           <div class="container-fluid">
+             <div class="row">
+               <div class="col-md-12">
+                 <div class="card card_v2 mb-4">
+                   <div class="card-body">
+                     <div id="def_side_title">
+                       <div class="icon">
+                         <i class="far fa-code"></i>
+                       </div>
+                       <div class="name">Api Documentations</div>
+                     </div>
+                     <table class="table table-bordered">
+                        <tbody>
+                             <tr>
+                                  <td class="width-40">HTTP Method</td>
+                                  <td>POST</td>
+                             </tr>
+                             <tr>
+                                  <td>API URL</td>
+                                  <td>
+                                       <strong>[panel.url]/[api-docs.api-url]</strong>
+                                  </td>
+                             </tr>
+                   
+                             <tr>
+                                  <td>API KEY</td>
+                                  <td><strong>[user.api_key]</strong></td>
+                             </tr>
+                             
+                             <tr>
+                                  <td>Response format</td>
+                                  <td>JSON</td>
+                             </tr>
+                        </tbody>
+              </table>
+                   </div>
+                 </div>
+                 <div class="card card_v2">
+                   <div class="card-body">
+                     <div id="def_side_title">
+                       <div class="icon">
+                         <i class="far fa-code"></i>
+                       </div>
+                       <div class="name">Service list</div>
+                     </div>
+                    
+    
+                     <table class="table table-bordered">
+                        <thead>
+                             <tr>
+                                  <th class="width-40">Parameters</th>
+                                  <th>Description</th>
+                             </tr>
+                        </thead>
+                        <tbody>
+                             <tr>
+                                  <td>[api-docs.key]</td>
+                                  <td>Your API key</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.action]</td>
+                                  <td>services</td>
+                             </tr>
+                        </tbody>
+                   </table>
+                     <p><strong>Example response</strong></p>
+                     <pre>[api-docs.services.success]</pre>
+                     <div id="def_side_title">
+                       <div class="icon">
+                         <i class="far fa-code"></i>
+                       </div>
+                       <div class="name">Add order</div>
+                     </div>
+                     <p>
+                   </p>
+                   <form class="form-inline">
+                        <div class="form-group">
+                             <select class="form-control input-sm" id="service_type">
+                                  <option value="0" selected="selected">Default</option>
+                             </select>
+                        </div>
+                   </form>
+                   <p></p>
+                     <div id="type_0" style="">
+                       <table class="table table-bordered">
+                         <thead>
+                           <tr>
+                             <th class="width-40">Parameters</th>
+                             <th>Description</th>
+                           </tr>
+                         </thead>
+                         <tbody>
+                             <tr>
+                                  <td>[api-docs.key]</td>
+                                  <td>Your API key</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.action]</td>
+                                  <td>add</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.service]</td>
+                                  <td>Service ID</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.url]</td>
+                                  <td>Link to page</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.quantity]</td>
+                                  <td>Needed quantity</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.comments]</td>
+                                  <td>Comments list (encoded)</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.runs]</td>
+                                  <td>Runs to deliver</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.interval]</td>
+                                  <td>Interval in minutes</td>
+                             </tr>
+                             
+                        </tbody>
+                       </table>
+                     </div>
+                     <div id="type_10" style="display: none">
+                       <table class="table table-bordered">
+                         <thead>
+                           <tr>
+                             <th class="width-40">Parameters</th>
+                             <th>Description</th>
+                           </tr>
+                         </thead>
+                         <tbody>
+                             <tr>
+                                  <td>[api-docs.key]</td>
+                                  <td>Your API key</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.action]</td>
+                                  <td>services</td>
+                             </tr>
+                        </tbody>
+                       </table>
+                     </div>
+                     <div id="type_2" style="display: none">
+                       <table class="table table-bordered">
+                         <thead>
+                           <tr>
+                             <th class="width-40">Parameters</th>
+                             <th>Description</th>
+                           </tr>
+                         </thead>
+                         <tbody>
+                             <tr>
+                                  <td>[api-docs.key]</td>
+                                  <td>Your API key</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.action]</td>
+                                  <td>status</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.status.order]</td>
+                                  <td>Order ID</td>
+                             </tr>
+                        </tbody>
+                       </table>
+                     </div>
+                     <div id="type_3" style="display: none">
+                       <table class="table table-bordered">
+                         <thead>
+                           <tr>
+                             <th class="width-40">Parameters</th>
+                             <th>Description</th>
+                           </tr>
+                         </thead>
+                         <tbody>
+                             <tr>
+                                  <td>[api-docs.key]</td>
+                                  <td>Your API key</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.action]</td>
+                                  <td>status</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.status.order]</td>
+                                  <td>Order ID</td>
+                             </tr>
+                        </tbody>
+                       </table>
+                     </div>
+                     <div id="type_4" style="display: none">
+                       <table class="table table-bordered">
+                         <thead>
+                           <tr>
+                             <th class="width-40">Parameters</th>
+                             <th>Description</th>
+                           </tr>
+                         </thead>
+                         <tbody>
+                             <tr>
+                                  <td>[api-docs.key]</td>
+                                  <td>Your API key</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.action]</td>
+                                  <td>status</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.status.order]</td>
+                                  <td>Order ID</td>
+                             </tr>
+                        </tbody>
+                       </table>
+                     </div>
+                     <div id="type_6" style="display: none">
+                       <table class="table table-bordered">
+                         <thead>
+                           <tr>
+                             <th class="width-40">Parameters</th>
+                             <th>Description</th>
+                           </tr>
+                         </thead>
+                         <tbody>
+                             <tr>
+                                  <td>[api-docs.key]</td>
+                                  <td>Your API key</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.action]</td>
+                                  <td>status</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.status.order]</td>
+                                  <td>Order ID</td>
+                             </tr>
+                        </tbody>
+                       </table>
+                     </div>
+                     <div id="type_7" style="display: none">
+                       <table class="table table-bordered">
+                         <thead>
+                           <tr>
+                             <th class="width-40">Parameters</th>
+                             <th>Description</th>
+                           </tr>
+                         </thead>
+                         <tbody>
+                             <tr>
+                                  <td>[api-docs.key]</td>
+                                  <td>Your API key</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.action]</td>
+                                  <td>status</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.status.order]</td>
+                                  <td>Order ID</td>
+                             </tr>
+                        </tbody>
+                       </table>
+                     </div>
+                     <div id="type_8" style="display: none">
+                       <table class="table table-bordered">
+                         <thead>
+                           <tr>
+                             <th class="width-40">Parameters</th>
+                             <th>Description</th>
+                           </tr>
+                         </thead>
+                         <tbody>
+                             <tr>
+                                  <td>[api-docs.key]</td>
+                                  <td>Your API key</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.action]</td>
+                                  <td>status</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.status.order]</td>
+                                  <td>Order ID</td>
+                             </tr>
+                        </tbody>
+                       </table>
+                     </div>
+                     <div id="type_100" style="display: none">
+                       <table class="table table-bordered">
+                         <thead>
+                           <tr>
+                             <th class="width-40">Parameters</th>
+                             <th>Description</th>
+                           </tr>
+                         </thead>
+                         <tbody>
+                             <tr>
+                                  <td>[api-docs.key]</td>
+                                  <td>Your API key</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.action]</td>
+                                  <td>status</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.status.order]</td>
+                                  <td>Order ID</td>
+                             </tr>
+                        </tbody>
+                       </table>
+                     </div>
+                     <div id="type_14" style="display: none">
+                       <table class="table table-bordered">
+                         <thead>
+                           <tr>
+                             <th class="width-40">Parameters</th>
+                             <th>Description</th>
+                           </tr>
+                         </thead>
+                         <tbody>
+                             <tr>
+                                  <td>[api-docs.key]</td>
+                                  <td>Your API key</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.action]</td>
+                                  <td>status</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.status.order]</td>
+                                  <td>Order ID</td>
+                             </tr>
+                        </tbody>
+                       </table>
+                     </div>
+                     <div id="type_15" style="display: none">
+                       <table class="table table-bordered">
+                         <thead>
+                           <tr>
+                             <th class="width-40">Parameters</th>
+                             <th>Description</th>
+                           </tr>
+                         </thead>
+                         <tbody>
+                             <tr>
+                                  <td>[api-docs.key]</td>
+                                  <td>Your API key</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.action]</td>
+                                  <td>status</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.status.order]</td>
+                                  <td>Order ID</td>
+                             </tr>
+                        </tbody>
+                       </table>
+                     </div>
+                     <div id="type_17" style="display: none">
+                       <table class="table table-bordered">
+                         <thead>
+                           <tr>
+                             <th class="width-40">Parameters</th>
+                             <th>Description</th>
+                           </tr>
+                         </thead>
+                         <tbody>
+                             <tr>
+                                  <td>[api-docs.key]</td>
+                                  <td>Your API key</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.action]</td>
+                                  <td>status</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.status.order]</td>
+                                  <td>Order ID</td>
+                             </tr>
+                        </tbody>
+                       </table>
+                     </div>
+                     <div id="type_20" style="display: none">
+                       <table class="table table-bordered">
+                         <thead>
+                           <tr>
+                             <th class="width-40">Parameters</th>
+                             <th>Description</th>
+                           </tr>
+                         </thead>
+                         <tbody>
+                             <tr>
+                                  <td>[api-docs.key]</td>
+                                  <td>Your API key</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.action]</td>
+                                  <td>status</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.status.order]</td>
+                                  <td>Order ID</td>
+                             </tr>
+                        </tbody>
+                       </table>
+                     </div>
+                     <p><strong>Example response</strong></p>
+                     <pre>[api-docs.status.success]</pre>
+                     <div id="def_side_title">
+                       <div class="icon">
+                         <i class="far fa-code"></i>
+                       </div>
+                       <div class="name">Order status</div>
+                     </div>
+                     <table class="table table-bordered">
+                       <thead>
+                         <tr>
+                           <th class="width-40">Parameters</th>
+                           <th>Description</th>
+                         </tr>
+                       </thead>
+                       <tbody>
+                         <tr>
+                           <td>key</td>
+                           <td>Your API key</td>
+                         </tr>
+                         <tr>
+                           <td>action</td>
+                           <td>status</td>
+                         </tr>
+                         <tr>
+                           <td>order</td>
+                           <td>Order ID</td>
+                         </tr>
+                       </tbody>
+                     </table>
+                     <p><strong>Example response</strong></p>
+                     <pre>[api-docs.mass-status.success]</pre>
+                     <div id="def_side_title">
+                       <div class="icon">
+                         <i class="far fa-code"></i>
+                       </div>
+                       <div class="name">Multiple orders status</div>
+                     </div>
+                     <table class="table table-bordered">
+                        <thead>
+                             <tr>
+                                  <th class="width-40">Parameters</th>
+                                  <th>Description</th>
+                             </tr>
+                        </thead>
+                        <tbody>
+                             <tr>
+                                  <td>[api-docs.key]</td>
+                                  <td>Your API key</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.action]</td>
+                                  <td>[api-docs.mass-status.action]</td>
+                             </tr>
+                             <tr>
+                                  <td>[api-docs.mass-status.orders]</td>
+                                  <td>Order IDs separated by comma(100 orders at once)</td>
+                             </tr>
+                        </tbody>
+                   </table>
+                     <p><strong>Example response</strong></p>
+                     <pre>[api-docs.mass-status.success]</pre>
+                     <div id="def_side_title">
+                       <div class="icon">
+                         <i class="far fa-code"></i>
+                       </div>
+                       <div class="name">Create refill</div>
+                     </div>
+                     <table class="table table-bordered">
+                       <thead>
+                         <tr>
+                           <th class="width-40">Parameters</th>
+                           <th>Description</th>
+                         </tr>
+                       </thead>
+                       <tbody>
+                         <tr>
+                           <td>key</td>
+                           <td>Your API key</td>
+                         </tr>
+                         <tr>
+                           <td>action</td>
+                           <td>refill</td>
+                         </tr>
+                         <tr>
+                           <td>order</td>
+                           <td>Order ID</td>
+                         </tr>
+                       </tbody>
+                     </table>
+                     <p><strong>Example response</strong></p>
+                     <pre>
+               {
+                    "refill": "1"
+                }
+                            </pre
+                     >
+                     <div id="def_side_title">
+                       <div class="icon">
+                         <i class="far fa-code"></i>
+                       </div>
+                       <div class="name">Get refill status</div>
+                     </div>
+                     <table class="table table-bordered">
+                       <thead>
+                         <tr>
+                           <th class="width-40">Parameters</th>
+                           <th>Description</th>
+                         </tr>
+                       </thead>
+                       <tbody>
+                         <tr>
+                           <td>key</td>
+                           <td>Your API key</td>
+                         </tr>
+                         <tr>
+                           <td>action</td>
+                           <td>refill_status</td>
+                         </tr>
+                         <tr>
+                           <td>refill</td>
+                           <td>Refill ID</td>
+                         </tr>
+                       </tbody>
+                     </table>
+                     <p><strong>Example response</strong></p>
+                     <pre>
+               {
+                    "status": "Completed"
+                }
+                            </pre
+                     >
+                     <div id="def_side_title">
+                       <div class="icon">
+                         <i class="far fa-code"></i>
+                       </div>
+                       <div class="name">User balance</div>
+                     </div>
+                     <table class="table table-bordered">
+                       <thead>
+                         <tr>
+                           <th class="width-40">Parameters</th>
+                           <th>Description</th>
+                         </tr>
+                       </thead>
+                       <tbody>
+                         <tr>
+                           <td>key</td>
+                           <td>Your API key</td>
+                         </tr>
+                         <tr>
+                           <td>action</td>
+                           <td>balance</td>
+                         </tr>
+                       </tbody>
+                     </table>
+                     <p><strong>Example response</strong></p>
+                     <pre>
+               {
+                    "balance": "100.84292",
+                    "currency": "USD"
+                }
+                            </pre
+                     >
+                   </div>
+                 </div>
+               </div>
+             </div>
+           </div>
+         </section>
+       </section>
+     </div>
+   </div>
+  </div>

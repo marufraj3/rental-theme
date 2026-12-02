@@ -1,0 +1,37 @@
+<div class="main_container" id="main_container">
+    <div class="content_area">
+        <div class="content">
+            <!-- page and other top info -->
+            <div class="page_top_info" id="page_top_info"></div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card_v2">
+                        <div class="card-body">
+
+                            <div id="order-page" class="">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>[payments.table.id]</th>
+                                            <th>Payment Name</th>
+                                            <th>[payments.table.old_payments]</th>
+                                            <th>[panel.currency.symbol] [payments.table.amount]</th>
+                                            <th>[payments.table.Date]</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        [template.payments.table.items]
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <ul class="pagination">
+                                [template.pages.pagination.items]
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

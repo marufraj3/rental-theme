@@ -1,0 +1,203 @@
+<div class="main_container header_toggling" id="main_container">
+    <div class="sidebar">
+      <style>
+        li {
+          list-style: none !important;
+        }
+        .sidebar_menu .nav-item.active .menu_item {
+          background: #3d8dff;
+          box-shadow: 0 5px 10px rgb(0 0 0 / 77%);
+          border: 2px solid #3d8dff;
+        }
+      </style>
+      <button class="btn_nav_close" onclick="toggleSidebar()">
+        <i class="far fa-times-circle"></i>
+      </button>
+      <div class="sidebar_top">
+        <div class="logo">[panel.panel_icon]</div>
+        <div class="user_data">
+          <div
+            class="user_badges"
+            data-bs-toggle="modal"
+            data-bs-target="#GGstaticBackdrop"
+          >
+            <h4>NEW</h4>
+          </div>
+          <div class="total_data">
+            <div class="user_wrap">
+              <div class="v2_avatar">
+                <img
+                  src="https://i.imgur.com/Yj8AYHG.png"
+                  class="img-fluid"
+                  id="avatar1"
+                  alt="domain Avatar"
+                />
+              </div>
+              <div class="user_balance">
+                <a
+                  class="balance"
+                  data-toggle="offcanvas"
+                  href="/addfunds"
+                  role="button"
+                  aria-controls="currencyOffcanvas"
+                >
+                  [panel.currency.symbol] [user.available_funds]</a
+                >
+              </div>
+              <div class="v2_user_info">
+                <h5>[user.username]</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar_bottom">
+        <div class="sidebar_menu">
+          [panel.main_nav_drop_down]
+          <!-- Show More Btn Codes End -->
+        </div>
+      </div>
+    </div>
+    <div class="content_area">
+      <div class="top_header">
+        <div class="top_head_wrap">
+          <div class="item item_icons">
+            <button class="sidebar_menu_icon" onclick="toggleSidebar()">
+              <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo_off_nav">[panel.panel_icon]</div>
+          </div>
+          <div class="item"></div>
+          <div class="item user_settings">
+            <div class="curency" style="margin: auto; padding-top: 15px;">[panel.currency_nav_drop_down]</div>
+  
+            <a href="javascript:void(0)" class="day_night_btn" id="toggle-btn">
+              <span class="active_circle"></span>
+             
+              <span class="day_mode"><i class="fas fa-sun"></i></span>
+  
+              <span class="night_mode"> <i class="fas fa-moon"></i> </span>
+            </a>
+            <div class="dropdown">
+              <button
+                class="btn btn-secondary dropdown-toggle btn_profiles"
+                type="button"
+                id="dropdownMenuButton1"
+                data-toggle="dropdown"
+                aria-expanded="false"
+              >
+                <span class="user_top_avatar">
+                  <img
+                    src="https://i.imgur.com/Yj8AYHG.png"
+                    width="40px"
+                    class="img-fluid"
+                    alt=""
+                    id="avatar2"
+                  />
+                </span>
+              </button>
+              <ul
+                class="dropdown-menu settings_drop"
+                aria-labelledby="dropdownMenuButton1"
+             id="userProMenu" >
+                 <div class="user_hipe" bis_skin_checked="1">
+								 <div class="user_avatar" bis_skin_checked="1">
+									 <img src="https://png.pngtree.com/png-clipart/20230102/original/pngtree-business-man-avatar-png-image_8855195.png" class="hipe_avatar" alt="" >
+								 </div>
+								 <div class="user_infos" bis_skin_checked="1">
+									 <p><a href="/account" class="user_name" bis_skin_checked="1">[user.username]</a></p>
+									 <a href="/addfunds" class="user_balance" bis_skin_checked="1"> [panel.currency.symbol] [user.available_funds]</a>
+								 </div>
+							 </div>
+							 <div class="linesperator" bis_skin_checked="1"></div>
+							 <li>
+								 <a href="/settings" class="user_menu" bis_skin_checked="1"><span class="icon"><i class="fas fa-user-circle"></i></span> Account</a>
+							 </li>
+ 
+							 <li>
+								 <a href="/addfunds" class="user_menu" bis_skin_checked="1">
+									 <span class="icon"><i class="far fa-credit-card"></i></span> Add Fund
+								 </a>
+							 </li>
+ <li>
+								 <a href="/affiliates" class="user_menu" bis_skin_checked="1">
+									 <span class="icon"><i class="fas fa-wifi"></i></span> Affiliates
+								 </a>
+							 </li>
+							 <li>
+								 <a href="/terms" class="user_menu" bis_skin_checked="1">
+									 <span class="icon"><i class="far fa-clipboard"></i></span> Terms &amp; Conditions
+								 </a>
+							 </li>
+							 <div class="linesperator" bis_skin_checked="1"></div>
+							 <li>
+								 <a href="/logout" class="user_menu logout" bis_skin_checked="1">
+									 <span class="icon"><i class="fas fa-sign-out"></i></span> Logout
+								 </a>
+							 </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      function toggleSidebar() {
+        let toggleSidebar = document.querySelectorAll(".main_container");
+      
+        for (const box of toggleSidebar) {
+          box.classList.toggle("toogle_sidebar")
+        }
+      }
+    </script>
+    <script>
+      if(document.querySelector(".authorized")){
+  
+        const toggleBtn = document.getElementById("toggle-btn");
+        const theme = document.body;
+        let darkMode = localStorage.getItem("dark-mode");
+    
+        const enableDarkMode = () => {
+          theme.classList.add("nightmode");
+          theme.classList.remove("lightmode");
+          toggleBtn.classList.remove("dark-mode-toggle");
+          localStorage.setItem("mode", "nightmode");
+        };
+    
+        const disableDarkMode = () => {
+          theme.classList.remove("nightmode");
+          theme.classList.add("lightmode");
+         
+          localStorage.setItem("mode", "disabled");
+        };
+    
+        if (localStorage.getItem("mode") === "nightmode") {
+          enableDarkMode();
+        }
+    
+        toggleBtn.addEventListener("click", (e) => {
+          darkMode = localStorage.getItem("mode"); // update darkMode when clicked
+          if (darkMode === "disabled") {
+            enableDarkMode();
+          } else {
+            disableDarkMode();
+          }
+        });
+      }
+  
+  
+      $(document).ready(function(){
+        if(localStorage.getItem("mode")){
+      darkMode = localStorage.getItem("mode"); // update darkMode when clicked
+          if (darkMode === "disabled") {
+            enableDarkMode();
+          } else {
+            disableDarkMode();
+          }
+    }
+      })
+   
+    
+    </script>
+  </div>
+  

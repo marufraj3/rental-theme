@@ -1,0 +1,146 @@
+<div class="main_container" id="main_container">
+     <div class="content_area">
+      <div class="content">
+
+          <div class="row">
+               <div class="col-md-12">
+                 <div class="card card_v2 mb-5">
+                   <div class="card-body">
+                    [order_history.content.top]	
+                   </div>
+                 </div>
+               </div>
+             </div>
+        <!-- page and other top info -->
+     <div class="page_top_info" id="page_top_info">
+      
+     </div>
+
+   
+        
+             <section id="defOrder">
+                  <div class="container-fluid">
+                    <div class="row">
+                     <div class="col-md-12">
+                     <div class="card card_v2">
+                       <div class="card-body">
+                         <form action="" method="get" id="history-search">
+                           <div class="input-group">
+                             <input name="search" class="form-control" placeholder="Search orders" type="text">
+                             <span class="input-group-btn">
+                             <button type="submit" class="btn btn-default"><i class="fa fa-search" aria-hidden="true"></i></button>
+                             </span>
+                           </div>
+                         </form>
+                       </div>
+                     </div>
+                     </div>
+                      <div class="col-md-12">
+                       
+                        <div class="card card_v2">
+                          <div class="card-body">
+                            <nav
+                              class="nav nav-pills flex-column flex-sm-row gap-2"
+                              id="orders_menu"
+                            >
+                              <a
+                                class="flex-sm-fill text-sm-center nav-link  [order_history.tab.all.active_class]"
+                                href="[order_history.tab.all.url-query]"
+                                ><span class="icon"><i class="fas fa-list"></i></span
+                                >[order_history.tab.all]</a
+                              >
+                              <a
+                                class="flex-sm-fill text-sm-center nav-link [order_history.tab.pending.active_class]"
+                                href="[order_history.tab.pending.url-query]"
+                                ><span class="icon"><i class="far fa-pause-circle"></i></span
+                                >[order_history.tab.pending]</a
+                              >
+                              
+                              <a
+                                class="flex-sm-fill text-sm-center nav-link
+                                [order_history.tab.completed.active_class]"
+                                href="[order_history.tab.completed.url-query]"
+                                ><span class="icon"><i class="fas fa-check-double"></i></span
+                                >[order_history.tab.completed]</a
+                              >
+                              <a
+                                class="flex-sm-fill text-sm-center nav-link
+                                [order_history.tab.partial.active_class]"
+                                href="[order_history.tab.partial.url-query]"
+                                ><span class="icon"><i class="fas fa-check"></i></span
+                                >[order_history.tab.partial]</a
+                              >
+                              <a
+                                class="flex-sm-fill text-sm-center nav-link [order_history.tab.processing.active_class]"
+                                href="[order_history.tab.processing.url-query]"
+                                ><span class="icon"><i class="fas fa-chart-line"></i></span
+                                >[order_history.tab.processing]</a
+                              >
+                              <a
+                                class="flex-sm-fill text-sm-center nav-link [order_history.tab.canceled.active_class]"
+                                href="[order_history.tab.canceled.url-query]"
+                                ><span class="icon"><i class="far fa-times-circle"></i></span
+                                >Canceled</a
+                              >
+                            </nav>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+                <section id="table">
+                  <div class="container-fluid">
+                    <div class="row">
+                      <div class="col-md-12">
+                        <div class="card card_v2">
+                          <div class="card-body">
+                            <div class="responsive-table def_table">
+                              <div class="table-responsive">
+                                <!-- table sections -->
+                                <table class="table order_page" id="service-table">
+                                  <thead>
+                                    <tr>
+                                      <th>[order_history.table.id]</th>
+                                      <th>[order_history.table.Date]</th>
+                                      <th class="width-40">[order_history.table.Link]</th>
+                                      <th>
+                                        [panel.currency.symbol] [order_history.table.Charge]
+                                      </th>
+                                      <th class="nowrap">[order_history.table.start_count]</th>
+                                      <th>[order_history.table.quantity]</th>
+                                      <th>[order_history.table.Service]</th>
+                                      <th>[order_history.table.status]</th>
+                                      <th>[order_history.table.remains]</th>
+                                      <th></th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    [template.tickets.table.items]
+                                  </tbody>
+                                </table>
+                                     <ul class="pagination ">
+                                 [template.pages.pagination.items]
+                            </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <div class="row">
+                    <div class="col-md-12">
+                      <div class="card card_v2 mb-5">
+                        <div class="card-body">
+                         [order_history.content.bottom]
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                
+        </div>
+   </div>
+   </div>

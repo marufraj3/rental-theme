@@ -1,0 +1,7 @@
+<tr>
+														<td >[payment.id]</td>
+    <td> [payments.table.method-name] </td>
+														<td >[payment.old_balance]</td>
+														<td >[payment.amount]</td>
+														<td >[payment.date]</td>
+													</tr>

@@ -1,0 +1,35 @@
+<div class="main_container" id="main_container">
+  <div class="content_area">
+    <div class="content">
+      <!-- page and other top info -->
+      <div class="page_top_info" id="page_top_info"></div>
+
+      <div class="row">
+        <div class="col-lg-8 col-lg-offset-2">
+          <div class="card card_v2">
+            <div class="card-body">
+              <div class="blog-post-wrapper">
+                <h4 class="blog-post-title">[post.title]</h4>
+                <p class="blog-post-image [blog.rendered_class]">
+                  <img
+                    src="[post.image-url]"
+                    alt="[post.title]"
+                    class="img-responsive"
+                  />
+                </p>
+                <div class="blog-post-content">[post.content]</div>
+
+                <hr />
+                <div class="row">
+                  <div class="col-md-12">
+                    <a href="/blog" class="btn btn-primary">[blog.btn-back]</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

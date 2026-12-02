@@ -1,0 +1,117 @@
+<div class="main_container" id="main_container">
+  <style>
+     .table-responsive{
+      min-height: 250px !important;
+    }
+     .update.badge {
+      padding: 10px 20px;
+      border-radius: 10px ;
+    }
+     .update.decreased {
+      background: orange !important;
+      color:#fff;
+    }
+     .update.increased {
+    background: blue !important;
+      color: #fff;
+    }
+     .update.enabled {
+      background: green !important;
+      color: #fff;
+    }
+     .update.disabled {
+      background: black !important;
+      color: #fff;
+    }
+     .update.min {
+      background: #f3b82d !important;
+      color: #100223;
+    }
+     .update.name {
+      background: #ff5287 !important;
+      color: #fff;
+    }
+     .update.max {
+      background: #ff5568 !important;
+      color: #fff;
+    }
+    
+     .col-md-12{
+      width: 100% !important;
+      margin: 0 0 0 0 !important; 
+    }
+      
+     .table > tbody > tr > td::after{
+      display:none;
+    }
+    
+     
+    </style>
+    
+  <div class="content_area">
+   <div class="content">
+     <!-- page and other top info -->
+  <div class="page_top_info" id="page_top_info">
+   
+  </div>
+          <section id="defOrder">
+               <div class="container-fluid">
+                 <div class="row">
+                  <div class="col-md-12">
+                  <div class="card card_v2">
+                    <div class="card-body">
+                      <form action="" method="get" id="history-search">
+                        <div class="input-group">
+                          <input name="search" class="form-control" placeholder="Search orders" type="text">
+                          <span class="input-group-btn">
+														<button type="button" class="btn btn-default btn-cat_filter dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Filter <span class="caret"></span></button>
+														<ul class="dropdown-menu dropdown-menu-right" id="category_ul_div">
+															<li><a  class="dropdown-item" onclick="search_updates_39339('')">All</a></li>
+															<li><a class="dropdown-item"  onclick="search_updates_39339('enabled')">Service Enabled</a></li>
+															<li><a  class="dropdown-item" onclick="search_updates_39339('disabled')">Service Disabled</a></li>
+															<li><a  class="dropdown-item" onclick="search_updates_39339('increased')">Price Increased</a></li>
+															<li><a  class="dropdown-item" onclick="search_updates_39339('decreased')">Price Decreased</a></li>
+														</ul>
+													</span>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                  </div>
+               
+                 </div>
+               </div>
+             </section>
+             <section id="table">
+               <div class="container-fluid">
+                 <div class="row">
+                   <div class="col-md-12">
+                     <div class="card card_v2">
+                       <div class="card-body">
+                         <div class="responsive-table def_table">
+                          <div class="table-responsive">
+                            <table id="table-updates" class="table update-table service-tablwa service-well custom-table ">
+                               <thead>
+                              <tr>
+                                <th class="col-md-1">Service ID</th>
+                                <th class="col-md-6">SERVICE</th>
+                                <th class="col-md-2">DATE</th>
+                                <th class="col-md-3">UPDATE</th>
+                              </tr>
+                              </thead> 
+                              <tbody id="updates_div">
+                              
+                              </tbody> 
+                            </table>
+                         </div>
+                       </div>
+                     </div>
+                   </div>
+                 </div>
+               </div>
+             </section>
+             
+     </div>
+</div>
+
+</div>

@@ -1,0 +1,1034 @@
+<link rel="stylesheet" type="text/css" href="https://cdn.whoispanel.com/landing/11/css/mznflrdgh41pgy5q.css"> 
+<style>
+  .navbar-light .navbar-toggler-icon {
+    background-image: url(https://static.vecteezy.com/system/resources/previews/014/441/438/non_2x/list-icon-3d-design-for-application-and-website-presentation-png.png) !important;
+}
+  @media only screen and (max-width: 992px) {
+    #sex {
+        background-image: linear-gradient(to top, #cd9cf2 0%, #f6f3ff 100%) !important;
+        background-repeat: no-repeat;
+    }
+}
+  .navbar-light .navbar-toggler{
+      background: #5f9bf1;
+  }
+  @media (min-width: 992px) {
+    #sex {
+        background-image: linear-gradient(to top, #cd9cf2 0%, #f6f3ff 100%) !important;
+        background-repeat: no-repeat;
+    }
+}
+  #codecopykorle-tormarechudi{
+  margin-top: -10px;
+  }
+  .col-6 {
+    -ms-flex: 0 0 50%;
+    flex: 0 0 50%;
+    max-width: 50%;
+    font-size: 15px;
+}
+  
+  @media (max-width: 992px) {
+    .unauthorized .navbar-nav a.nav-link.menu_item {
+        display: flex
+;
+        /* justify-content: flex-start; */
+        /* gap: 10px; */
+     
+    }
+}
+  #olo{
+  font-size: 15px;
+  }
+      .navbar-light .navbar-nav .nav-link{
+  height: 40px;
+  }
+  .navbar-light .navbar-toggler {
+    /* color: rgba(0, 0, 0, .5); */
+    /* border-color: rgba(0, 0, 0, .1); */
+    margin-top: -15px;
+}
+	#sex{
+  margin-top: 50px;
+  }
+  .m-l{
+  font-size: 15px;
+  color: #3d8dff;
+  }
+  .navbar-toggler{
+  font-size: 20px;
+  }
+  .don {
+    width: 200px;
+    font-size: 14px;
+    padding: 5px 15px;
+    border-radius: 50px;
+    background: #3d8dff;
+    box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.14);
+    text-align: center;
+    margin-left: 70px;
+    color: white;
+}
+</style>
+<section class="welcome" id="sex">
+         <div class="container">
+            <div class="welcome__inner">
+               <div class="welcome__left">
+                  <h2 class="don"> 🔥No. #1 SMM Panel</h2>
+                  <h1 class="title welcome__title">World's Best Cheap &amp; Easy SMM Panel</h1>
+                  <p class="text welcome__text">
+             <strong>[panel.name]</strong> Panel Is Best & Cheapest SMM Panel. We Provide High Quality Social Media Services For Resellers. Experience the difference with <strong>[panel.name]</strong>. We’re the leading API provider for SMM panels. Join us today and enhance your social media strategy!
+                  </p>
+                  <p class="text">
+                     Join <strong>[panel.name]</strong>, your trusted partner for over 4 years, completed over [panel.last_order_id] order and unlock the potential to grow your business like never before!
+                  </p>
+                 <br>
+                 <form  method="post" action="">
+              [error_message]
+              <div class="form_group mb-2">
+                <div class="form_icon">
+                  <i class="fas fa-user-astronaut"></i>
+                </div>
+                <input
+                  name="username" class="form-control" id="username" type="text" placeholder="[login.form.username]"
+                  />
+              </div>
+              <div class="form_group mb-2">
+                <div class="form_icon">
+                  <i class="fas fa-lock"></i>
+                </div>
+                <input
+                  name="password" class="form-control" id="password" type="password" placeholder="[login.form.password]"
+                  />
+              </div>
+              <div class="form-group">
+                <label for="remember">
+                <input
+                  type="checkbox"
+                  id="remembered" value='1' 
+                  name="remember_me"
+                  checked=""
+                  />
+                [login.form.remember_me_text]
+                </label>
+              </div>
+              [login.form.wrong_enter]
+              [login.form.csrf_protection]
+              <button id="codecopykorle-tormarechudi"class="btn btn__home btn__fill w-100 btn_login mt-3" type="submit" name="login_btn">
+              [login.form.submit_button]
+              </button>
+              <p class="p-0 m-0 text-center">
+                <a href="reset-password" class="forget-pass">[login.form.reset_password_button]</a>
+              </p>
+              <p class="p-0 m-0 text-center" id="olo">
+                 [login.form.signup_text] <a href="signup" class="m-l">[login.form.signup_button]</a>
+              </p>
+            </form>
+               </div>
+               <div class="welcome__right">
+                  <img class="welcome__img" src="https://smmjet.com/wp-content/uploads/2024/09/IMG02.png" alt="Best Cheap &amp; Easy SMM Panel ">
+                  <img class="black-welcome__img" src="https://smmjet.com/wp-content/uploads/2024/09/IMG02.png" alt="Best Cheap &amp; Easy SMM Panel">
+               </div>
+            </div>
+         </div>
+      </section>
+  <!-- Counter Sections -->
+  <section id="counter">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 col-md-6 col-6">
+          <div class="counter_item">
+            <div class="counter_icon">
+              <img
+                src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314096/user-12-29/user-12-29/lykarx7irsywnnxn_vjltow_kgv9r8_b3onxs.png"
+                class="item_cart img-fluid"
+                alt=""
+                />
+            </div>
+            <div class="counter_count">
+              <h4>[panel.last_order_id]</h4>
+              <h5>Total Orders</h5>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-6">
+          <div class="counter_item">
+            <div class="counter_icon">
+              <img
+                src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314093/user-12-29/user-12-29/b7p4tncmwtha2j2f_rvq7zn_vqi6ul_eb7osj.png"
+                class="item_money img-fluid"
+                alt=""
+                />
+            </div>
+            <div class="counter_count">
+              <h4> $0.0001 /1K</h4>
+              <h5>Price Starting</h5>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-6">
+          <div class="counter_item">
+            <div class="counter_icon">
+              <img
+                src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314092/user-12-29/user-12-29/4db1pl22tld9pdkp_j8fknb_glg6nz_kbrx9l.png"
+                class="item_txt img-fluid"
+                alt=""
+                />
+            </div>
+            <div class="counter_count">
+              <h4>24/7</h4>
+              <h5>Fastest Support</h5>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-6">
+          <div class="counter_item">
+            <div class="counter_icon">
+              <img
+                src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314092/user-12-29/user-12-29/8t1s315exqf0cy5p_u9xzkk_tgwux8_nruvp4.png"
+                class="item_api img-fluid"
+                alt=""
+                />
+            </div>
+            <div class="counter_count">
+              <h4>50k+</h4>
+              <h5>Total User</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ### Counter Sections -->
+  <!-- Cheap and Best Section -->
+  <section id="cheapBest">
+    <div class="container">
+      <div class="row d-flex align-items-center justify-content-between">
+        <div class="col-md-6">
+          <div class="cheap_title">
+            <h2>
+             [panel.name]
+              <span class="text__primary">Fastest Growing Best & Cheapest SMM Panel
+since 2022</span>
+              <br />
+            </h2>
+            <p>
+             Looking for the best SMM panel?[panel.name] stands out as a best smm panel, offering the cheapest SMM panel services without compromising on quality. As a leading SMM panel provider, we deliver quick and effective social media growth solutions. Join our trusted SMM reseller panel for unbeatable results at great prices!
+            </p>
+          </div>
+          <div class="more_cheap">
+            <div class="more_item">
+              <div class="icon">
+                <i class="fas fa-shield-check"></i>
+              </div>
+              <h4>Best & High Quality Social Media Services.
+
+</h4>
+            </div>
+            <div class="more_item">
+              <div class="icon">
+                <i class="fas fa-shield-check"></i>
+              </div>
+              <h4> 100% Money Back Guarantee.
+</h4>
+            </div>
+            <div class="more_item">
+              <div class="icon">
+                <i class="fas fa-shield-check"></i>
+              </div>
+              <h4> Lowest Reseller Price Guarantee.
+</h4>
+            </div>
+           
+             <div class="more_item">
+              <div class="icon">
+                <i class="fas fa-shield-check"></i>
+              </div>
+              <h4> 24/7 Live Costumer Support.
+
+</h4>
+            </div>
+          </div>
+          <div class="banner_btn">
+            <a href="/services" class="btn btn__home btn__fill btn_bob"
+              >Our Services</a>
+            <a href="/signup" class="btn btn__home btn__nofill btn_bob"
+              >Register Now</a>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="cheapBest_img">
+            <lottie-player src="https://res.cloudinary.com/sol-0123456789/raw/upload/v1672314096/user-12-29/user-12-29/lottipalyer1_ukmdbx_jnstzq.json" background="transparent" speed="1" loop autoplay></lottie-player>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- ## Cheap and Best Section -->
+  <!-- Why Choose Us -->
+  <section id="whyChooseUs">
+    <div class="container">
+      <div class="row d-flex align-items-center">
+        <div class="col-lg-6">
+          <div class="sec__title__wrap">
+            <h4 class="sec__title__small"></h4>
+            <h2 class="sec__title">
+              🌟 Why Choose <br />
+              <strong class="text__primary">Our</strong> SMM Panel<br />
+              [panel.name]
+            </h2>
+            <p class="sec__dsc">
+              At <strong>[panel.name]</strong>, we are committed to offering the 
+              <strong>best SMM Panel services</strong> to users worldwide. From managing social media campaigns to enhancing your online presence on platforms like Facebook, Instagram, Twitter, and LinkedIn — we do it all! 
+              <br />
+              💡 **Unmatched Pricing** — we guarantee to beat any price on the market! Customer happiness is at the core of what we do. Rest assured, every service request will be fulfilled on time with precision. 
+              <br />
+              🏆 Whether you're looking for instant likes, comments, followers, or subscriptions, <strong>[panel.name]</strong> has got your back!
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="box_wraper">
+            <div class="box_item_wrap box_1">
+              <div class="box_icon">
+                <i class="fas fa-sack-dollar"></i>
+              </div>
+              <div class="box_cont">
+                <h4>Affordable Pricing</h4>
+                <p>
+                  Get started for as low as $0.01! We offer unbeatable prices for premium services.
+                </p>
+              </div>
+            </div>
+            <div class="box_item_wrap box_2">
+              <div class="box_icon">
+                <i class="far fa-alarm-clock"></i>
+              </div>
+              <div class="box_cont">
+                <h4>Real-Time Updates</h4>
+                <p>
+                  With [panel.name], stay ahead with accurate and up-to-date information.
+                </p>
+              </div>
+            </div>
+            <div class="box_item_wrap box_3">
+              <div class="box_icon">
+                <i class="fas fa-users-class"></i>
+              </div>
+              <div class="box_cont">
+                <h4>User-Friendly Dashboard</h4>
+                <p>
+                  Navigate effortlessly with our simple and intuitive panel, updated daily for your convenience.
+                </p>
+              </div>
+            </div>
+            <div class="box_item_wrap box_4">
+              <div class="box_icon">
+                <i class="fas fa-headset"></i>
+              </div>
+              <div class="box_cont">
+                <h4>24/7 Customer Support</h4>
+                <p>
+                  Our dedicated team is available around the clock to assist you with any queries or concerns.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- ## Why Choose Us -->
+  <!-- Services Section -->
+  <section id="services_area">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="top__title">
+            <h5>Social Media Panel</h5>
+            <h2>The Best and Cheapest Reseller Panel in India</h2>
+            <p>
+              We offer all kinds of Social Media Marketing Services at reseller prices for promoting your or your client's 
+              <strong>SMM Social Media Profiles</strong>, including Instagram, TikTok, Twitter, Facebook, YouTube, Soundcloud, and 
+              <strong>much more with just a click of a button.</strong>
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-12">
+          <div id="services__wraper">
+            <ul class="nav nav-pills mb-3 justify-content-center" id="pills-tab" role="tablist">
+              <!-- Button for Facebook -->
+              <li class="nav-item active" role="presentation">
+                <button class="nav-link active" id="pills-home-tab" data-toggle="pill" data-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">
+                  <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314094/user-12-29/user-12-29/FACEBOOK_4_fh9juc_yqpzj6_n6xarj.png" class="img-fluid" alt="">
+                </button>
+              </li>
+              <!-- Button for Instagram -->
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-profile-tab" data-toggle="pill" data-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">
+                  <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314095/user-12-29/user-12-29/INSTA_1_pyhboj_cqhwcc_mwyx4c.png" alt="" class="img-fluid">
+                </button>
+              </li>
+              <!-- Button for Twitter -->
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-contact-tab" data-toggle="pill" data-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">
+                  <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314097/user-12-29/user-12-29/TWITTER_3_kwe1au_tukfbd_li9ojw.png" alt="" class="img-fluid">
+                </button>
+              </li>
+              <!-- Button for Youtube -->
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-contact-tab" data-toggle="pill" data-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">
+                  <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314097/user-12-29/user-12-29/YOUTUBE_4_sfsmhr_bbmvkf_ytha5t.png" alt="" class="img-fluid">
+                </button>
+              </li>
+              <!-- Button for Tiktok -->
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-tiktok-tab" data-toggle="pill" data-target="#pills-tiktok" type="button" role="tab" aria-controls="pills-tiktok" aria-selected="false">
+                  <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314097/user-12-29/user-12-29/TIKTOK_3_ivobcx_tdzls6_o4hmyj.png" alt="" class="img-fluid">
+                </button>
+              </li>
+            </ul>
+            <div class="tab-content" id="pills-tabContent">
+              <!-- Facebook Content -->
+              <div class="tab-pane fade active show in" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+                <div class="tab_content_wraper">
+                  <div class="row">
+                    <div class="col-lg-6">
+                      <div class="tab__img">
+                        <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314097/user-12-29/user-12-29/tab_2_nlqna8_x0ufjd_frfhmr.png" alt="" class="img-fluid">
+                      </div>
+                    </div>
+                    <div class="col-lg-6">
+                      <div class="tab__content">
+                        <h3>Boost Your Facebook Engagement!</h3>
+                        <p>
+                          Facebook is one of the largest social media platforms, offering numerous opportunities to grow your online presence. With our services, you can increase likes, comments, shares, and overall engagement, helping your brand reach a larger audience and build a community.
+                          <strong>Join thousands of businesses and influencers who trust our Facebook marketing services.</strong>
+                        </p>
+                        <p>
+                          ✅ Increase organic reach <br>
+                          ✅ Boost likes and comments on posts <br>
+                          ✅ Gain targeted followers <br>
+                          ✅ Grow your page's visibility <br>
+                          ✅ Track and analyze engagement stats <br>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Instagram Content -->
+              <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">
+                <div class="tab_content_wraper">
+                  <div class="row">
+                    <div class="col-lg-6">
+                      <div class="tab__img">
+                        <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314097/user-12-29/user-12-29/tab_wcxcms_zu67ro_stlyzy.png" alt="" class="img-fluid">
+                      </div>
+                    </div>
+                    <div class="col-lg-6">
+                      <div class="tab__content">
+                        <h3>Maximize Your Instagram Reach!</h3>
+                        <p>
+                          Instagram is a visual platform, making it ideal for brands that want to showcase their products and services creatively. Our services are designed to help you increase followers, engagement, and brand awareness on Instagram.
+                          <strong>Let's help you build a loyal Instagram community!</strong>
+                        </p>
+                        <p>
+                          ✅ Increase followers organically <br>
+                          ✅ Grow your brand's visibility <br>
+                          ✅ Boost likes, comments, and shares <br>
+                          ✅ Collaborate with influencers <br>
+                          ✅ Analyze your engagement metrics <br>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Twitter Content -->
+              <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab" tabindex="0">
+                <div class="tab_content_wraper">
+                  <div class="row">
+                    <div class="col-lg-6">
+                      <div class="tab__img">
+                        <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314097/user-12-29/user-12-29/tab_3_ofyl61_h79o3h_siibge.png" alt="" class="img-fluid">
+                      </div>
+                    </div>
+                    <div class="col-lg-6">
+                      <div class="tab__content">
+                        <h3>Grow Your Twitter Presence!</h3>
+                        <p>
+                          Twitter is perfect for quick updates, engagement, and building relationships with your followers. Our services will help you get more retweets, followers, and engagement, allowing you to boost your social influence.
+                          <strong>Make your Twitter account stand out with our services!</strong>
+                        </p>
+                        <p>
+                          ✅ Boost followers with targeted campaigns <br>
+                          ✅ Increase retweets and likes <br>
+                          ✅ Engage with relevant hashtags <br>
+                          ✅ Track your Twitter growth and performance <br>
+                          ✅ Gain more visibility in trending topics <br>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Youtube Content -->
+              <div class="tab-pane fade" id="pills-youtube" role="tabpanel" aria-labelledby="pills-youtube-tab" tabindex="0">
+                <div class="tab_content_wraper">
+                  <div class="row">
+                    <div class="col-lg-6">
+                      <div class="tab__img">
+                        <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314097/user-12-29/user-12-29/tab_3_ofyl61_h79o3h_siibge.png" alt="" class="img-fluid">
+                      </div>
+                    </div>
+                    <div class="col-lg-6">
+                      <div class="tab__content">
+                        <h3>Boost Your YouTube Channel!</h3>
+                        <p>
+                          YouTube is the second largest search engine globally. Our services can help your videos gain more views, subscribers, and engagement. Build your brand with video content that gets noticed.
+                          <strong>Make your YouTube channel grow faster and smarter!</strong>
+                        </p>
+                        <p>
+                          ✅ Increase subscribers quickly <br>
+                          ✅ Improve video view counts <br>
+                          ✅ Engage your audience with comments <br>
+                          ✅ Optimize video SEO for better reach <br>
+                          ✅ Analyze YouTube channel performance <br>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Tiktok Content -->
+              <div class="tab-pane fade" id="pills-tiktok" role="tabpanel" aria-labelledby="pills-tiktok-tab" tabindex="0">
+                <div class="tab_content_wraper">
+                  <div class="row">
+                    <div class="col-lg-6">
+                      <div class="tab__img">
+                        <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314097/user-12-29/user-12-29/tab_4_uc3fr8_qr0kcz_nk3ygm.png" alt="" class="img-fluid">
+                      </div>
+                    </div>
+                    <div class="col-lg-6">
+                      <div class="tab__content">
+                        <h3>Take Your TikTok to the Next Level!</h3>
+                        <p>
+                          TikTok is one of the fastest-growing platforms, and our services are here to help you gain followers, likes, and engagement through viral content. Make your TikTok content stand out and go viral.
+                          <strong>Elevate your TikTok presence today!</strong>
+                        </p>
+                        <p>
+                          ✅ Grow your followers with organic reach <br>
+                          ✅ Increase engagement with trendy content <br>
+                          ✅ Participate in viral challenges <br>
+                          ✅ Analyze your TikTok stats <br>
+                          ✅ Get more views on your videos <br>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- ##Services Section -->
+  <!-- Frequetly Asked Questions -->
+  <section id="faq">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="top__title">
+            <h5>[panel.name] Asking Zone </h5>
+            <h2> Frequently Question About SMM Panel </h2>
+            <p>
+              Here, we've compiled answers to some of the most common questions we receive. Whether you're new to[panel.name] or a long-time user, this section will help you find the information you need quickly and easily.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="faqAcc accordion accordion-flush" id="accordionFlushExample">
+            <!-- ITEM 1 -->
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="flush-headingOne">
+                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                  What is an SMM Panel?
+                </button>
+              </h2>
+              <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
+                <div class="accordion-body">
+                  [panel.name] SMM panel is a platform that provides social media marketing services. These services can include likes, followers, views, comments, and more to help you grow your social media presence.
+                </div>
+              </div>
+            </div>
+            <!-- ITEM 2-->
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="flush-headingTwo">
+                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+                  All Payment Geteway Are Secure?
+                </button>
+              </h2>
+              <div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo" data-bs-parent="#accordionFlushExample">
+                <div class="accordion-body">
+                 Yes all gateway are secure and verified. We accept online payment services, credit cards, and debit cards for your convenience.
+                </div>
+              </div>
+            </div>
+            <!-- ITEM 3 -->
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="flush-headingThree">
+                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
+                  What is a Wholesale SMM Panel?
+                </button>
+              </h2>
+              <div id="flush-collapseThree" class="accordion-collapse collapse" aria-labelledby="flush-headingThree" data-bs-parent="#accordionFlushExample">
+                <div class="accordion-body">
+                  A wholesale SMM panel offers SMM services at a significantly lower price. Resellers often use wholesale media panels to buy services in bulk and then sell them at a profit.
+                </div>
+              </div>
+            </div>
+            <!-- ITEM 4 -->
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="flush-heading4">
+                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#flush-collapse4" aria-expanded="false" aria-controls="flush-collapse4">
+                  Is it Safe use[panel.name]?
+                </button>
+              </h2>
+              <div id="flush-collapse4" class="accordion-collapse collapse" aria-labelledby="flush-heading4" data-bs-parent="#accordionFlushExample">
+                <div class="accordion-body">
+                  <strong> Yes,[panel.name] uses advanced encryption to protect your data and payment information, ensuring safe use.
+                </div>
+              </div>
+            </div>
+            <!-- ITEM 5 -->
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="flush-heading5">
+                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#flush-collapse5" aria-expanded="false" aria-controls="flush-collapse5">
+                  Which Are the Countries Using SMM Panel?
+                </button>
+              </h2>
+              <div id="flush-collapse5" class="accordion-collapse collapse" aria-labelledby="flush-heading5" data-bs-parent="#accordionFlushExample">
+                <div class="accordion-body">
+                  SMM panels are used globally.[panel.name] has clients from various countries like the United States, India, Bangladesh, Pakistan, the United Kingdom, Canada, and more.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="faqAcc accordion accordion-flush" id="accordionFlushedExample">
+            <!-- ITEM 6 -->
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="flush-heading6">
+                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#flush-collapse6" aria-expanded="false" aria-controls="flush-collapse6">
+                  If I am Not satisfied with your services,am I eligible for a refund?
+                </button>
+              </h2>
+              <div id="flush-collapse6" class="accordion-collapse collapse" aria-labelledby="flush-heading6" data-bs-parent="#accordionFlushedExample">
+                <div class="accordion-body">
+                  Yes, at[panel.name], customer satisfaction is our priority. We offer a 100% money-back guarantee if you are not satisfied with our services. To be eligible for a refund, please contact our customer support within a specified timeframe, typically within 24 hours of the service delivery, detailing your concerns.
+                </div>
+              </div>
+            </div>
+            <!-- ITEM 7 -->
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="flush-heading7">
+                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#flush-collapse7" aria-expanded="false" aria-controls="flush-collapse7">
+                  API & Resellar For Any Disccount Available?
+                </button>
+              </h2>
+              <div id="flush-collapse7" class="accordion-collapse collapse" aria-labelledby="flush-heading7" data-bs-parent="#accordionFlushedExample">
+                <div class="accordion-body">
+                  Yes,[panel.name] always offers discounts to APIs and resellers. Please contact our support to get discount on our website.
+                </div>
+              </div>
+            </div>
+            <!-- ITEM 8 -->
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="flush-heading8">
+                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#flush-collapse8" aria-expanded="false" aria-controls="flush-collapse8">
+                  Can I request to add any new services?
+                </button>
+              </h2>
+              <div id="flush-collapse8" class="accordion-collapse collapse" aria-labelledby="flush-heading8" data-bs-parent="#accordionFlushedExample">
+                <div class="accordion-body">
+                  Yes,[panel.name] always strives to provide excellent customer support. If you need any specific service, please feel free to contact our customer support team.
+                </div>
+              </div>
+            </div>
+            <!-- ITEM 9 -->
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="flush-heading9">
+                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#flush-collapse9" aria-expanded="false" aria-controls="flush-collapse9">
+                  Does your panel have an affiliate system?
+                </button>
+              </h2>
+              <div id="flush-collapse9" class="accordion-collapse collapse" aria-labelledby="flush-heading9" data-bs-parent="#accordionFlushedExample">
+                <div class="accordion-body">
+                  Yes, our panel includes an affiliate system. You can join our affiliate program, use your referral link to bring in new customers, and earn a commission for each successful referral.
+                </div>
+              </div>
+            </div>
+            <!-- ITEM 10 -->
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="flush-heading0">
+                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#flush-collapse0" aria-expanded="false" aria-controls="flush-collapse0">
+                  Customer Support available? 
+                </button>
+              </h2>
+              <div id="flush-collapse0" class="accordion-collapse collapse" aria-labelledby="flush-heading0" data-bs-parent="#accordionFlushedExample">
+                <div class="accordion-body">
+                  Yes,[panel.name] always strives to provide excellent customer support. Our customer support is available exclusively on WhatsApp. You can contact us for any issues or inquiries via WhatsApp. Support Hours: Our support hours are from 10:00 AM to 11:59 PM every day, except Fridays, when we are available from 8 PM to 2 AM (Bangladesh Standard Time). For assistance, please reach out to us on WhatsApp, and our support team will assist you promptly.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- ## Frequetly Asked Questions -->
+  <!-- Testimonials Slider Start -->
+  <section id="testimonialSection">
+    <!-- Testimonial -->
+    <div class="container">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="top__title">
+              <h5>Our Clients Speak</h5>
+              <h2 class="text-white">What Our Clients Say</h2>
+              <p class="text-white">
+                Ready to <strong>Boost Your Social Media Presence</strong>?
+              </p>
+            </div>
+            <div class="testimonial">
+              <div class="row">
+                <div class="col-lg-2"></div>
+                <div class="col-lg-8">
+                  <div
+                    class="testimonial__member swiper swiper-initialized swiper-horizontal swiper-pointer-events"
+                    id="testimonialMember"
+                  >
+                    <div
+                      class="swiper-wrapper"
+                      id="swiper-wrapper-6867a7303c9b7cfa"
+                      aria-live="off"
+                      style="transition-duration: 0ms; transform: translate3d(-588.8px, 0px, 0px);"
+                    >
+                      <div
+                        class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-prev"
+                        data-swiper-slide-index="0"
+                        role="group"
+                        aria-label="1 / 5"
+                        style="width: 147.2px"
+                      >
+                        <img
+                          src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669109072/honest_smPannel/1_7_bmbfoz_myiitv.png"
+                          alt="Member"
+                        />
+                      </div>
+                      <div
+                        class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-active"
+                        data-swiper-slide-index="1"
+                        role="group"
+                        aria-label="2 / 5"
+                        style="width: 147.2px"
+                      >
+                        <img
+                          src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669109097/honest_smPannel/5_hbvbkf_lr2uex.png"
+                          alt="Member"
+                        />
+                      </div>
+                      <div
+                        class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-next"
+                        data-swiper-slide-index="2"
+                        role="group"
+                        aria-label="3 / 5"
+                        style="width: 147.2px"
+                      >
+                        <img
+                          src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669109118/honest_smPannel/2_5_i4rhgu_vca11g.png"
+                          alt="Member"
+                        />
+                      </div>
+                      <div
+                        class="swiper-slide swiper-slide-duplicate"
+                        data-swiper-slide-index="3"
+                        role="group"
+                        aria-label="4 / 5"
+                        style="width: 147.2px"
+                      >
+                        <img
+                          src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669109139/honest_smPannel/3_3_t3hekk_1_fjuppf.png"
+                          alt="Member"
+                        />
+                      </div>
+                      <div
+                        class="swiper-slide swiper-slide-duplicate"
+                        data-swiper-slide-index="4"
+                        role="group"
+                        aria-label="5 / 5"
+                        style="width: 147.2px"
+                      >
+                        <img
+                          src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669109163/honest_smPannel/4_1_suebwf_sk7oza.png"
+                          alt="Member"
+                        />
+                      </div>
+                    </div>
+                    <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span>
+                  </div>
+                  <div
+                    class="testimonial__comments swiper swiper-initialized swiper-horizontal swiper-pointer-events swiper-autoheight"
+                    id="testimonialComments"
+                  >
+                    <div
+                      class="swiper-wrapper"
+                      id="swiper-wrapper-90f046eedefd2272"
+                      aria-live="polite"
+                      style="transition-duration: 0ms; transform: translate3d(-1492px, 0px, 0px); height: 180px;"
+                    >
+                      <div
+                        class="swiper-slide swiper-slide-prev"
+                        data-swiper-slide-index="0"
+                        role="group"
+                        aria-label="1 / 5"
+                        style="width: 736px; margin-right: 10px"
+                      >
+                        <div class="testimonial__item">
+                          <div class="testimonial__item-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                          </div>
+                          <div class="testimonial__item-text">
+                            This site is amazing for gaining followers! Truly the most advanced platform in the world! ❤❤
+                          </div>
+                          <div class="testimonial__item-name">Christian Alonzo</div>
+                          <div class="testimonial__item-tag">Artist</div>
+                        </div>
+                      </div>
+                      <div
+                        class="swiper-slide swiper-slide-active"
+                        data-swiper-slide-index="1"
+                        role="group"
+                        aria-label="2 / 5"
+                        style="width: 736px; margin-right: 10px"
+                      >
+                        <div class="testimonial__item">
+                          <div class="testimonial__item-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                          </div>
+                          <div class="testimonial__item-text">
+                            Super happy with my purchase! Bought the AirPods Max and the quality, packaging, and overall experience was top-notch. Highly recommend!
+                          </div>
+                          <div class="testimonial__item-name">Олег Волков</div>
+                          <div class="testimonial__item-tag">Content Creator</div>
+                        </div>
+                      </div>
+                      <div
+                        class="swiper-slide swiper-slide-next"
+                        data-swiper-slide-index="2"
+                        role="group"
+                        aria-label="3 / 5"
+                        style="width: 736px; margin-right: 10px"
+                      >
+                        <div class="testimonial__item">
+                          <div class="testimonial__item-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                          </div>
+                          <div class="testimonial__item-text">
+                            Excellent service! I felt completely at ease with my first purchase. Reliable and affordable.
+                          </div>
+                          <div class="testimonial__item-name">Eddie Bateman</div>
+                          <div class="testimonial__item-tag">Movie Producer</div>
+                        </div>
+                      </div>
+                      <div
+                        class="swiper-slide"
+                        data-swiper-slide-index="3"
+                        role="group"
+                        aria-label="4 / 5"
+                        style="width: 736px; margin-right: 10px"
+                      >
+                        <div class="testimonial__item">
+                          <div class="testimonial__item-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                          </div>
+                          <div class="testimonial__item-text">
+                            Absolutely amazing! I have tried other services from Pakistan and got 100% results for YouTube subscribers.
+                          </div>
+                          <div class="testimonial__item-name">Ziya Khan</div>
+                          <div class="testimonial__item-tag">Singer</div>
+                        </div>
+                      </div>
+                      <div
+                        class="swiper-slide"
+                        data-swiper-slide-index="4"
+                        role="group"
+                        aria-label="5 / 5"
+                        style="width: 736px; margin-right: 10px"
+                      >
+                        <div class="testimonial__item">
+                          <div class="testimonial__item-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                          </div>
+                          <div class="testimonial__item-text">
+                            Had the chance to boost my Instagram visibility through [panel.name] and I couldn’t be happier with the results.
+                          </div>
+                          <div class="testimonial__item-name">Ray L.</div>
+                          <div class="testimonial__item-tag">Actor</div>
+                        </div>
+                      </div>
+                    </div>
+                    <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span>
+                  </div>
+                </div>
+                <div class="col-lg-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+  </section>
+  <!-- ## Testimonials Slider Start -->
+  <!-- Payment Gateway we accept -->
+  <section id="payment">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="top__title">
+            <h5>Our Payment Partners</h5>
+            <h2>[panel.name]– Your Ultimate Choice for Affordable, Fast & Reliable SMM Reseller Services</h2>
+            <p>
+              Compared to most of our competitors, we offer a seamless payment experience. We accept a variety of payment methods including PayPal, PayTM, credit cards, Perfect Money, and cryptocurrency. Enjoy quick and easy one-click deposits, with no waiting time for funds to be available.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <div id="paymentSlider">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="Slider_main_container">
+              <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108002/honest_smPannel/bkash_zzpwwx_dlpesm.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108030/honest_smPannel/nagad_smbg2w_davjtb.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108054/honest_smPannel/cashmall_fahzu5_tirh7o.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108077/honest_smPannel/payoneer_mvbmzp_etjrtr.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108102/honest_smPannel/mastercard_jd68dy_dxi76p.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108125/honest_smPannel/skrill_nvocq6_jgip6z.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108146/honest_smPannel/visa_jpbrql_bt03ta.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108167/honest_smPannel/perfectmoney_wgszxi_fdqamc.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108192/honest_smPannel/payeer_ygcgcj_h6oiaz.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108212/honest_smPannel/paytm_napdxw_eeslxa.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108235/honest_smPannel/crypto_bbhtl2_md2iqa.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108258/honest_smPannel/coinbase_bcpppn_qsibiu.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108002/honest_smPannel/bkash_zzpwwx_dlpesm.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108030/honest_smPannel/nagad_smbg2w_davjtb.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108054/honest_smPannel/cashmall_fahzu5_tirh7o.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108077/honest_smPannel/payoneer_mvbmzp_etjrtr.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108102/honest_smPannel/mastercard_jd68dy_dxi76p.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108125/honest_smPannel/skrill_nvocq6_jgip6z.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108146/honest_smPannel/visa_jpbrql_bt03ta.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108167/honest_smPannel/perfectmoney_wgszxi_fdqamc.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108192/honest_smPannel/payeer_ygcgcj_h6oiaz.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108212/honest_smPannel/paytm_napdxw_eeslxa.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108235/honest_smPannel/crypto_bbhtl2_md2iqa.png" class="img-fluid" alt=""/>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108258/honest_smPannel/coinbase_bcpppn_qsibiu.png" class="img-fluid" alt=""/>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  
+      [content_login_2]
+          
+          [content_login_1]
+          
+          [content_footer]
+  

@@ -1,0 +1,250 @@
+ <style>
+   .video-container {
+            position: relative;
+            width: 80%;
+            max-width: 800px;
+            overflow: hidden;
+            padding-top: 56.25%; /* Aspect ratio 16:9 */
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+   a.forget-pass, .form-group {
+    font-size: 15px;
+    color: #000000 !important;
+}
+   .border-solid {
+   border: 0px solid; 
+    background: #E9F2FC;
+    padding: 7px;
+}
+   .nightmode .border-solid{
+   background: #0F172A;
+   color: white !important;
+   }
+    </style>
+
+<div class="main_container" id="main_container">
+  <div class="content_area">
+    <div class="content">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card card_v2 mb-5">
+            <div class="card-body">[addfunds.content.top]</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- page and other top info -->
+      <div class="page_top_info" id="page_top_info"></div>
+
+      <div class="def_wraper">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="card card_v2">
+                <div class="card-body">
+                  <div id="newOrderTabsWrap">
+                    <ul
+                      class="nav nav-pills tab_btn_wrap mb-3"
+                      id="pills-tab"
+                      role="tablist"
+                    >
+                      <li class="nav-item active" role="presentation">
+                        <button
+                          class="nav-link active"
+                          id="pills-order-tab"
+                          data-toggle="pill"
+                          href="#pills-order"
+                          type="button"
+                          role="tab"
+                          aria-controls="pills-order"
+                          aria-selected="false"
+                        >
+                          <i class="far fa-credit-card"></i> Add Fund
+                        </button>
+                      </li>
+                      <li class="nav-item active" role="presentation">
+                        <button
+                          class="nav-link"
+                          id="pills-favorite-tab"
+                          data-toggle="pill"
+                          href="#pills-favorite"
+                        >
+                          <i class="fas fa-redo-alt"></i> Fund History
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="tab-content tab_wrap" id="pills-tabContent">
+                    <div
+                      class="tab-pane fade active show in"
+                      id="pills-order"
+                      role="tabpanel"
+                      aria-labelledby="pills-order-tab"
+                    >
+                      [error_message]
+                      <form
+                        method="post"
+                        action=""
+                        data-parsley-validate=""
+                        id="demo-form2"
+                        novalidate=""
+                      >
+                        <div class="form-group">
+                          <label class="control-label" for="payment_type">
+                            [add_funds.form.method]
+                          </label>
+                          <select
+                            name="payment_type"
+                            id="payment_type"
+                            class="form-control"
+                          >
+                            [add_funds.form.method.list]
+                          </select>
+                          <p class="help-block help-block-error"></p>
+                        </div>
+
+                        <div
+                          class="form-group row"
+                          id="image_areaa"
+                          style="display: none"
+                        >
+                          <div class="col-md-12">
+                            <img
+                              src=""
+                              id="iiimaaageID"
+                              class="img-fluid"
+                              style="max-width: 100%"
+                            />
+                          </div>
+                        </div>
+
+                        <div
+                          class="form-group"
+                          id="instruction_div"
+                          style="display: none"
+                        >
+                          <label
+                            class="control-label"
+                            for="instructions"
+                          ></label>
+                          <div
+                            class="panel-body border-solid border-rounded"
+                            id="instructions"
+                          ></div>
+                        </div>
+
+                        <div
+                          class="form-group"
+                          id="transaction_area"
+                          style="display: none"
+                        >
+                          <label
+                            class="control-label"
+                            id="transaction_id_dvi"
+                            for="transaction_id"
+                          ></label>
+                          <input
+                            class="form-control"
+                            name="transaction_id"
+                            id="transaction_id"
+                            type="text"
+                          />
+                          <p class="help-block help-block-error"></p>
+                        </div>
+
+                        <div class="form-group">
+                          <label
+                            class="control-label"
+                            id="amount_id_dvi"
+                            for="amount"
+                          ></label>
+                          <input
+                            class="form-control"
+                            name="amount"
+                            id="amount"
+                            required
+                            type="text"
+                          />
+                          <p class="help-block help-block-error"></p>
+                        </div>
+
+                        <div class="form-group">
+                          <label
+                            ><input type="checkbox" name="checkbox" />
+                            [add_funds.form.charge_back_text]
+                          </label>
+                        </div>
+
+                        [panel.csrf_protection]
+                        <button type="submit" class="btn btn-default">
+                          [add_funds.form.pay_button]
+                        </button>
+                      </form>
+                    </div>
+                    <div
+                      class="tab-pane fade in"
+                      id="pills-favorite"
+                      role="tabpanel"
+                      aria-labelledby="pills-favorite-tab"
+                    >
+                      <div class="table-responsive addfund_responsive">
+                        <table class="table">
+                          <thead>
+                            <tr>
+                            <th>[payments.table.id]</th>
+                                            <th>Payment Name</th>
+                                            <th>[payments.table.old_payments]</th>
+                                            <th>[panel.currency.symbol] [payments.table.amount]</th>
+                                            <th>[payments.table.Date]</th>
+                       
+                            </tr>
+                          </thead>
+                          <tbody>
+                            [template.payments.table.items]
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card card_v2">
+                <div class="card-body">
+                  <div id="def_side_title">
+                    <div class="icon">
+                      <i class="far fa-landmark"></i>
+                    </div>
+                    <div class="name">How To Add Funds</div>
+                  </div>
+                  <div class="video-container">
+        <iframe 
+            src="https://www.facebook.com/61570933605514/videos/9682414365124205" 
+            title="YouTube video player" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card card_v2 mb-5">
+            <div class="card-body">[add_funds.content.bottom]</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

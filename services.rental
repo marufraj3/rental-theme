@@ -1,0 +1,293 @@
+<style>
+  .unauthorized .card.card_v2 {
+    margin-top: 0px !important;
+}
+  .nightmode .mon h4{
+  color: white !important;
+  }
+  .mon{
+  padding: 10px 0px 0px 10px;
+    font-size: 10px;
+  }
+  .mon h4{
+  font-size: 20px !important;
+  }
+</style>
+<div class="main_container" id="main_container">
+     <div class="content_area ">
+          <div class="content">
+               <!-- page and other top info -->
+               <div class="page_top_info" id="page_top_info">
+     
+               </div>
+   <main id="notLogin">
+     
+        
+     <section class="service-section">
+       <div id="top_services">
+         <div class="container-fluid">
+           <div class="row">
+             
+             <div class="col-md-12">
+              
+               <div class="card card_v2">
+                 <div class="mon">
+                  [services.top-content]
+                 </div>
+                 <div class="card-body">
+                   <div class="row">
+                     <div class="col-md-12">
+                       <div class="service_button_filter">
+                         <button
+                           class="btn_ser_filter btn_all"
+                           onclick="filterCatService('All')"
+                         >
+                           All
+                         </button>
+                         <button
+                           class="btn_ser_filter btn_fb"
+                           onclick="btnFltr('facebook')"
+                           data-value="facebook"
+                         >
+                           <span class="icon">
+                             <i class="fab fa-facebook"></i>
+                           </span>
+                         </button>
+                         <button
+                           class="btn_ser_filter btn_tw"
+                           onclick="btnFltr('twitter')"
+                           data-value="twitter"
+                         >
+                           <span class="icon">
+                             <i class="fab fa-twitter"></i>
+                           </span>
+                         </button>
+                         <button
+                           class="btn_ser_filter btn_ig"
+                           onclick="btnFltr('instagram')"
+                           data-value="instagram"
+                         >
+                           <span class="icon">
+                             <i class="fab fa-instagram"></i>
+                           </span>
+                         </button>
+                         <button
+                           class="btn_ser_filter btn_in"
+                           onclick="btnFltr('linkedin')"
+                           data-value="linkedin"
+                         >
+                           <span class="icon">
+                             <i class="fab fa-linkedin"></i>
+                           </span>
+                         </button>
+                         <button
+                           class="btn_ser_filter btn_yt"
+                           onclick="btnFltr('youtube')"
+                           data-value="youtube"
+                         >
+                           <span class="icon">
+                             <i class="fab fa-youtube"></i>
+                           </span>
+                         </button>
+                         <button
+                           class="btn_ser_filter btn_sp"
+                           onclick="btnFltr('spotify')"
+                           data-value="spotify"
+                         >
+                           <span class="icon">
+                             <i class="fab fa-spotify"></i>
+                           </span>
+                         </button>
+                         <button
+                           class="btn_ser_filter btn_tik"
+                           onclick="btnFltr('tiktok')"
+                           data-value="tiktok"
+                         >
+                           <span class="icon">
+                             <i class="fab fa-tiktok"></i>
+                           </span>
+                         </button>
+                         <button
+                           class="btn_ser_filter btn_dis"
+                           onclick="btnFltr('discord')"
+                           data-value="discord"
+                         >
+                           <span class="icon">
+                             <i class="fab fa-discord"></i>
+                           </span>
+                         </button>
+                         <button
+                           class="btn_ser_filter btn_traffic"
+                           onclick="btnFltr('traffic')"
+                           data-value="traffic"
+                         >
+                           <span class="icon">
+                             <i class="fas fa-globe"></i>
+                           </span>
+                         </button>
+                       </div>
+                     </div>
+                   </div>
+                   <div class="row">
+                     <div class="col-md-4">
+                       <div class="row">
+                         <div class="col-md-12">
+                           <div class="drop_dwon_menu" id="cat_filter">
+                             <div class="text_filter">
+                                 <div class="dropdown">
+                                      <a
+                                        class="btn filter-primary w-sm-auto w-100 dropdown-toggle"
+                                        href="#"
+                                        role="button"
+                                        id="dropdownMenuLink"
+                                        data-toggle="dropdown"
+                                        aria-haspopup="true"
+                                        aria-expanded="false"
+                                      >
+                                        <span class="far fa-filter"></span>
+                                        <span
+                                          class="services-filter__active-category"
+                                          data-filter-active-category="true"
+                                        ></span>
+                                      </a>
+                                      <div
+                                        class="dropdown-menu"
+                                        aria-labelledby="dropdownMenuLink"
+                                        id="filter_cat_div"
+                                      >
+                                        <a
+                                          class="dropdown-item"
+                                          href="#"
+                                          data-filter-category-id="All"
+                                          >All</a
+                                        >
+                                      </div>
+                                    </div>
+                             </div>
+                             <div
+                               class="all_btn_cat_wrap"
+                               id="filter_cat_div"
+                             >
+                        
+                            
+                            </div>
+                           </div>
+                         </div>
+   
+                   
+                       </div>
+                     </div>
+                     <div class="col-md-8">
+                       <div class="input-group">
+                         <input
+                           type="text"
+                           class="form-control"
+                           placeholder="Search"
+                           id="searchService"
+                         />
+                         <span class="input-group-btn">
+                           <button
+                             type="button"
+                             class="btn btn-default"
+                             data-filter-serch-btn="true"
+                           >
+                             <i class="fa fa-search" aria-hidden="true"></i>
+                           </button>
+                         </span>
+                       </div>
+                     </div>
+                   </div>
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+       </div>
+       <!-- table part -->
+       <section id="table" class="services_page">
+         <div class="container-fluid">
+           <div class="row">
+             <div class="col-md-12">
+               <div class="responsive-table def_table">
+                 <div class="table-responsive">
+                   <table class="table" id="service-table">
+                     [services.get-services-list]
+                   </table>
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+       </section>
+     </section>
+     <div class="row">
+          <div class="col-md-12">
+            <div class="card card_v2 mb-5">
+              <div class="card-body">
+                  [services.bottom-content]
+              </div>
+            </div>
+          </div>
+        </div>
+        
+   </main>
+   </div>
+   </div>
+   </div>
+   <script>
+     function btnFltr(item) {
+      
+       document.getElementById("searchService").value =
+         item;
+   
+         let trItem=$(".service-row");
+       
+         document.getElementById("searchService").value = item;
+         for(let i=0;i<trItem.length;i++){
+           let valuesText=trItem[i].getAttribute("data-category");
+       
+           if(valuesText.toLowerCase().includes(item.toLowerCase())  || item === 'all'){
+             trItem[i].style.display = '';
+           } else {
+               trItem[i].style.display = 'none';
+           }
+         }
+     }
+   
+   
+   </script>
+   <script>
+               
+        function filterCatService(category) {
+             //alert(category);
+             
+             if( category != 'All' ){
+                  $('.service_cat_header').parent().parent().css("display", "none");
+                  $('.service_cat_header[data-category="' + category + '"]').parent().parent().show();
+                  $('.service-row').css("display", "none");
+                  $('.service-row[data-category="' + category + '"]').show();
+             }else{
+                  $('.service_cat_header').parent().parent().show();
+                  $('.service-row').show();
+             }
+             
+        }
+        
+        function category_disable(category){
+             //$('.service_cat_header').css("display", "none");
+             //$('.service_cat_header:not([data-category="' + category + '"])').hide();
+             $('.service_cat_header[data-category="' + category + '"]').parent().parent().show();
+        }
+        
+        cat_ar = document.querySelectorAll(".service_cat_header");
+        cat_html = '<a class="dropdown-item" onclick="filterCatService(\'All\')" href="#" data-filter-category-id="All">All</a>';
+        if( cat_ar.length > 0 ){
+             for( a = 0 ; a < cat_ar.length; a++  ){
+                  var cat = cat_ar[a].getAttribute('data-category');
+                  //console.log(raw_o);
+                  cat_html =   cat_html+'<a onclick="filterCatService(\''+cat+'\')" class="dropdown-item" href="#" data-filter-category-id=\''+cat+'\'>'+cat+'</a>';
+             }
+        }
+                  
+        document.getElementById('filter_cat_div').innerHTML = cat_html;
+        </script>

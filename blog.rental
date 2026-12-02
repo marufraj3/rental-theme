@@ -1,0 +1,22 @@
+<div class="main_container" id="main_container">
+  <div class="content_area">
+    <div class="content">
+      <!-- page and other top info -->
+      <div class="page_top_info" id="page_top_info"></div>
+
+      <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+          <div class="card card_v2">
+            <div class="card-body">
+              [template.blog.items]
+
+              <ul class="pagination">
+                [template.pages.pagination.items]
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

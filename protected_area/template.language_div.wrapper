@@ -1,0 +1,11 @@
+<ul class="dropdown dropdown-currencies">
+  
+    <a class="dropdown-toggle" role="button" data-toggle="dropdown"  role="button" aria-haspopup="true" aria-expanded="false">
+      <span class="currency-icon-span "  >[panel.currency.icon]</span> <span class="currency-name-span"> [panel.currency.abbrivation]</span>
+      
+    </a>
+    <ul class="dropdown-menu" id="currencies-list">
+      [template.currency-menu.menu.items]
+    </ul>
+ 
+</ul>

@@ -1,0 +1,13 @@
+<li
+  class="nav-item [menu.menu_item.active_class] menu_item_[menu.menu_item.id]"
+  id="menu_item_[menu.menu_item.id]"
+>
+  <a class="nav-link menu_item" href="[menu.menu_item.url]">
+	<div class="menu_icon">
+	     [menu.menu_item.icon]
+	</div>
+	<div class="menu_name">
+		[menu.menu_item.name]
+	</div> [menu.menu_item.counter]
+  </a>
+</li>

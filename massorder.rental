@@ -1,0 +1,40 @@
+<div class="main_container" id="main_container">
+    <div class="content_area">
+      <div class="content">
+        <!-- page and other top info -->
+        <div class="page_top_info" id="page_top_info"></div>
+      <div class="card card_v2">
+        <div class="card-body">
+          <div class="row">
+				
+            <div class="col-md-12">
+            
+                <div id="main-page" class="">
+                  [error_message]
+                  [mass.processing.result]
+                  <form method="post" action="">
+                    <div class="form-group">
+                      <label>[mass.form.heading]</label>
+                      <textarea id="message" name="orders" rows="15" class="form-control" placeholder="service_id | link | quantity"></textarea>
+                      <input name="sender" value="1" type="hidden">
+                    </div>
+                      [panel.csrf_protection]
+                     <input name="mass_order" value="mass_order" type="hidden">
+                    <button type="submit" class="btn btn-primary w-100">[mass.form.submit_button]</button>
+                  </form>
+                  
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div id="main-page" class="">
+                  [mass.content.mass_order_content]
+                </div>
+            </div>
+            
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,360 @@
+<br><br><br><br><br>
+<style>
+  a.forget-pass, .form-group {
+    font-size: 15px;
+    color: #000000 !important;
+}
+  
+.modal-dialog .modal-content {
+    position: relative;
+    background-color: #fff;
+    border: 1px solid #999;
+    border: 1px solid rgba(0, 0, 0, .2);
+    /* border-radius: 30px; */
+    box-shadow: 0 3px 9px rgb(0 0 0 / 50%);
+    outline: 0;
+    padding: 10px;
+}
+  <style>
+
+<br><br>
+<div class="main_container" id="main_container">
+	<div class="content_area">
+	  <div class="content">
+        <div class="row">
+  <div class="col-md-12">
+    <div class="card card_v2 mb-5">
+      <div class="card-body">
+		[tickets.content.bottom]
+      </div>
+    </div>
+  </div>
+</div>
+
+	    <!-- page and other top info -->
+	    <div class="page_top_info" id="page_top_info"></div>
+   
+	    <section id="tickets_page">
+		 <style>
+		   .modal.fade.in {
+			opacity: 1 !important;
+		   }
+		 </style>
+		 <div class="container-fluid">
+		   <div class="row">
+			<div class="col-md-12">
+			  <div class="card card_v2 mb-4">
+			    <div class="card-body">
+				 <div class="row mb-3">
+				   <div class="tickets_flex" style="">
+				   <div class="col-md-6">
+					<div id="newOrderTabsWrap">
+					   [error_message]
+					  <ul
+					    class="nav nav-pills tab_btn_wrap mb-3"
+					    id="pills-tab"
+					    role="tablist"
+					  >
+					    <li class="nav-item" role="presentation">
+                           <button
+						   class="nav-link active"
+						 >
+						   <i class="fas fa-ticket-alt"></i>
+						   [tickets.tab.add_new]
+						 </button>
+						 
+					    </li>
+					    <li class="nav-item" role="presentation">
+						<button
+						   class="nav-link "
+						   id="pills-favorite-tab"
+						   data-toggle="modal"
+						   data-target="#exampleModal"
+						 >
+						   <i class="fas fa-history"></i>Ticket History
+						 </button>
+					    </li>
+					  </ul>
+					</div>
+				   </div>
+				 
+				  
+				 </div>
+			    </div>
+				 <div class="row">
+				   <div class="col-md-12">
+				   <div class="tab">
+					   <div class="tabe" style="overflow: auto;">
+                          <form method="post" action="" id="ticketsend" onSubmit="form_submit()">
+						   
+										   
+					   <div class="form-group">
+						   <label for="subject" class="control-label">[tickets.form.subject]</label>
+						   <select class="form-control" id="subject" name="subject" onchange="handleOrderType(this)">
+							   <option value="Order" selected="">[tickets.form.subject.Order]</option>
+							   <option value="Payment">[tickets.form.subject.Payment]</option>
+							   <option value="Api">[tickets.form.subject.Api]</option>
+							   <option value="Child Panel">[tickets.form.subject.ChildPanel]</option>
+							   <option value="Request">[tickets.form.subject.Request]</option>
+							   <option value="Real Followers">[tickets.form.subject.RealFollowers]</option>
+							   <option value="Blue Badge Verification">[tickets.form.subject.BlueBadge]</option>
+							   <option value="Other">[tickets.form.subject.Other]</option>
+						   </select>
+					   </div>
+					   <div class="form-group" id="order-group" style="display: block;">
+						   <label>[tickets.form.order_field]</label>
+						   <input type="text" class="form-control" id="orderid">
+						   <label style="margin-top:15px">[tickets.form.Request]</label>
+						   <select class="form-control" name="want" id="want">
+							   <option value="Refill">[tickets.form.Request.Refill]</option>
+							   <option value="Cancel">[tickets.form.Request.Cancel]</option>
+							   <option value="Speed-up">[tickets.form.Request.Speed-Up]</option>
+							   <option value="Restart">[tickets.form.Request.Restart]</option>
+							   <option value="Not-Started">[tickets.form.Request.Not-Started]</option>
+							   <option value="Mark-as-completed-without-done">[tickets.form.Request.false-completed]</option>
+							   <option value="Other">[tickets.form.Request.Other]</option>
+						   </select>
+					   </div>
+					   <div class="form-group" id="payment-group" style="display: none;">
+						   <label>[tickets.form.Payment]</label>
+						   <select class="form-control" name="payment" id="payment">
+							   [tickets.form.Payment.gateway-list]
+							   <option value="Other">[tickets.form.Payment.Other]</option>
+						   </select>
+						   <label style="margin-top:15px">[tickets.form.transaction_id]</label>
+						   <input type="text" class="form-control" name="transaction_id" id="PaymentID">
+						   <label style="margin-top:15px">[tickets.form.payment_email]</label>
+						   <input type="text" class="form-control" name="payment_email" id="emailID">
+						   <label style="margin-top:15px">[tickets.form.payment_amount]</label>
+						   <input type="number" class="form-control" name="payment_amount" id="addamount">
+					   </div>
+					   <div class="form-group message">
+						   <label for="message" class="control-label">[tickets.form.message]</label>
+						   <textarea class="form-control" rows="7" id="message" name="raw_message"  style="height: 120px;"></textarea>
+					   </div>
+					   <div class="form-group">
+						<p id="upload_status"></p>
+						<input id="inp" type="file"   class="form-control"  >
+						
+						<br><br>
+					   </div>
+					   <input id="hmessage" name="message" type="hidden"  />
+					   
+					   [panel.csrf_protection]
+					   <input type="hidden" name="add_ticket" value="add_ticket" />
+					   <button type="submit" class="btn btn-primary">[tickets.form.submit_button]</button>
+				   </form>
+						   
+					   </div>
+				   </div>
+				   </div>
+				 </div>
+			    </div>
+			  </div>
+			</div>
+		   </div>
+		 </div>
+		 <!-- Modal -->
+		 <div
+		   class="modal fade"
+		   id="exampleModal"
+		   data-backdrop="static"
+		   data-keyboard="false"
+		   tabindex="-1"
+		   aria-labelledby="staticBackdropLabel"
+		   aria-hidden="true"
+		 >
+		   <div class="modal-dialog">
+			<div class="modal-content">
+			  <div class="modal-header">
+			    <h5 class="modal-title" id="exampleModalLabel"> History</h5>
+			    <div class="text-capitalize">
+				   <!-- [error_message] -->
+			    </div>
+                 <div class="col-md-6">
+					   <form action="" method="get" id="history-search">
+						   <div class="input-group">
+							 <input type="text" class="form-control" value="[tickets.form.search.value]" name="search" placeholder="Search tickets">
+							 <span class="input-group-btn">
+							    <button type="submit" class="btn btn-default"><i class="fas fa-search" aria-hidden="true"></i></button>
+							 </span>
+						   </div>
+						 </form>
+				   </div>
+			    <button
+				 type="button"
+				 class="close"
+				 data-dismiss="modal"
+				 aria-label="Close"
+			    >
+				 <span aria-hidden="true">&times;</span>
+			    </button>
+			  </div>
+			  <div class="modal-body">
+			   <div id="main-page" class="well well-float table-responsive">
+				  <table class="table">
+                             
+							   <thead>
+								   <tr>
+									   <th width="5%">ID</th>
+									   <th>[tickets.table.subject]</th>
+									   <th width="13%">[tickets.table.status]</th>
+									   <th width="30%">[tickets.table.last_update]</th>
+								   </tr>
+							   </thead>
+							   <tbody>
+								   [template.tickets.table.items]
+							   </tbody>
+						   </table>
+		   </div>
+			  </div>
+		  
+			</div>
+		   </div>
+		 </div>
+	    </section>
+         <div class="row">
+          <div class="col-md-12">
+            <div class="card card_v2 mb-5">
+              <div class="card-body">
+                  [tickets.content.bottom]
+              </div>
+            </div>
+          </div>
+        </div>
+        
+	  </div>
+	</div>
+   </div>
+   <script>
+	   document.getElementById("payment-group").style.display = "none";
+	 
+	   function handleOrderType(selectObject) {
+		var element = document.getElementById("order-group");
+		var element2 = document.getElementById("payment-group");
+		var optional = document.getElementById("optional");
+	 
+		if (selectObject.value == "Order" || selectObject.value == "VIP-Order") {
+		  element.style.display = "block";
+		  element2.style.display = "none";
+		  optional.style.display = "block";
+		} else if (
+		  selectObject.value == "Payment" ||
+		  selectObject.value == "VIP-Payment"
+		) {
+		  element.style.display = "none";
+		  element2.style.display = "block";
+		  optional.style.display = "none";
+		} else if (
+		  selectObject.value == "Other" ||
+		  selectObject.value == "VIP-Other"
+		) {
+		  element.style.display = "none";
+		  element2.style.display = "none";
+		  optional.style.display = "none";
+		} else {
+		  element.style.display = "none";
+		  element2.style.display = "none";
+		  optional.style.display = "none";
+		}
+	   }
+	 
+	   function createTicket(e) {
+		if (e.preventDefault) e.preventDefault();
+	 
+		var subject = document.getElementById("subject").value;
+		var message = "";
+		if (subject == "Order" || subject == "VIP-Order") {
+		  message =
+		    "Order ID: " +
+		    document.getElementById("orderid").value +
+		    " " +
+		    "Request: " +
+		    document.getElementById("want").value +
+		    " " +
+		    document.getElementById("message").value;
+		} else if (subject == "Payment" || subject == "VIP-Payment") {
+		  message =
+		    "Payment : " +
+		    document.getElementById("payment").value +
+		    " " +
+		    "Transaction ID : " +
+		    document.getElementById("PaymentID").value +
+		    " " +
+		    "Payment Email ID : " +
+		    document.getElementById("emailID").value +
+		    " " +
+		    "Amount : " +
+		    document.getElementById("addamount").value +
+		    " " +
+		    document.getElementById("message").value;
+		} else {
+		  message = document.getElementById("message").value;
+		}
+	 
+		document.getElementById("hmessage").value = message;
+	 
+		return true;
+	   }
+	 
+	   function form_submit() {
+		var form = document.getElementById("ticketsend");
+		createTicket(form);
+		form.submit();
+	   }
+	 </script>
+
+<script>
+	function readFile() {
+	
+	  if (!this.files || !this.files[0]) return;
+	  
+		document.getElementById("upload_status").innerHTML = 'Please wait! We are uploading your image.';
+			  
+	  const FR = new FileReader();
+	   
+	  FR.addEventListener("load", function(evt) {
+			var message_old_value = document.getElementsByName("message")[0].value;
+			console.log(evt.target.result);
+			var post_data = "key=[user.username]&image="+encodeURIComponent(evt.target.result);
+			var xhttp = new XMLHttpRequest();
+			xhttp.onreadystatechange = function() 
+			{
+				if (this.readyState == 4 && this.status == 200) 
+				{
+					var response_back = JSON.parse(this.responseText);
+					
+					if (typeof response_back.image !== 'undefined') {
+						document.getElementsByName("message")[0].value = message_old_value + ' '+ response_back.image; 
+	
+						
+						
+						var elementExists = document.getElementById("message");
+						if( elementExists ){
+							document.getElementById("message").value = document.getElementById("message").value + " "+ response_back.image;
+						}
+						
+						document.getElementById("upload_status").innerHTML = 'Image is uploaded. You can create ticket';
+					}else{
+						document.getElementById("upload_status").innerHTML = 'Image uploading failed. Try again after refreshing page';
+					
+					}
+					
+					
+					
+				}
+			};
+			xhttp.open("POST", "https://panelupdates.com/uploader/api", true);
+			xhttp.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+			xhttp.send( post_data );
+		
+	  }); 
+	    
+	  FR.readAsDataURL(this.files[0]);
+	  
+	}
+	
+	var input = document.getElementById('inp');
+	input.addEventListener("change", readFile);
+			
+			</script>

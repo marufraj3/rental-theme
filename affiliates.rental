@@ -1,0 +1,192 @@
+<div class="main_container" id="main_container">
+  <div class="content_area">
+    <div class="content">
+      <!-- page and other top info -->
+      <div class="page_top_info" id="page_top_info"></div>
+
+      <style>
+        .authorized.nightmode .container-fluid .card {
+    background-color: rgb(0 0 0) !important;
+    color: white;
+}
+        @media (max-width: 450px) {
+          .secction-afiliates #affiliates .sm_aff_item {
+            display: flex;
+            gap: 10px;
+          }
+          .secction-afiliates .sm_content {
+            font-size: 12px;
+          }
+          .secction-afiliates #affiliates .affiliate_wrap {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 20px;
+          }
+        }
+      </style>
+
+      <section class="secction-afiliates">
+        <div id="affiliates">
+          <div class="container-fluid">
+            <div class="row">
+               <div class="col-md-6">
+                <div class="card card_v2">
+                  <div class="card-body">
+                   🛑Warning: If we somehow understand that you are taking referral bonus by creating two to three or more accounts yourself and spending on our website using your referral account, then we will not pay you the referral bonus payment if we want. (Authority)
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card card_v2">
+                  <div class="card-body">
+                    <div class="aff_item_link">
+                      <div id="def_side_title">
+                        <div class="icon">
+                          <i class="far fa-link"></i>
+                        </div>
+                        <div class="name">
+                          [affiliates.table.affiliate_link]
+                        </div>
+                      </div>
+                      <div id="msg"></div>
+                      <div class="item_link">
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="myInput"
+                          value="[user.affiliate_link]"
+                          autofocus=""
+                        />
+                      </div>
+                      <button
+                        class="btn btn-primary d-block w-100 mt-3"
+                        onclick="copyLink()"
+                        id="copy"
+                      >
+                        Copy Link
+                      </button>
+                      <script>
+                        function copyLink() {
+                          let copy = document.getElementById("copy");
+                          copy.innerHTML = "Copied";
+                          let copytext = document.getElementById("myInput");
+                          copytext.select();
+                          navigator.clipboard.writeText(copytext.value);
+                          document.getElementById("msg").classList.toggle("active")
+                          document.getElementById("msg").innerHTML =
+                            "Your Link is Copied";
+                          document
+                            .getElementById("msg")
+                            .classList.togle("msg_copied");
+                        }
+                      </script>
+                    </div>
+                    <div class="aff_item">
+                      <div class="item_left">
+                        <div class="icon">
+                          <i class="far fa-percent"></i>
+                        </div>
+                        [affiliates.table.comission_rate]
+                      </div>
+                      <div class="item_right">
+                        [affiliates.settings.comission_rate]%
+                      </div>
+                    </div>
+                    <div class="aff_item">
+                      <div class="item_left">
+                        <div class="icon">
+                          <i class="far fa-sack-dollar"></i>
+                        </div>
+                        [affiliates.table.minimum_payout]
+                      </div>
+                      <div class="item_right">
+                        [panel.currency.symbol]
+                        [affiliates.settings.minimum_payout]
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card card_v2">
+                  <div class="card-body">
+                    <div id="def_side_title">
+                      <div class="icon">
+                        <i class="far fa-link"></i>
+                      </div>
+                      <div class="name">Affiliates Statistics</div>
+                    </div>
+                    <hr />
+                    <div class="affiliate_wrap">
+                      <div class="sm_aff_item">
+                        <div class="icon">
+                          <i class="fas fa-mouse-pointer"></i>
+                        </div>
+                        <div class="sm_content">
+                          <p>[affiliates.table.total_visits]</p>
+                          <h4>[user.affiliates.total_visits]</h4>
+                        </div>
+                      </div>
+                      <div class="sm_aff_item">
+                        <div class="icon">
+                          <i class="far fa-user-plus"></i>
+                        </div>
+                        <div class="sm_content">
+                          <p>[affiliates.table.total_unpaid_refferals]</p>
+                          <h4>[user.affiliates.unpaid_refferals]</h4>
+                        </div>
+                      </div>
+                      <div class="sm_aff_item">
+                        <div class="icon">
+                          <i class="far fa-hand-holding-usd"></i>
+                        </div>
+                        <div class="sm_content">
+                          <p>[affiliates.table.total_paid_refferals]</p>
+                          <h4>[user.affiliates.paid_refferals]</h4>
+                        </div>
+                      </div>
+                      <div class="sm_aff_item">
+                        <div class="icon">
+                          <i class="far fa-user-check"></i>
+                        </div>
+                        <div class="sm_content">
+                          <p>[affiliates.table.conversion_rate]</p>
+                          <h4>[user.affiliates.conversion_rate]%</h4>
+                        </div>
+                      </div>
+                      <div class="sm_aff_item">
+                        <div class="icon">
+                          <i class="far fa-badge-dollar"></i>
+                        </div>
+                        <div class="sm_content">
+                          <p>[affiliates.table.total_earning]</p>
+                          <h4>
+                            [panel.currency.symbol]
+                            [user.affiliates.total_earning]
+                          </h4>
+                        </div>
+                      </div>
+                      <div class="sm_aff_item">
+                        <div class="icon">
+                          <i class="far fa-sack-dollar"></i>
+                        </div>
+                        <div class="sm_content">
+                          <p>[affiliates.table.unpaid_earnings]</p>
+                          <h4>
+                            [panel.currency.symbol]
+                            [user.affiliates.unpaid_earning]
+                          </h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+             
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
