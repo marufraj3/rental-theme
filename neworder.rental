@@ -1,1588 +1,858 @@
 <div class="main_container" id="main_container">
-  <div class="content_area">
-    <div class="content neworder_page">
+    <div class="content_area">
+      <div class="content">
+        <!-- page and other top info -->
+        
 
-      <!-- ===================================================================
-           NEW ORDER · page styles
-           Everything global (shell, buttons, forms, cards, tabs) comes from
-           layout.rental. Only this page's own blocks live here.
-           ==================================================================== -->
-      <style>
-        /* ---- 1. stat strip -------------------------------------------------- */
-        .neworder_page .np_stats {
-          display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: var(--s-3);
-          margin-bottom: var(--s-4);
-        }
-        .neworder_page .np_stat {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          min-width: 0;
-          padding: 14px 16px;
-          background: var(--surface);
-          border: 1px solid var(--border);
-          border-radius: var(--radius);
-          box-shadow: var(--shadow-xs);
-          transition: box-shadow var(--t) var(--ease), transform var(--t) var(--ease);
-        }
-        .neworder_page .np_stat:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-        .neworder_page .np_stat .np_stat_icon {
-          display: grid;
-          place-items: center;
-          flex: 0 0 auto;
-          width: 40px;
-          height: 40px;
-          border-radius: var(--radius-sm);
-          background: var(--surface-muted);
-          color: var(--brand-700);
-          font-size: 15px;
-        }
-        .neworder_page .np_stat .np_stat_body { min-width: 0; }
-        .neworder_page .np_stat .np_stat_label {
-          display: block;
-          margin-bottom: 2px;
-          color: var(--text-muted);
-          font-size: var(--fs-xs);
-          font-weight: 500;
-          letter-spacing: .04em;
-          text-transform: uppercase;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-        }
-        .neworder_page .np_stat .np_stat_value {
-          display: block;
-          color: var(--text-strong);
-          font-size: var(--fs-lg);
-          font-weight: 700;
-          line-height: 1.2;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-        }
-        .nightmode .neworder_page .np_stat { background: var(--surface-muted); border-color: var(--border-strong); }
-        .nightmode .neworder_page .np_stat .np_stat_icon { background: var(--surface-night-4); color: var(--brand-100); }
-        .nightmode .neworder_page .np_stat .np_stat_value { color: var(--text); }
+        <!-- // page and other top info -->
+        
 
-        /* ---- 2. announcement + ticker -------------------------------------- */
-        .neworder_page .np_announce {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: var(--s-4);
-          padding: 14px 18px;
-          background: var(--surface);
-          border: 1px solid var(--border);
-          border-left: 3px solid var(--brand-600);
-          border-radius: var(--radius);
-          box-shadow: var(--shadow-xs);
-        }
-        .neworder_page .np_announce h4 {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          margin: 0 0 4px;
-          font-size: var(--fs-md);
-          font-weight: 700;
-          color: var(--text-strong);
-        }
-        .neworder_page .np_announce p { margin: 0; color: var(--text-muted); font-size: var(--fs-sm); }
-        .neworder_page .np_announce a { color: var(--brand-700); font-weight: 600; }
-        .neworder_page .np_announce .btn { flex: 0 0 auto; }
-        .neworder_page .np_ticker {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          margin-top: var(--s-3);
-          padding: 9px 14px;
-          background: var(--surface-muted);
-          border: 1px solid var(--border);
-          border-radius: var(--radius-sm);
-          color: var(--text-muted);
-          font-size: var(--fs-sm);
-        }
-        .neworder_page .np_ticker i { color: var(--brand-600); }
-        .neworder_page .np_ticker marquee { flex: 1 1 auto; min-width: 0; }
-        .nightmode .neworder_page .np_announce { background: var(--surface-muted); border-color: var(--border-strong); border-left-color: var(--brand-400); }
-        .nightmode .neworder_page .np_announce h4 { color: var(--text); }
-        .nightmode .neworder_page .np_ticker { background: var(--surface-inset); border-color: var(--border-strong); }
+       
+ 
+ 
 
-        /* ---- 3. platform filters (compact icon grid + collapse bar) ----------- */
-        .neworder_page .np_platforms { margin: var(--s-4) 0; }
-        .neworder_page .np_filters_wrap {
-          display: grid;
-          grid-template-rows: 1fr;
-          transition: grid-template-rows .32s var(--ease), opacity .24s var(--ease);
-        }
-        .neworder_page .np_platforms.is_collapsed .np_filters_wrap { grid-template-rows: 0fr; opacity: 0; }
-        .neworder_page .np_filters {
-          display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
-          gap: 8px;
-          min-height: 0;
-          overflow: hidden;
-          padding: 4px 4px 12px;
-          margin: -4px -4px 0;
-        }
-        .neworder_page .np_filters .btn_filter {
-          position: relative;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          height: 46px;
-          padding: 0;
-          background: var(--surface);
-          border: 1px solid var(--border);
-          border-radius: var(--radius-sm);
-          color: var(--brand-700);
-          font-size: 19px;
-          line-height: 1;
-          cursor: pointer;
-          animation: np-tile-in .38s var(--ease) backwards;
-          animation-delay: calc(var(--i, 0) * 24ms);
-          transition: transform var(--t) var(--ease), border-color var(--t-fast) var(--ease),
-                      background var(--t-fast) var(--ease), box-shadow var(--t) var(--ease),
-                      color var(--t-fast) var(--ease);
-        }
-        .neworder_page .np_filters .btn_filter i { transition: transform var(--t) var(--ease); }
-        .neworder_page .np_filters .btn_filter .filter_txt {
-          position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
-          overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-        }
-        .neworder_page .np_filters .btn_filter:hover {
-          transform: translateY(-2px);
-          border-color: var(--brand-300);
-          background: var(--brand-50);
-          box-shadow: var(--shadow-sm);
-        }
-        .neworder_page .np_filters .btn_filter:hover i { transform: scale(1.12); }
-        .neworder_page .np_filters .btn_filter:active { transform: translateY(0) scale(.96); }
-        .neworder_page .np_filters .btn_filter:focus-visible { outline: 0; box-shadow: var(--ring); }
-        .neworder_page .np_filters .btn_filter.activeItem {
-          background: var(--brand-700);
-          border-color: var(--brand-700);
-          color: #fff;
-          box-shadow: 0 4px 12px rgba(8, 120, 37, .28);
-        }
-
-        .neworder_page .np_platform_bar {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 10px;
-          width: 100%;
-          min-height: 46px;
-          padding: 0 16px;
-          background: var(--brand-700);
-          border: 0;
-          border-radius: var(--radius);
-          color: #fff;
-          font-size: var(--fs-base);
-          font-weight: 600;
-          cursor: pointer;
-          transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
-        }
-        .neworder_page .np_platform_bar:hover { background: var(--brand-800); }
-        .neworder_page .np_platform_bar:active { transform: scale(.99); }
-        .neworder_page .np_platform_bar:focus-visible { outline: 0; box-shadow: var(--ring); }
-        .neworder_page .np_platform_bar i { font-size: 11px; transition: transform var(--t) var(--ease); }
-        .neworder_page .np_platforms.is_collapsed .np_platform_bar i { transform: rotate(180deg); }
-        .neworder_page .np_platform_label { transition: opacity .16s var(--ease); }
-
-        .nightmode .neworder_page .np_filters .btn_filter { background: var(--surface-muted); border-color: var(--border-strong); color: var(--night-accent); }
-        .nightmode .neworder_page .np_filters .btn_filter:hover { background: var(--surface-night-4); border-color: var(--brand-400); }
-        .nightmode .neworder_page .np_filters .btn_filter.activeItem { background: var(--brand-500); border-color: var(--brand-500); color: #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, .35); }
-        .nightmode .neworder_page .np_platform_bar { background: var(--surface-night-4); color: var(--night-accent); border: 1px solid var(--night-line-strong); }
-        .nightmode .neworder_page .np_platform_bar:hover { background: var(--surface-night-3); }
-        @keyframes np-tile-in { from { opacity: 0; transform: translateY(8px) scale(.94); } to { opacity: 1; transform: none; } }
-
-        /* ---- 4. low balance notice ----------------------------------------- */
-        .neworder_page .np_low_balance {
-          display: none;
-          align-items: center;
-          gap: 10px;
-          margin-bottom: var(--s-4);
-          padding: 12px 16px;
-          background: var(--warn-soft);
-          border: 1px solid var(--warn-line);
-          border-radius: var(--radius);
-          color: var(--warn-ink);
-          font-size: var(--fs-sm);
-          font-weight: 600;
-        }
-        .neworder_page .np_low_balance.is_visible { display: flex; }
-        .neworder_page .np_low_balance i { font-size: var(--fs-md); }
-        .neworder_page .np_low_balance span { flex: 1 1 auto; }
-        .neworder_page .np_low_balance .btn {
-          flex: 0 0 auto;
-          padding: 6px 14px;
-          background: var(--warn);
-          border-color: var(--warn);
-          color: #fff;
-          font-size: var(--fs-xs);
-        }
-        .neworder_page .np_low_balance .np_close {
-          display: grid;
-          place-items: center;
-          flex: 0 0 auto;
-          width: 26px;
-          height: 26px;
-          border: 0;
-          border-radius: 50%;
-          background: transparent;
-          color: inherit;
-          font-size: 18px;
-          line-height: 1;
-          cursor: pointer;
-          opacity: .7;
-        }
-        .neworder_page .np_low_balance .np_close:hover { opacity: 1; background: var(--warn-line); }
-        .nightmode .neworder_page .np_low_balance { background: rgba(245, 158, 11, .12); border-color: rgba(245, 158, 11, .38); color: var(--warn); }
-
-        /* ---- 5. form card --------------------------------------------------- */
-        .neworder_page .np_grid {
-          display: grid;
-          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-          gap: var(--s-4);
-          align-items: start;
-        }
-        .neworder_page .np_card {
-          background: var(--surface);
-          border: 1px solid var(--border);
-          border-radius: var(--radius-lg);
-          box-shadow: var(--shadow-xs);
-          overflow: hidden;
-        }
-        .neworder_page .np_card_head {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          padding: 14px 18px;
-          border-bottom: 1px solid var(--border);
-          background: var(--surface-sunken);
-        }
-        .neworder_page .np_card_head i {
-          display: grid;
-          place-items: center;
-          width: 30px;
-          height: 30px;
-          border-radius: var(--radius-sm);
-          background: var(--brand-gradient-fallback);
-          background: var(--brand-gradient);
-          color: #fff;
-          font-size: 13px;
-        }
-        .neworder_page .np_card_head h3 {
-          margin: 0;
-          font-size: var(--fs-md);
-          font-weight: 700;
-          color: var(--text-strong);
-        }
-        .neworder_page .np_card_body { padding: 18px; }
-        .nightmode .neworder_page .np_card { background: var(--surface-muted); border-color: var(--border-strong); }
-        .nightmode .neworder_page .np_card_head { background: var(--surface-night-4); border-color: var(--border-strong); }
-        .nightmode .neworder_page .np_card_head h3 { color: var(--text); }
-
-        /* tab strip inside the card */
-        .neworder_page .np_tabs {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 6px;
-          margin-bottom: var(--s-4);
-          padding: 4px;
-          background: var(--surface-muted);
-          border: 1px solid var(--border);
-          border-radius: var(--radius);
-        }
-        .neworder_page .np_tabs .nav-link {
-          display: inline-flex;
-          align-items: center;
-          gap: 7px;
-          padding: 8px 15px;
-          border: 1px solid transparent;
-          border-radius: var(--radius-sm);
-          background: transparent;
-          color: var(--text-muted);
-          font-size: var(--fs-sm);
-          font-weight: 600;
-          cursor: pointer;
-        }
-        .neworder_page .np_tabs .nav-link:hover { background: var(--brand-50); color: var(--brand-800); }
-        .neworder_page .np_tabs .nav-link.active {
-          background: var(--surface);
-          border-color: var(--border);
-          color: var(--brand-800);
-          box-shadow: var(--shadow-xs);
-        }
-        .nightmode .neworder_page .np_tabs { background: var(--surface-inset); border-color: var(--border-strong); }
-        .nightmode .neworder_page .np_tabs .nav-link { color: var(--text-muted); }
-        .nightmode .neworder_page .np_tabs .nav-link.active { background: var(--surface-night-4); border-color: var(--border-strong); color: var(--brand-100); }
-
-        /* service description block */
-        .neworder_page .np_desc {
-          margin: 0 0 var(--s-4);
-          padding: 12px 14px;
-          background: var(--surface-sunken);
-          border: 1px dashed var(--border-strong);
-          border-radius: var(--radius-sm);
-          color: var(--text-muted);
-          font-size: var(--fs-sm);
-          line-height: 1.55;
-        }
-        .neworder_page .np_desc:empty { display: none; }
-        .neworder_page .np_desc strong { color: var(--text); }
-        .nightmode .neworder_page .np_desc { background: var(--surface-inset); border-color: var(--border-strong); }
-
-        /* quantity meta line */
-        .neworder_page .np_minmax {
-          display: flex;
-          gap: 14px;
-          margin-top: 6px;
-          color: var(--text-muted);
-          font-size: var(--fs-xs);
-        }
-        .neworder_page .np_minmax b { color: var(--text); font-weight: 600; }
-
-        /* charge box */
-        .neworder_page #charge {
-          background: var(--brand-50);
-          border-color: var(--brand-200);
-          color: var(--brand-900);
-          font-weight: 700;
-        }
-        .nightmode .neworder_page #charge { background: var(--surface-inset); border-color: var(--border-strong); color: var(--brand-100); }
-
-        /* submit row */
-        .neworder_page .np_submit {
-          display: flex;
-          align-items: center;
-          gap: var(--s-3);
-          margin-top: var(--s-4);
-          padding-top: var(--s-4);
-          border-top: 1px solid var(--border);
-        }
-        .neworder_page .np_submit .btn {
-          flex: 1 1 auto;
-          padding: 12px 22px;
-          font-size: var(--fs-md);
-        }
-        .neworder_page .np_submit .np_secure {
-          flex: 0 0 auto;
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          color: var(--text-muted);
-          font-size: var(--fs-xs);
-          white-space: nowrap;
-        }
-        .neworder_page .np_submit .np_secure i { color: var(--brand-600); }
-
-        /* drip feed block */
-        .neworder_page #dripfeed .depend-fields {
-          margin-top: var(--s-3);
-          padding: 12px 14px;
-          background: var(--surface-sunken);
-          border: 1px solid var(--border);
-          border-radius: var(--radius-sm);
-        }
-        .neworder_page #order_check label { font-weight: 600; }
-        .nightmode .neworder_page #dripfeed .depend-fields { background: var(--surface-inset); border-color: var(--border-strong); }
-
-        /* ---- 6. notice / news column --------------------------------------- */
-        .neworder_page .np_notice_img {
-          overflow: hidden;
-          margin-bottom: var(--s-3);
-          border-radius: var(--radius-sm);
-        }
-        .neworder_page .np_notice_img img { display: block; width: 100%; height: auto; }
-        .neworder_page .np_notice_body h3,
-        .neworder_page .np_notice_body h4 {
-          margin: 0 0 6px;
-          font-size: var(--fs-md);
-          font-weight: 700;
-          color: var(--text-strong);
-        }
-        .neworder_page .np_notice_body p {
-          margin: 0 0 6px;
-          color: var(--text-muted);
-          font-size: var(--fs-sm);
-          line-height: 1.6;
-        }
-        .nightmode .neworder_page .np_notice_body h3,
-        .nightmode .neworder_page .np_notice_body h4 { color: var(--text); }
-
-        /* news timeline */
-        .neworder_page .np_news { list-style: none; margin: 0; padding: 0; }
-        .neworder_page .np_news li {
-          position: relative;
-          margin-bottom: var(--s-3);
-          padding: 12px 14px 12px 16px;
-          background: var(--surface-sunken);
-          border: 1px solid var(--border);
-          border-left: 3px solid var(--brand-500);
-          border-radius: var(--radius-sm);
-          list-style: none;
-        }
-        .neworder_page .np_news li .date {
-          display: block;
-          margin-bottom: 4px;
-          color: var(--text-faint);
-          font-size: var(--fs-xs);
-          font-weight: 600;
-          letter-spacing: .04em;
-          text-transform: uppercase;
-        }
-        .neworder_page .np_news li b { color: var(--text-strong); }
-        .neworder_page .np_news li p { margin: 0; color: var(--text-muted); font-size: var(--fs-sm); line-height: 1.6; }
-        .neworder_page .np_news_empty { color: var(--text-muted); font-size: var(--fs-sm); }
-        .nightmode .neworder_page .np_news li { background: var(--surface-inset); border-color: var(--border-strong); border-left-color: var(--brand-400); }
-
-        /* ---- 7. rule list --------------------------------------------------- */
-        .neworder_page .np_rules {
-          margin: 0;
-          padding: 0;
-          list-style: none;
-        }
-        .neworder_page .np_rules li {
-          display: flex;
-          align-items: flex-start;
-          gap: 10px;
-          padding: 8px 0;
-          border-bottom: 1px solid var(--border);
-          color: var(--text-muted);
-          font-size: var(--fs-sm);
-          line-height: 1.55;
-          list-style: none;
-        }
-        .neworder_page .np_rules li:last-child { border-bottom: 0; }
-        .neworder_page .np_rules li i { flex: 0 0 auto; margin-top: 3px; color: var(--brand-600); font-size: 12px; }
-        .neworder_page .np_rules li b { color: var(--text); font-weight: 600; }
-        .nightmode .neworder_page .np_rules li { border-color: var(--border-strong); }
-
-        /* ---- 8. responsive -------------------------------------------------- */
-        @media (max-width: 1200px) {
-          .neworder_page .np_stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-        @media (max-width: 992px) {
-          .neworder_page .np_grid { grid-template-columns: minmax(0, 1fr); }
-        }
-        @media (max-width: 768px) {
-          .neworder_page .np_announce { flex-direction: column; align-items: flex-start; }
-          .neworder_page .np_announce .btn { width: 100%; }
-          .neworder_page .np_card_body { padding: 14px; }
-          .neworder_page .np_submit { flex-direction: column; align-items: stretch; }
-          .neworder_page .np_submit .np_secure { justify-content: center; }
-        }
-        @media (max-width: 576px) {
-          .neworder_page .np_stats { grid-template-columns: minmax(1, 1fr); }
-          .neworder_page .np_tabs { flex-wrap: nowrap; overflow-x: auto; }
-          .neworder_page .np_tabs .nav-link { white-space: nowrap; }
-          .neworder_page .np_filters { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-          .neworder_page .np_filters .btn_filter { height: 44px; }
-        }
-
-        /* ---- 9. animated dropdown (select[data-rp-select]) -------------------
-           The native <select> stays in the DOM, hidden, so the panel's own
-           scripts, onchange handlers and the form post keep working.
-           Opens as a floating, scrollable list right under the field. */
-        .rp_dd { position: relative; }
-        .rp_dd .rp_dd_native {
-          position: absolute; left: 0; bottom: 0; width: 100%; height: 1px;
-          margin: 0; padding: 0; border: 0; opacity: 0; pointer-events: none;
-        }
-        .rp_dd_trigger {
-          display: flex; align-items: center; gap: 10px;
-          width: 100%; min-height: 48px; padding: 9px 14px;
-          background: var(--surface-sunken);
-          border: 1px solid var(--border);
-          border-radius: var(--radius);
-          color: var(--text); font: inherit; font-size: var(--fs-base); text-align: left; cursor: pointer;
-          transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease),
-                      background var(--t-fast) var(--ease);
-        }
-        .rp_dd_trigger:hover { border-color: var(--brand-300); }
-        .rp_dd_trigger:focus-visible,
-        .rp_dd.is_open .rp_dd_trigger {
-          outline: 0; background: var(--surface); border-color: var(--brand-500); box-shadow: var(--ring);
-        }
-        .rp_dd_trigger:disabled { opacity: .6; cursor: not-allowed; }
-        .rp_dd_value { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-        .rp_dd_t, .rp_dd_m { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .rp_dd_t { font-weight: 500; }
-        .rp_dd_m { margin-top: 1px; font-size: var(--fs-xs); color: var(--text-muted); }
-        .rp_dd_ph { color: var(--text-faint); }
-        .rp_dd_ic { flex: 0 0 20px; width: 20px; text-align: center; font-size: 16px; color: var(--brand-700); }
-        .rp_dd_chev {
-          flex: 0 0 auto; width: 12px; height: 12px; color: var(--brand-700);
-          transition: transform var(--t) var(--ease);
-        }
-        .rp_dd.is_open .rp_dd_chev { transform: rotate(180deg); }
-
-        .rp_dd_panel {
-          position: fixed; left: 0; top: 0; z-index: 3010;
-          display: flex; flex-direction: column;
-          background: var(--surface);
-          border: 1px solid var(--border);
-          border-radius: var(--radius);
-          box-shadow: var(--shadow-lg);
-          overflow: hidden;
-          opacity: 0; visibility: hidden;
-          transform: translateY(-6px) scale(.98);
-          transform-origin: top center;
-          transition: opacity .16s var(--ease), transform .22s var(--ease), visibility 0s linear .22s;
-        }
-        .rp_dd_panel.is_up { transform: translateY(6px) scale(.98); transform-origin: bottom center; }
-        .rp_dd_panel.is_open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-
-        .rp_dd_searchwrap {
-          display: flex; align-items: center; gap: 8px;
-          margin: 8px; padding: 0 10px;
-          background: var(--surface-sunken);
-          border: 1px solid var(--border);
-          border-radius: var(--radius-sm);
-          color: var(--text-faint); font-size: var(--fs-sm);
-          transition: border-color var(--t-fast) var(--ease);
-        }
-        .rp_dd_searchwrap:focus-within { border-color: var(--brand-500); }
-        .rp_dd_search {
-          flex: 1; min-width: 0; padding: 9px 0; border: 0; outline: 0;
-          background: transparent; color: var(--text); font: inherit; font-size: var(--fs-sm);
-        }
-
-        .rp_dd_list {
-          position: relative; margin: 0; padding: 0; list-style: none;
-          overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
-          scrollbar-width: thin; scrollbar-color: var(--brand-300) transparent; outline: 0;
-        }
-        .rp_dd_list::-webkit-scrollbar { width: 6px; }
-        .rp_dd_list::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 6px; }
-        .rp_dd_list::-webkit-scrollbar-thumb:hover { background: var(--brand-300); }
-        .rp_dd_item {
-          display: flex; align-items: flex-start; gap: 10px;
-          padding: 11px 14px;
-          border-bottom: 1px solid var(--border);
-          color: var(--text); font-size: var(--fs-base); line-height: 1.4; cursor: pointer;
-          transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
-        }
-        .rp_dd_item:last-child { border-bottom: 0; }
-        .rp_dd_item .rp_dd_ic { margin-top: 2px; }
-        .rp_dd_body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-        .rp_dd_it { font-weight: 500; overflow-wrap: anywhere; }
-        .rp_dd_im { margin-top: 2px; font-size: var(--fs-xs); color: var(--text-muted); overflow-wrap: anywhere; }
-        .rp_dd_check {
-          flex: 0 0 auto; width: 15px; height: 15px; margin-top: 3px; color: var(--brand-600);
-          opacity: 0; transform: scale(.5);
-          transition: opacity var(--t-fast) var(--ease), transform var(--t) var(--ease);
-        }
-        .rp_dd_item.is_focus { background: var(--brand-50); }
-        .rp_dd_item.is_selected { color: var(--brand-800); }
-        .rp_dd_item.is_selected .rp_dd_it { font-weight: 600; }
-        .rp_dd_item.is_selected .rp_dd_check { opacity: 1; transform: none; }
-        .rp_dd_item.is_disabled { opacity: .45; cursor: not-allowed; }
-        .rp_dd_group {
-          padding: 10px 14px 4px; font-size: 11px; font-weight: 700;
-          letter-spacing: .06em; text-transform: uppercase; color: var(--text-faint);
-          background: var(--surface-sunken);
-        }
-        .rp_dd_empty { padding: 20px 14px; text-align: center; font-size: var(--fs-sm); color: var(--text-muted); }
-        .rp_dd_panel.is_enter .rp_dd_item {
-          animation: rp-dd-in .24s var(--ease) backwards;
-          animation-delay: calc(var(--i, 0) * 16ms);
-        }
-        @keyframes rp-dd-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-        @media (max-width: 576px) { .rp_dd_search { font-size: 16px; } }
-
-        .nightmode .rp_dd_trigger { background: var(--surface-night-5); border-color: var(--night-line-strong); color: var(--on-dark); }
-        .nightmode .rp_dd_trigger:hover { border-color: var(--brand-400); }
-        .nightmode .rp_dd_trigger:focus-visible,
-        .nightmode .rp_dd.is_open .rp_dd_trigger { background: var(--surface-night-3); border-color: var(--night-accent); }
-        .nightmode .rp_dd_m, .nightmode .rp_dd_im, .nightmode .rp_dd_empty { color: var(--on-dark-muted); }
-        .nightmode .rp_dd_ic, .nightmode .rp_dd_chev, .nightmode .rp_dd_check { color: var(--night-accent); }
-        .nightmode .rp_dd_panel { background: var(--surface-night-3); border-color: var(--night-line-strong); }
-        .nightmode .rp_dd_item { color: var(--on-dark); border-bottom-color: var(--night-line); }
-        .nightmode .rp_dd_item.is_focus { background: var(--surface-night-4); }
-        .nightmode .rp_dd_item.is_selected { color: var(--night-accent); }
-        .nightmode .rp_dd_group { background: var(--surface-night-5); color: var(--on-dark-muted); }
-        .nightmode .rp_dd_searchwrap { background: var(--surface-night-5); border-color: var(--night-line); }
-        .nightmode .rp_dd_search { color: var(--on-dark); }
-      </style>
-
-      <!-- ================================================================== -->
-      <!--  1. STAT STRIP                                                     -->
-      <!-- ================================================================== -->
-      <section class="np_stats">
-        <div class="np_stat">
-          <div class="np_stat_icon"><i class="fas fa-user"></i></div>
-          <div class="np_stat_body">
-            <span class="np_stat_label">Account</span>
-            <span class="np_stat_value">[user.username]</span>
-          </div>
-        </div>
-        <div class="np_stat">
-          <div class="np_stat_icon"><i class="fas fa-shopping-bag"></i></div>
-          <div class="np_stat_body">
-            <span class="np_stat_label">Last order</span>
-            <span class="np_stat_value">[panel.last_order_id]</span>
-          </div>
-        </div>
-        <div class="np_stat">
-          <div class="np_stat_icon"><i class="fas fa-wallet"></i></div>
-          <div class="np_stat_body">
-            <span class="np_stat_label">Balance</span>
-            <span class="np_stat_value" id="userBalance">[panel.currency.symbol][user.available_funds]</span>
-          </div>
-        </div>
-        <div class="np_stat">
-          <div class="np_stat_icon"><i class="fas fa-chart-pie"></i></div>
-          <div class="np_stat_body">
-            <span class="np_stat_label">Total spent</span>
-            <span class="np_stat_value">[panel.currency.symbol][user.total_spent]</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================== -->
-      <!--  2. ANNOUNCEMENT + TICKER                                          -->
-      <!-- ================================================================== -->
-      <div class="np_announce">
-        <div class="np_announce_text">
-          <h4><i class="fas fa-bullhorn"></i> Announcement</h4>
-          <p>
-            Join our
-            <a href="https://t.me/mabdsmmm" target="_blank" rel="noopener">Telegram Channel</a>
-            to get every update, drop and restock first.
-          </p>
-        </div>
-        <a href="https://t.me/mabdsmmm" target="_blank" rel="noopener" class="btn btn-primary">
-          <i class="fab fa-telegram-plane"></i> Join now
-        </a>
-      </div>
-
-      <div class="np_ticker">
-        <i class="fas fa-info-circle"></i>
-        <marquee>
-          Support is available daily from 9 AM to 1 AM — reach out any time. Before placing an
-          order, please read the service description; contact us on WhatsApp for any issue.
-        </marquee>
-      </div>
-
-      <!-- ================================================================== -->
-      <!--  3. PLATFORM FILTERS                                               -->
-      <!--     onclick / filter value / gif stay exactly as the panel expects  -->
-      <!-- ================================================================== -->
-      <div class="np_platforms" id="npPlatforms">
-        <div class="np_filters_wrap" id="npFiltersWrap">
-          <div class="np_filters" id="categoryFIlterWraper">
-            <button class="btn_filter activeItem" type="button" title="All platforms" data-label="All platforms" onclick="filterStarted(this,'all')">
-              <i class="fas fa-th-large" aria-hidden="true"></i>
-              <span class="filter_txt">Everything</span>
-            </button>
-            <button class="btn_filter" type="button" title="Facebook" data-label="Facebook" onclick="filterStarted(this,'facebook')">
-              <i class="fab fa-facebook-f" aria-hidden="true"></i>
-              <span class="filter_txt">Facebook</span>
-            </button>
-            <button class="btn_filter" type="button" title="YouTube" data-label="YouTube" onclick="filterStarted(this,'youtube')">
-              <i class="fab fa-youtube" aria-hidden="true"></i>
-              <span class="filter_txt">YouTube</span>
-            </button>
-            <button class="btn_filter" type="button" title="Instagram" data-label="Instagram" onclick="filterStarted(this,'instagram')">
-              <i class="fab fa-instagram" aria-hidden="true"></i>
-              <span class="filter_txt">Instagram</span>
-            </button>
-            <button class="btn_filter" type="button" title="Twitter" data-label="Twitter" onclick="filterStarted(this,'Twitter')">
-              <i class="fab fa-twitter" aria-hidden="true"></i>
-              <span class="filter_txt">Twitter</span>
-            </button>
-            <button class="btn_filter" type="button" title="Spotify" data-label="Spotify" onclick="filterStarted(this,'Spotify')">
-              <i class="fab fa-spotify" aria-hidden="true"></i>
-              <span class="filter_txt">Spotify</span>
-            </button>
-            <button class="btn_filter" type="button" title="TikTok" data-label="TikTok" onclick="filterStarted(this,'Tiktok')">
-              <i class="fab fa-tiktok" aria-hidden="true"></i>
-              <span class="filter_txt">TikTok</span>
-            </button>
-            <button class="btn_filter" type="button" title="LinkedIn" data-label="LinkedIn" onclick="filterStarted(this,'Linkedin')">
-              <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-              <span class="filter_txt">LinkedIn</span>
-            </button>
-            <button class="btn_filter" type="button" title="Telegram" data-label="Telegram" onclick="filterStarted(this,'Telegram')">
-              <i class="fab fa-telegram-plane" aria-hidden="true"></i>
-              <span class="filter_txt">Telegram</span>
-            </button>
-            <button class="btn_filter" type="button" title="Discord" data-label="Discord" onclick="filterStarted(this,'Discord')">
-              <i class="fab fa-discord" aria-hidden="true"></i>
-              <span class="filter_txt">Discord</span>
-            </button>
-            <button class="btn_filter" type="button" title="Website Traffic" data-label="Website Traffic" onclick="filterStarted(this,'Traffic')">
-              <i class="fas fa-globe" aria-hidden="true"></i>
-              <span class="filter_txt">Website Traffic</span>
-            </button>
-            <button class="btn_filter" type="button" title="SoundCloud" data-label="SoundCloud" onclick="filterOthers(this,'Soundcloud')">
-              <i class="fab fa-soundcloud" aria-hidden="true"></i>
-              <span class="filter_txt">SoundCloud</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- ================================================================== -->
-      <!--  4. LOW BALANCE NOTICE                                             -->
-      <!-- ================================================================== -->
-      <div class="np_low_balance" id="lowBalanceAlert">
-        <i class="fas fa-exclamation-triangle"></i>
-        <span>Your balance is running low — top up before placing your next order.</span>
-        <a href="/addfunds" class="btn btn-primary">Add funds</a>
-        <button type="button" class="np_close" id="closeLowBalance" aria-label="Dismiss">&times;</button>
-      </div>
-
-      <!-- ================================================================== -->
-      <!--  5. ORDER FORM + NOTICE                                            -->
-      <!-- ================================================================== -->
-      <div class="np_grid">
-
-        <!-- ---------------- order form ---------------- -->
-        <div class="np_card">
-          <div class="np_card_head">
-            <i class="fas fa-cart-plus"></i>
-            <h3>Place a new order</h3>
-          </div>
-          <div class="np_card_body" id="newOrderTabsWrap">
-
-            <ul class="nav nav-pills np_tabs" id="pills-tab" role="tablist">
-              <li class="nav-item" role="presentation">
-                <button class="nav-link active" id="pills-order-tab" data-toggle="pill" data-target="#pills-order"
-                  type="button" role="tab" aria-controls="pills-order" aria-selected="true">
-                  <i class="fas fa-shopping-cart"></i> New order
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <a class="nav-link" href="/addfunds">
-                  <i class="far fa-credit-card"></i> Add funds
-                </a>
-              </li>
-            </ul>
-
-            <div class="tab-content" id="pills-tabContent">
-              <div class="tab-pane fade show active" id="pills-order" role="tabpanel"
-                aria-labelledby="pills-order-tab">
-
-                [error_message]
-
-                <form method="post" action="">
-                  <div class="form-group">
-                    <label class="control-label" for="orderCategory">[addorder.form.category]</label>
-                    <select name="category" id="orderCategory" class="custom-select form-control" data-rp-select data-rp-icons>
-                      [addorder.form.category.list]
-                    </select>
-                  </div>
-
-                  <div class="form-group">
-                    <label class="control-label" for="OrderService">[addorder.form.service]</label>
-                    <select name="service_id" onchange="addon_details(event)" id="OrderService" data-rp-select data-rp-icons
-                      class="form-control custom-select">
-                      [addorder.form.services.list]
-                    </select>
-                  </div>
-
-                  <div class="np_desc" data-id="serviceDesc" id="description"></div>
-
-                  <div class="form-group" id="order_link">
-                    <label class="control-label" for="link">[addorder.form.link]</label>
-                    <input class="form-control" name="order_url" id="link" type="text" />
-                  </div>
-
-                  <p id="addon">
-
-                  <div class="form-group" id="have_comment" style="display: none;">
-                    <label for="service_comments">[addorder.form.comments]</label>
-                    <textarea name="comments" id="service_comments" class="form-control" rows="4"
-                      placeholder="1 comment per line"></textarea>
-                  </div>
-
-                  <div class="form-group" id="order_quantity" style="display: none;">
-                    <label class="control-label" for="order_count">[addorder.form.amount]</label>
-                    <input class="form-control" id="order_count" name="order_amount" type="text" />
-                    <div class="np_minmax">
-                      <span>Min <b class="service_min_amount_span"></b></span>
-                      <span>Max <b class="service_max_amount_span"></b></span>
-                    </div>
-                  </div>
-
-                  <div class="form-group" id="have_username" style="display: none;">
-                    <label for="service_usernames">[addorder.form.usernames]</label>
-                    <textarea name="usernames" id="service_usernames" class="form-control" rows="4"
-                      placeholder="1 username per line"></textarea>
-                  </div>
-
-                  <div class="form-group" id="have_hashtag" style="display: none;">
-                    <label for="service_hashtags">[addorder.form.hashtags]</label>
-                    <textarea name="hashtags" id="service_hashtags" class="form-control" rows="4"
-                      placeholder="1 hashtag per line"></textarea>
-                  </div>
-
-                  <div class="form-group" id="have_media" style="display: none;">
-                    <label for="service_medias">[addorder.form.medias]</label>
-                    <textarea name="medias" id="service_medias" class="form-control" rows="4"
-                      placeholder="1 media per line"></textarea>
-                  </div>
-
-                  <div class="form-group" id="order_posts" style="display: none;">
-                    <label class="control-label" for="total_posts">[addorder.form.newposts]</label>
-                    <input class="form-control" id="total_posts" name="total_posts" type="text" />
-                  </div>
-
-                  <div class="form-group fields" id="order_min" style="display: none;">
-                    <label class="control-label" for="order_count_extra">[addorder.form.newposts.quantity]</label>
-                    <div class="row">
-                      <div class="col-6" id="have_min" style="display: none;">
-                        <input class="form-control" id="order_count_extra" name="min_amount" value=""
-                          placeholder="[addorder.form.min]" type="text" />
-                      </div>
-                      <div class="col-6" id="have_max" style="display: none;">
-                        <input class="form-control" id="order_count_extra_max" name="max_amount" value=""
-                          placeholder="[addorder.form.max]" type="text" />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div id="dripfeed" style="display: none;">
-                    <div class="form-group fields" id="order_check">
-                      <div class="form-check">
-                        <input class="form-check-input" name="drip_feed_check" onclick="drip_feed_css()" value="1"
-                          id="field-orderform-fields-check" type="checkbox" />
-                        <label class="form-check-label" for="field-orderform-fields-check">[addorder.form.dripfeed]</label>
-                      </div>
-                      <div class="depend-fields" id="dripfeed-options" data-depend="field-orderform-fields-check">
-                        <div class="form-group">
-                          <label class="control-label" for="field-orderform-fields-runs">[addorder.form.runs]</label>
-                          <input class="form-control" name="runs" value="" id="field-orderform-fields-runs" type="text" />
-                        </div>
-                        <div class="form-group">
-                          <label class="control-label" for="field-orderform-fields-interval">[addorder.form.interval]</label>
-                          <input class="form-control" name="interval" value="" id="field-orderform-fields-interval" type="text" />
-                        </div>
-                        <div class="form-group">
-                          <label class="control-label" for="field-orderform-fields-total-quantity">[addorder.form.total_quantity]</label>
-                          <input class="form-control" name="total_quantity" value=""
-                            id="field-orderform-fields-total-quantity" readonly type="text" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="form-group fields" id="order_delay" style="display: none;">
-                    <div class="row">
-                      <div class="col-md-6">
-                        <label class="control-label" for="field-orderform-fields-delay">[addorder.form.delay]</label>
-                        <select class="form-control" name="delay" id="field-orderform-fields-delay" data-rp-select>
-                          <option value="0">No delay</option>
-                          <option value="300">5 minutes</option>
-                          <option value="600">10 minutes</option>
-                          <option value="900">15 minutes</option>
-                          <option value="1800">30 minutes</option>
-                          <option value="3600">60 minutes</option>
-                          <option value="5400">90 minutes</option>
-                        </select>
-                      </div>
-                      <div class="col-md-6">
-                        <label class="control-label" for="field-orderform-fields-expiry">[addorder.form.expiry]</label>
-                        <div class="input-group">
-                          <input class="form-control datetime" name="expiry" value=""
-                            id="field-orderform-fields-expiry" type="text" />
-                          <span class="input-group-btn">
-                            <button class="btn btn-default clear-datetime" onclick="remove_date()" type="button"
-                              data-rel="#field-orderform-fields-expiry">
-                              <i class="far fa-trash-alt"></i>
-                            </button>
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  </p>
-
-                  <div class="form-group" id="order_charge">
-                    <label class="control-label" for="charge">[addorder.form.charge]</label>
-                    <input class="form-control" id="charge" name="charge" disabled type="text" />
-                  </div>
-
-                  [panel.csrf_protection]
-                  <input type="hidden" name="place_order" value="place_order" />
-
-                  <div class="np_submit">
-                    <button type="submit" class="btn btn-primary" name="place_order">
-                      <i class="fas fa-paper-plane"></i> [addorder.form.submit_button]
-                    </button>
-                    <span class="np_secure"><i class="fas fa-lock"></i> Secure checkout</span>
-                  </div>
-                </form>
+    <!--    <div class="row">
+         <div class="col-md-12">
+              <div class="card card_v2  mb-5">
+                   <div class="card-body">
+                        [addorder.top-content]
+                   </div>
               </div>
-
-              <!-- extra panes kept so the panel's own handlers still find them -->
-              <div class="tab-pane fade" id="pills-favorite" role="tabpanel" aria-labelledby="pills-favorite-tab">
-                <div class="mt-3">
-                  <form action="" method="get" id="history-search">
-                    <div class="input-group">
-                      <input name="search" class="form-control" placeholder="Search orders" type="text" />
-                      <span class="input-group-btn">
-                        <button type="submit" class="btn btn_search"><i class="fas fa-search"></i></button>
-                      </span>
-                    </div>
-                  </form>
+         </div>
+        </div> -->
+     
+       <br>
+         <section class="section_49041" style="
+    margin-top: -30px;
+">
+     <br>
+          
+    <div class="container-fluid">
+    <div class="row" margin-right: -10px;>
+       <div class="col-lg-12">
+          <div class="user_statistic_wraper" style="">
+             <div class="statistic__item" style="height: 80px;
+">
+                <div class="icon" >
+                   <img src="https://i.imgur.com/Yj8AYHG.png" class="img-fluid" alt="" >
                 </div>
-              </div>
-
-              <div class="tab-pane fade" id="pills-search" role="tabpanel" aria-labelledby="pills-search-tab">
-                <small class="text-muted">
-                  Search a service by its ID. Check the <a href="/services">Services</a> page for the ID first.
-                </small>
-                <div id="error_search"></div>
-              </div>
-
-              <div class="tab-pane fade" id="pills-auto" role="tabpanel" aria-labelledby="pills-auto-tab">
-                <div class="alert alert-success">Auto subscriptions are coming soon.</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ---------------- notice + news ---------------- -->
-        <div class="np_card">
-          <div class="np_card_head">
-            <i class="fas fa-bell"></i>
-            <h3>Important notice</h3>
-          </div>
-          <div class="np_card_body">
-            <div class="np_tabs" id="pills-tab-notice">
-              <ul class="nav nav-pills" style="padding: 0; border: 0; background: none; gap: 6px;">
-                <li class="nav-item" role="presentation">
-                  <button class="nav-link active" id="pills-details-tab" data-toggle="pill"
-                    data-target="#pills-details" type="button" role="tab" aria-controls="pills-details"
-                    aria-selected="true">
-                    Notice
-                  </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                  <button class="nav-link" id="pills-news-tab" data-toggle="pill" data-target="#news" type="button"
-                    role="tab" aria-controls="news" aria-selected="false">
-                    <i class="far fa-list-alt"></i> Service update
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            <div class="tab-content">
-              <div class="tab-pane fade show active" id="pills-details" role="tabpanel"
-                aria-labelledby="pills-details-tab">
-                <div class="np_notice_img">
-                  <a href="https://pasteboard.co/ACPliD1hmry3.jpg" target="_blank" rel="noopener">
-                    <img src="https://cdn.mypanel.link/aeroj9/5gg3e7ht7dpmdrkj.jpg" class="img-fluid"
-                      alt="Order instructions" />
-                  </a>
+               <div class="user__data">
+                   <span >𝐔𝐬𝐞𝐫 𝐍𝐚𝐦𝐞
+ </span>
+                   <span style="font-weight:bold;font-size: 15px;"> [user.username]</span>
                 </div>
-                <div class="np_notice_body">
-                  <h3>Attention!</h3>
-                  <h4>Before ordering Instagram followers, disable the “Flag for review” option</h4>
-                  <p><strong>Guide</strong></p>
-                  <p>1. Go to “Settings and activity”.</p>
-                  <p>2. Select “Follow and invite friends”.</p>
-                  <p>3. Turn off the “Flag for review” option.</p>
+             </div>
+                
+ 
+             <div class="statistic__item" style="height: 80px;
+">
+                <div class="icon">
+                   <img src="https://cdn-icons-png.flaticon.com/128/9431/9431186.png" class="img-fluid" alt="" >
                 </div>
-              </div>
-
-              <div class="tab-pane fade" id="news" role="tabpanel" aria-labelledby="pills-news-tab">
-                <ul class="np_news" id="news_updates_div">
-                  <li class="np_news_empty">Loading updates…</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ================================================================== -->
-      <!--  6. SERVICE RULES                                                  -->
-      <!-- ================================================================== -->
-      <div class="np_grid" style="margin-top: var(--s-4);">
-        <div class="np_card">
-          <div class="np_card_head">
-            <i class="fas fa-shield-alt"></i>
-            <h3>Please read before you order</h3>
-          </div>
-          <div class="np_card_body">
-            <ul class="np_rules">
-              <li><i class="fas fa-circle"></i><span><b>No refill</b> — there is no guarantee in any case.</span></li>
-              <li><i class="fas fa-circle"></i><span><b>Refill</b> — if a drop happens you get it back.</span></li>
-              <li><i class="fas fa-circle"></i><span><b>Non-drop</b> — best quality service.</span></li>
-              <li><i class="fas fa-circle"></i><span><b>Lifetime</b> — a fully guaranteed service.</span></li>
-              <li><i class="fas fa-circle"></i><span>Orders are marked as completed if the link changes, is hidden, or the account is blocked.</span></li>
-              <li><i class="fas fa-circle"></i><span>A wrong link means no refill and no refund.</span></li>
-              <li><i class="fas fa-circle"></i><span><b>Order quantity like this:</b> 100, 200, 300, 500, 10 000.</span></li>
-              <li><i class="fas fa-circle"></i><span><b>Not like this:</b> 55, 61, 77, 122, 788, 1023, 5079.</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="np_card">
-          <div class="np_card_head">
-            <i class="fas fa-star"></i>
-            <h3>Why order here</h3>
-          </div>
-          <div class="np_card_body">
-            <ul class="np_rules">
-              <li><i class="fas fa-check"></i><span><b>100% non-drop</b> and lifetime guaranteed services.</span></li>
-              <li><i class="fas fa-check"></i><span><b>Fast start</b> — most orders begin within minutes.</span></li>
-              <li><i class="fas fa-check"></i><span><b>Real support</b> — daily from 9 AM to 1 AM.</span></li>
-              <li><i class="fas fa-check"></i><span><b>Refill or refund</b> — handled automatically where available.</span></li>
-            </ul>
-            <p class="mb-0" style="margin-top: var(--s-3); color: var(--text-muted); font-size: var(--fs-sm);">
-              Still unsure? Open a ticket — we answer before you spend.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- panel-injected content and its scripts stay at the very end -->
-      <div class="mt-4">[addorder.bottom-content]</div>
-
-      <script>
-        /* Animated dropdown for every <select data-rp-select>.
-           The native select is kept (hidden) and stays the source of truth:
-           choosing an item sets it and fires a real "change" event, and any
-           script that rewrites its options or sets .value is picked up too. */
-        (function () {
-          if (!window.MutationObserver) return;
-
-          var valueDesc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
-          var indexDesc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "selectedIndex");
-          var phone = window.matchMedia("(max-width: 576px)");
-          var current = null;
-
-          var CHEV = '<svg class="rp_dd_chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-          var CHECK = '<svg class="rp_dd_check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-          /* brand icon for an option: data-icon wins, else the first platform
-             name found in its text */
-          var BRANDS = [
-            ["facebook", "fab fa-facebook"], ["instagram", "fab fa-instagram"],
-            ["youtube", "fab fa-youtube"], ["twitter", "fab fa-twitter"],
-            ["spotify", "fab fa-spotify"], ["tiktok", "fab fa-tiktok"],
-            ["linkedin", "fab fa-linkedin"], ["telegram", "fab fa-telegram-plane"],
-            ["discord", "fab fa-discord"], ["soundcloud", "fab fa-soundcloud"],
-            ["whatsapp", "fab fa-whatsapp"], ["snapchat", "fab fa-snapchat-ghost"],
-            ["traffic", "fas fa-globe"], ["website", "fas fa-globe"]
-          ];
-          function iconFor(opt, text) {
-            var di = opt && opt.getAttribute("data-icon");
-            if (di && /^[\w\s-]+$/.test(di)) return di;
-            var low = text.toLowerCase(), best = -1, cls = "fas fa-layer-group";
-            for (var i = 0; i < BRANDS.length; i++) {
-              var at = low.indexOf(BRANDS[i][0]);
-              if (at > -1 && (best < 0 || at < best)) { best = at; cls = BRANDS[i][1]; }
-            }
-            return cls;
-          }
-
-          function clean(t) { return String(t || "").replace(/\s+/g, " ").trim(); }
-
-          /* "Name [Min: 100][Max: 5000] - $ 1.2"  ->  title + meta line */
-          function split(text) {
-            var m = text.match(/^([\s\S]*?)\s*(\[\s*Min[\s\S]*)$/i);
-            return m && m[1] ? { title: m[1], meta: m[2] } : { title: text, meta: "" };
-          }
-
-          function el(tag, cls, text) {
-            var n = document.createElement(tag);
-            if (cls) n.className = cls;
-            if (text !== undefined) n.textContent = text;
-            return n;
-          }
-
-          function Dropdown(select) {
-            var self = this;
-            this.select = select;
-            this.items = [];
-            this.focus = -1;
-            this.query = "";
-            this.raf = 0;
-
-            var label = select.id ? document.querySelector('label[for="' + select.id + '"]') : null;
-            this.title = label ? clean(label.textContent) : "Select";
-
-            this.wrap = el("div", "rp_dd");
-            select.parentNode.insertBefore(this.wrap, select);
-
-            this.trigger = el("button", "rp_dd_trigger");
-            this.trigger.type = "button";
-            this.trigger.setAttribute("aria-haspopup", "listbox");
-            this.trigger.setAttribute("aria-expanded", "false");
-            this.icons = select.hasAttribute("data-rp-icons");
-            this.trigger.innerHTML = (this.icons ? '<i class="rp_dd_ic"></i>' : "") +
-              '<span class="rp_dd_value"></span>' + CHEV;
-            this.iconEl = this.icons ? this.trigger.firstChild : null;
-            this.valueEl = this.trigger.querySelector(".rp_dd_value");
-
-            this.wrap.appendChild(this.trigger);
-            this.wrap.appendChild(select);
-            select.classList.add("rp_dd_native");
-            select.setAttribute("tabindex", "-1");
-            select.setAttribute("aria-hidden", "true");
-
-            this.panel = el("div", "rp_dd_panel");
-            this.panel.innerHTML =
-              '<div class="rp_dd_searchwrap"><i class="fas fa-search"></i>' +
-              '<input type="text" class="rp_dd_search" placeholder="Search…" autocomplete="off" aria-label="Search" /></div>' +
-              '<ul class="rp_dd_list" role="listbox" tabindex="-1"></ul>';
-            this.searchWrap = this.panel.querySelector(".rp_dd_searchwrap");
-            this.search = this.panel.querySelector(".rp_dd_search");
-            this.list = this.panel.querySelector(".rp_dd_list");
-            document.body.appendChild(this.panel);
-
-            /* trigger */
-            this.trigger.addEventListener("click", function () { self.isOpen() ? self.close() : self.open(); });
-            this.trigger.addEventListener("keydown", function (e) {
-              if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                if (!self.isOpen()) self.open();
-              }
-            });
-            if (label) {
-              label.addEventListener("click", function (e) { e.preventDefault(); self.trigger.focus(); });
-            }
-
-            /* panel */
-            this.list.addEventListener("click", function (e) {
-              var li = e.target.closest(".rp_dd_item");
-              if (li && !li.classList.contains("is_disabled")) self.choose(+li.getAttribute("data-index"));
-            });
-            this.list.addEventListener("mousemove", function (e) {
-              var li = e.target.closest(".rp_dd_item");
-              if (!li || li.classList.contains("is_disabled")) return;
-              for (var i = 0; i < self.items.length; i++) {
-                if (self.items[i].el === li) { if (i !== self.focus) self.setFocus(i, false); break; }
-              }
-            });
-            this.search.addEventListener("input", function () {
-              self.query = self.search.value;
-              self.render();
-              self.place();
-            });
-            this.panel.addEventListener("keydown", function (e) { self.onKey(e); });
-
-            /* keep in sync with whatever else touches the native select */
-            select.addEventListener("change", function () { self.schedule(); });
-            Object.defineProperty(select, "value", {
-              configurable: true,
-              get: function () { return valueDesc.get.call(select); },
-              set: function (v) { valueDesc.set.call(select, v); self.schedule(); }
-            });
-            Object.defineProperty(select, "selectedIndex", {
-              configurable: true,
-              get: function () { return indexDesc.get.call(select); },
-              set: function (v) { indexDesc.set.call(select, v); self.schedule(); }
-            });
-            new MutationObserver(function () { self.schedule(); }).observe(select, {
-              childList: true, subtree: true, characterData: true, attributes: true,
-              attributeFilter: ["style", "disabled", "hidden", "selected", "label"]
-            });
-
-            this.sync();
-          }
-
-          Dropdown.prototype.isOpen = function () { return current === this; };
-
-          Dropdown.prototype.schedule = function () {
-            var self = this;
-            if (this.raf) return;
-            this.raf = requestAnimationFrame(function () {
-              self.raf = 0;
-              self.sync();
-              if (self.isOpen()) {
-                var top = self.list.scrollTop;
-                self.render(true);
-                self.list.scrollTop = top;
-                self.place();
-              }
-            });
-          };
-
-          Dropdown.prototype.sync = function () {
-            var sel = this.select;
-            var o = sel.options[indexDesc.get.call(sel)];
-            var text = o ? clean(o.textContent) : "";
-            this.valueEl.innerHTML = "";
-            if (!text) {
-              this.valueEl.appendChild(el("span", "rp_dd_t rp_dd_ph", "Select…"));
-            } else {
-              var p = split(text);
-              this.valueEl.appendChild(el("span", "rp_dd_t", p.title));
-              if (p.meta) this.valueEl.appendChild(el("span", "rp_dd_m", p.meta));
-            }
-            if (this.iconEl) {
-              this.iconEl.className = "rp_dd_ic " + (text ? iconFor(o, text) : "fas fa-layer-group");
-            }
-            this.trigger.disabled = sel.disabled;
-          };
-
-          Dropdown.prototype.countVisible = function () {
-            var n = 0, opts = this.select.options;
-            for (var i = 0; i < opts.length; i++) {
-              if (opts[i].style.display !== "none" && !opts[i].hidden) n++;
-            }
-            return n;
-          };
-
-          Dropdown.prototype.render = function (keepFocus) {
-            var sel = this.select, q = this.query.toLowerCase(), list = this.list;
-            var selected = indexDesc.get.call(sel), group = "", shown = 0;
-            var prevFocus = this.focus >= 0 && this.items[this.focus] ? this.items[this.focus].index : -1;
-
-            list.innerHTML = "";
-            this.items = [];
-
-            for (var i = 0; i < sel.options.length; i++) {
-              var o = sel.options[i];
-              if (o.style.display === "none" || o.hidden) continue;
-              var text = clean(o.textContent);
-              if (q && text.toLowerCase().indexOf(q) === -1) continue;
-
-              var g = o.parentNode && o.parentNode.tagName === "OPTGROUP" ? o.parentNode.label : "";
-              if (g && g !== group) list.appendChild(el("li", "rp_dd_group", g));
-              group = g;
-
-              var li = el("li", "rp_dd_item" + (i === selected ? " is_selected" : "") + (o.disabled ? " is_disabled" : ""));
-              li.setAttribute("role", "option");
-              li.setAttribute("aria-selected", i === selected ? "true" : "false");
-              li.setAttribute("data-index", i);
-              li.style.setProperty("--i", Math.min(shown, 12));
-
-              if (this.icons) li.appendChild(el("i", "rp_dd_ic " + iconFor(o, text)));
-              var parts = split(text), body = el("span", "rp_dd_body");
-              body.appendChild(el("span", "rp_dd_it", parts.title));
-              if (parts.meta) body.appendChild(el("span", "rp_dd_im", parts.meta));
-              li.appendChild(body);
-              li.insertAdjacentHTML("beforeend", CHECK);
-
-              list.appendChild(li);
-              this.items.push({ el: li, index: i, disabled: o.disabled });
-              shown++;
-            }
-
-            if (!shown) { list.appendChild(el("li", "rp_dd_empty", "No results found")); this.focus = -1; return; }
-
-            var f = -1, want = keepFocus ? prevFocus : selected;
-            for (var k = 0; k < this.items.length; k++) { if (this.items[k].index === want) { f = k; break; } }
-            if (f < 0) { for (var j = 0; j < this.items.length; j++) { if (!this.items[j].disabled) { f = j; break; } } }
-            this.focus = -1;
-            this.setFocus(f, false);
-          };
-
-          Dropdown.prototype.setFocus = function (idx, scroll) {
-            if (this.focus >= 0 && this.items[this.focus]) this.items[this.focus].el.classList.remove("is_focus");
-            this.focus = idx;
-            if (idx < 0 || !this.items[idx]) return;
-            var li = this.items[idx].el, list = this.list;
-            li.classList.add("is_focus");
-            if (scroll === "center") {
-              list.scrollTop = li.offsetTop - (list.clientHeight - li.offsetHeight) / 2;
-            } else if (scroll) {
-              if (li.offsetTop < list.scrollTop + 4) list.scrollTop = li.offsetTop - 4;
-              else if (li.offsetTop + li.offsetHeight > list.scrollTop + list.clientHeight - 4)
-                list.scrollTop = li.offsetTop + li.offsetHeight - list.clientHeight + 4;
-            }
-          };
-
-          Dropdown.prototype.move = function (dir) {
-            var n = this.focus;
-            do { n += dir; } while (this.items[n] && this.items[n].disabled);
-            if (this.items[n]) this.setFocus(n, true);
-          };
-
-          Dropdown.prototype.onKey = function (e) {
-            if (e.key === "Escape") { e.preventDefault(); this.close(); this.trigger.focus(); }
-            else if (e.key === "ArrowDown") { e.preventDefault(); this.move(1); }
-            else if (e.key === "ArrowUp") { e.preventDefault(); this.move(-1); }
-            else if (e.key === "Enter") {
-              e.preventDefault();
-              if (this.items[this.focus]) this.choose(this.items[this.focus].index);
-            }
-            else if (e.key === "Tab") { this.close(); }
-          };
-
-          Dropdown.prototype.place = function () {
-            var p = this.panel, list = this.list;
-            var r = this.trigger.getBoundingClientRect(), vh = window.innerHeight, vw = window.innerWidth;
-            if (r.bottom < 0 || r.top > vh) { this.close(); return; }
-
-            var chrome = this.searchWrap.style.display === "none" ? 2 : 54;
-            var below = vh - r.bottom - 14, above = r.top - 14;
-            var want = Math.min(list.scrollHeight, 420) + chrome;
-            var up = below < want && above > below;
-            var avail = up ? above : below;
-
-            list.style.maxHeight = Math.max(160, Math.min(420, avail - chrome - 6)) + "px";
-            p.style.width = r.width + "px";
-            p.style.left = Math.max(8, Math.min(r.left, vw - r.width - 8)) + "px";
-            if (up) { p.style.top = "auto"; p.style.bottom = (vh - r.top + 6) + "px"; }
-            else { p.style.bottom = "auto"; p.style.top = (r.bottom + 6) + "px"; }
-            p.classList.toggle("is_up", up);
-          };
-
-          Dropdown.prototype.open = function () {
-            var self = this;
-            if (this.trigger.disabled) return;
-            if (current && current !== this) current.close();
-
-            this.query = "";
-            this.search.value = "";
-            this.searchWrap.style.display = this.countVisible() > 8 ? "" : "none";
-            this.render();
-
-            current = this;
-            this.wrap.classList.add("is_open");
-            this.trigger.setAttribute("aria-expanded", "true");
-            this.panel.classList.add("is_open", "is_enter");
-            this.place();
-            this.setFocus(this.focus, "center");
-
-            if (!phone.matches && this.searchWrap.style.display !== "none") this.search.focus({ preventScroll: true });
-            else this.list.focus({ preventScroll: true });
-
-            setTimeout(function () { self.panel.classList.remove("is_enter"); }, 500);
-          };
-
-          Dropdown.prototype.close = function () {
-            this.panel.classList.remove("is_open");
-            this.wrap.classList.remove("is_open");
-            this.trigger.setAttribute("aria-expanded", "false");
-            if (current === this) {
-              current = null;
-            }
-          };
-
-          Dropdown.prototype.choose = function (idx) {
-            var sel = this.select, changed = indexDesc.get.call(sel) !== idx;
-            if (changed) {
-              indexDesc.set.call(sel, idx);
-              sel.dispatchEvent(new Event("change", { bubbles: true }));
-            }
-            this.sync();
-            this.close();
-            this.trigger.focus({ preventScroll: true });
-          };
-
-          /* one set of global listeners */
-          function outside(e) {
-            if (!current) return;
-            if (current.panel.contains(e.target) || current.trigger.contains(e.target)) return;
-            current.close();
-          }
-          document.addEventListener("mousedown", outside);
-          document.addEventListener("touchstart", outside, { passive: true });
-
-          var ticking = false;
-          function reposition(e) {
-            if (!current || ticking) return;
-            if (e && e.target && current.panel.contains(e.target)) return;
-            ticking = true;
-            requestAnimationFrame(function () { ticking = false; if (current) current.place(); });
-          }
-          window.addEventListener("resize", reposition);
-          window.addEventListener("scroll", reposition, true);
-
-          var selects = document.querySelectorAll("select[data-rp-select]");
-          for (var s = 0; s < selects.length; s++) new Dropdown(selects[s]);
-        })();
-      </script>
-
-      <script>
-        /* platform tiles: stagger in, collapse bar, selected-name label */
-        (function () {
-          var wrap = document.getElementById("categoryFIlterWraper");
-          var box = document.getElementById("npPlatforms");
-          var bar = document.getElementById("npPlatformBar");
-          var label = document.getElementById("npPlatformLabel");
-          if (!wrap) return;
-
-          var tiles = wrap.querySelectorAll(".btn_filter");
-          for (var i = 0; i < tiles.length; i++) tiles[i].style.setProperty("--i", i);
-
-          wrap.addEventListener("click", function (e) {
-            var b = e.target.closest(".btn_filter");
-            if (b && label) label.textContent = b.getAttribute("data-label") || "All platforms";
-          });
-
-          if (bar && box) {
-            bar.addEventListener("click", function () {
-              var collapsed = box.classList.toggle("is_collapsed");
-              bar.setAttribute("aria-expanded", collapsed ? "false" : "true");
-            });
-          }
-        })();
-      </script>
-
-      <script>
-        /* platform filter: the options already exist in the category select,
-           this only shows the ones that match the chosen network. */
-        function filterStarted(e, filter) {
-          var active = document.querySelector("#categoryFIlterWraper button.activeItem");
-          if (active !== null) { active.classList.remove("activeItem"); }
-          if (e && e.classList) { e.classList.add("activeItem"); }
-
-          var data_finder = String(filter).toLowerCase();
-          var formField = document.getElementById("orderCategory");
-          if (!formField) return;
-
-          var options = formField.options;
-          var set_selectPicker = 0;
-
-          for (var a = 0; a < options.length; a++) {
-            var icon = options[a].getAttribute("data-icon");
-            if (icon && icon.length > 0) { set_selectPicker = 1; }
-          }
-
-          var matchFound = false;
-
-          for (var i = 0; i < options.length; i++) {
-            var label = (options[i].textContent || options[i].innerText || "").toLowerCase();
-            if (data_finder === "all" || (label.indexOf(data_finder) > -1 && data_finder !== "")) {
-              options[i].style.display = "block";
-              matchFound = true;
-            } else {
-              options[i].style.display = "none";
-            }
-          }
-
-          if (!matchFound) {
-            for (var k = 0; k < options.length; k++) { options[k].style.display = "block"; }
-          } else {
-            var firstMatch = formField.querySelector('option[style="display: block;"]');
-            if (firstMatch) { formField.value = firstMatch.value; }
-            if (typeof change_cat === "function") { change_cat(); }
-          }
-
-          if (set_selectPicker === 1 && window.jQuery && jQuery.fn.selectpicker) {
-            try { jQuery("#orderCategory").selectpicker("refresh"); } catch (err) {}
-          }
-        }
-
-        /* "other" networks share the same behaviour */
-        function filterOthers(e, filter) { filterStarted(e, filter); }
-      </script>
-
-      <script>
-        /* service updates / notifications feed */
-        (function () {
-          var post_data = "actionType=notifications&apiKey=[user.api_key]";
-          var list = document.getElementById("news_updates_div");
-          if (!list) return;
-
-          var xhttp = new XMLHttpRequest();
-          xhttp.onreadystatechange = function () {
-            if (this.readyState !== 4 || this.status !== 200) return;
-
-            var content = "";
-            var response;
-
-            try { response = JSON.parse(this.responseText); } catch (e) { response = {}; }
-
-            var months = ["January", "February", "March", "April", "May", "June", "July",
-                          "August", "September", "October", "November", "December"];
-
-            if (response && typeof response.data !== "undefined" && response.data.length > 0) {
-              for (var i = 0; i < response.data.length; i++) {
-                var f = response.data[i] || {};
-                var message = f.message || "";
-                if (!message.length) continue;
-
-                var subject = f.subject || "";
-                var date = "";
-
-                if (f.date) {
-                  var d = new Date(f.date);
-                  date = d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear();
-                }
-
-                content +=
-                  '<li class="singleNewsBlock">' +
-                    (date ? '<span class="date">' + date + "</span>" : "") +
-                    "<p><b>" + subject + "</b></p>" +
-                    "<p>" + message + "</p>" +
-                  "</li>";
-              }
-            }
-
-            if (!content.length) {
-              content = '<li class="np_news_empty">No updates right now — check back soon.</li>';
-            }
-
-            list.innerHTML = content;
-          };
-
-          xhttp.open("POST", "api", true);
-          xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-          xhttp.send(post_data);
-        })();
-      </script>
-
-      <script>
-        /* low balance notice — shown when the balance is below 1 */
-        document.addEventListener("DOMContentLoaded", function () {
-          var box = document.getElementById("lowBalanceAlert");
-          var balanceEl = document.getElementById("userBalance");
-          if (!box) return;
-
-          var raw = balanceEl ? balanceEl.textContent : "0";
-          var balance = parseFloat(raw.replace(/[^0-9.]/g, ""));
-
-          if (!isNaN(balance) && balance < 1) {
-            box.classList.add("is_visible");
-          }
-
-          var close = document.getElementById("closeLowBalance");
-          if (close) {
-            close.addEventListener("click", function () {
-              box.classList.remove("is_visible");
-            });
-          }
-        });
-      </script>
-
-      <script>
-        /* account tier label (kept for pages that show .account_status_span) */
-        window.addEventListener("load", function () {
-          var tiers = [
-            { name: "NEW", min: 0, max: 49.9999 },
-            { name: "JUNIOR", min: 50, max: 999.9999 },
-            { name: "FREQUENT", min: 1000, max: 2499.9999 },
-            { name: "ELITE", min: 2500, max: 14999.9999 },
-            { name: "VIP", min: 15000, max: 49999.9999 },
-            { name: "MASTER", min: 50000, max: 1000000000 }
-          ];
-
-          var spent = parseFloat(String("[user.total_spent]").replace(",", "."));
-          var rate = parseFloat(String("[panel.currency.exchange_rate]").replace(",", ".")) || 1;
-          if (isNaN(spent)) return;
-
-          var label = "";
-
-          for (var i = 0; i < tiers.length; i++) {
-            if (spent >= tiers[i].min * rate && spent <= tiers[i].max * rate) {
-              label = tiers[i].name;
-              break;
-            }
-          }
-
-          if (!label) return;
-
-          var targets = document.querySelectorAll(".account_status_span");
-          for (var t = 0; t < targets.length; t++) { targets[t].textContent = label; }
-        });
-      </script>
-
-    </div>
-  </div>
+               <div class="user__data">
+                   <span>𝐓𝐨𝐭𝐚𝐥 𝐎𝐫𝐝𝐞𝐫𝐬
+</span>
+                   <span style="font-weight:bold;">[panel.last_order_id]</span>
+                </div>
+               </div>
+               <div class="statistic__item" style="height: 80px;
+">
+                <div class="icon">
+                   <img src="https://cdn-icons-png.flaticon.com/128/11507/11507392.png" class="img-fluid" alt="" >
+                </div>
+           
+<div class="user__data">
+   <span>𝐌𝐲 𝐁𝐚𝐥𝐚𝐧𝐜𝐞</span>
+   <span id="userBalance" style="font-weight:bold;font-size: 15px;">
+    [panel.currency.symbol][user.available_funds]
+   </span>
 </div>
-[addorder.javascript-assets]
+             </div>
+                 <div class="statistic__item" style="height: 80px;
+">
+                <div class="icon">
+                   <img src="https://cdn-icons-png.flaticon.com/128/8209/8209367.png" class="img-fluid" alt="" >
+                </div>
+                
+             
+ <div class="user__data">
+                   <span >𝐌𝐲 𝐒𝐩𝐞𝐧𝐭
+</span> 
+                   <span style="font-weight:bold;font-size: 15px;"> [panel.currency.symbol][user.total_spent]</span>
+                </div>
+             </div>
+            
+ 
+          
+ 
+ 
+          </div>
+       </div>
+    </div>
+ </div>
+
+                 
+
+                
+  <div class="anouncement_card mt-3" style="margin-top: -14px !important;">
+    <div class="container-fluid" bis_skin_checked="1">
+        <div class="row" bis_skin_checked="1">
+            <div class="col-lg-12 col-12" bis_skin_checked="1">
+                <div class="card card_v2" bis_skin_checked="1">
+                    <div class="card-body" bis_skin_checked="1">
+                        <div class="announcement_inner" bis_skin_checked="1">
+                            <div class="left_ann" bis_skin_checked="1">
+                                <h4>Announcement</h4>
+                                <p class="mb-0">
+                                  Join our <a href="https://t.me/mabdsmmm" target="_blank" style="
+    color: #40a61e;
+   
+">Telegram Channel</a> to
+                                    get all updates.
+                                </p>
+                             
+                            </div>
+                            <div class="right_ann" bis_skin_checked="1">
+                                <a href="https://t.me/mabdsmmm" target="_blank" class="btn btn_announcement" style="
+    background: var(--text-primary);
+    color: white;
+">𝐉𝐨𝐢𝐧 𝐍𝐨𝐰</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>      
+  </section>
+          <marquee style="
+    margin-top: -8px;
+"><b>🔰 Support available daily from 9 AM to 1 AM. Feel free to reach out anytime!
+   Before Placing an Order, Please Read the Description and Contact us WhatsApp For Any Issues.🔰</b> </marquee>
+
+        <!-- category Filters -->
+        <div id="category_filter" class="mb-3">
+          <div class="container-fluid">
+           
+            <div class="row">
+              <div class="col-md-12" style="
+    margin-top: -23px;
+">
+                <div class="category_filter_wrap">
+                  <div class="">
+                    <div class="mt-4">
+                      <div class="filter_btn_wrap" id="categoryFIlterWraper">
+                        <button class="btn_filter" onclick="filterStarted(this,'all')">
+                          <img src="https://fiverr-res.cloudinary.com/images/t_main1,q_auto,f_auto,q_auto,f_auto/v1/attachments/delivery/asset/43ac02a557532c5bb2f7cfe1fd35332e-1601735589/02/send-101-animated-gif-icons.gif" style="width: 25px;">
+                          <span class="filter_txt"> Everythings </span>
+                        </button>
+                        <button class="btn_filter" onclick="filterStarted(this,'facebook')">
+                         <img src="https://i.imgur.com/4lx5ygT.gif" style="width: 25px;">
+                        <span class="filter_txt">  Facebook</span>
+                        </button>
+                        <button class="btn_filter" onclick="filterStarted(this,'youtube')">
+                         <img src="https://i.imgur.com/13YIO23.gif" style="width: 25px;">
+                         <span class="filter_txt"> youtube</span>
+                        </button>
+                        <button class="btn_filter" onclick="filterStarted(this,'instagram')">
+                        <img src="https://i.imgur.com/O4M48wc.gif" style="width: 25px;">
+                         <span class="filter_txt"> Instagram</span>
+                        </button>
+                        <button class="btn_filter" onclick="filterStarted(this,'Twitter')">
+                          <img src="https://i.imgur.com/n0AWMxV.gif" style="width: 25px;">
+                         <span class="filter_txt"> Twitter</span>
+                        </button>
+                        <button class="btn_filter" onclick="filterStarted(this,'Spotify')">
+                         <img src="https://i.imgur.com/LoDSGV0.gif" style="width: 25px;">
+                         <span class="filter_txt"> Spotify</span>
+                        </button>
+                        <button class="btn_filter" onclick="filterStarted(this,'Tiktok')">
+                         <img src="https://i.imgur.com/q9X8m1T.gif" style="width: 25px;">
+                         <span class="filter_txt"> Tiktok</span>
+                        </button>
+                        <button class="btn_filter" onclick="filterStarted(this,'Linkedin')">
+                          <img src="https://i.imgur.com/PNCFiL7.gif" style="width: 25px;">
+                         <span class="filter_txt"> Linkedin</span>
+                        </button>
+                        <button class="btn_filter" onclick="filterStarted(this,'Telegram')">
+                       <img src="https://i.imgur.com/WDUlBuc.gif" style="width: 25px;">
+                         <span class="filter_txt"> Telegram</span>
+                        </button>
+                        <button class="btn_filter" onclick="filterStarted(this,'Discord')">
+                         <img src="https://i.imgur.com/715qJNp.gif" style="width: 25px;">
+                        <span class="filter_txt">  Discord</span>
+                        </button>
+                        <button class="btn_filter" onclick="filterStarted(this,'Traffic')">
+                         <img src="https://i.imgur.com/HbNZjR6.gif" style="width: 25px;">
+                         <span class="filter_txt"> Website Traffic</span>
+                        </button>
+                        <button class="btn_filter" onclick="filterOthers(this,'Soundcloud')">
+                       <img src="https://i.imgur.com/voQJhVj.gif" style="width: 25px;">
+                         <span class="filter_txt"> Soundcloud</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- //category Filters -->
+        <!-- Low Balance Alert -->
+<div id="lowBalanceAlert" style="
+  display: none;
+  width: 90%;
+  margin: 0 auto;
+  max-width: 700px;
+  padding: 15px 50px 15px 20px;
+  background: radial-gradient(circle 248px at center, #5fbd1d 0%, #5fbd1d 47%, #5fbd1d 100%);
+  color: white;
+  font-weight: 600;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  border-radius: 6px;
+  box-shadow: 0 6px 16px rgba(0, 101, 40, 0.35);
+  text-align: center;
+  user-select: none;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  position: relative;
+">
+  <span style="font-size: 18px;">⚠️</span>
+  <span>𝐘𝐨𝐮𝐫 𝐁𝐚𝐥𝐚𝐧𝐜𝐞 𝐈𝐬 𝐑𝐮𝐧𝐧𝐢𝐧𝐠 𝐋𝐨𝐰!</span>
+  <a href="/addfunds" target="_blank" 
+     style="
+       background: #eff8f0;
+       padding: 6px 16px;
+       border-radius: 6px;
+       border: 2px solid #087825;
+       font-weight: 700;
+       color: black;
+       text-decoration: none;
+       box-shadow: 0 4px 8px rgba(0, 101, 40, 0.25);
+       font-size: 14px;
+       letter-spacing: 0.05em;
+       user-select: none;
+       transition: transform 0.2s ease;
+     "
+     onmouseover="this.style.transform='scale(1.05)';"
+     onmouseout="this.style.transform='scale(1)';">
+    𝐀𝐝𝐝 𝐅𝐮𝐧𝐝𝐬 𝐍𝐨𝐰
+  </a>
+  <span id="closeLowBalance" style="
+        position: absolute; 
+        top: 50%; 
+        right: 14px; 
+        transform: translateY(-50%);
+        font-size: 20px; 
+        font-weight: 700; 
+        cursor: pointer; 
+        user-select:none;
+        color: rgba(255, 255, 255, 0.9);
+        padding: 4px 8px;
+        transition: color 0.3s ease;
+      "
+      onmouseover="this.style.color='#dff0e2';"
+      onmouseout="this.style.color='rgba(255, 255, 255, 0.9)';">×</span>
+</div>
+        <!-- New Orders Part -->
+        <div class="def_wraper">
+          <div class="container-fluid">
+  
+            
+            <div class="row">
+              <div class="col-md-6">
+                <div class="card card_v2">
+                  <div class="card-body" id="newOrderTabsWrap">
+                    <ul class="nav nav-pills tab_btn_wrap mb-3" id="pills-tab" role="tablist">
+                      <li class="nav-item active" role="presentation" >
+                        <button class="nav-link active" id="pills-order-tab" style="font-weight: 800;" data-toggle="pill" href="#pills-order">
+                          <i class="fas fa-shopping-cart"></i> 𝐍𝐞𝐰 𝐎𝐫𝐝𝐞𝐫
+
+                        </button>
+                      </li>
+                      <li class="nav-item " role="presentation" style="font-weight:bold;"><a  href="/addfunds">
+                        <button class="nav-link active" style="font-weight: 800;" >
+                          <i class="far fa-credit-card"></i> 𝐀𝐝𝐝 𝐅𝐮𝐧𝐝𝐬
+
+                        </button> </a>
+                      </li>
+                    </ul>
+                    <div class="tab-content tab_wrap" id="pills-tabContent">
+                      <div class="tab-pane fade show active in" id="pills-order" role="tabpanel"
+                        aria-labelledby="pills-order-tab">
+                        <div class="newordersr">
+                          [error_message]
+                          <form method="post" action="">
+                            <div class="form-hidden form-group"><label class="control-label"
+                                for="orderCategory" style="font-weight: 800;">[addorder.form.category]</label><select name="category"
+                                id="orderCategory" class="custom-select w-full form-control">[addorder.form.category.list]
+                              </select></div>
+                            <div class="form-group"><label class="control-label"
+                                for="OrderService" style="font-weight: 800;">[addorder.form.service]</label><select name="service_id"
+                                onchange="addon_details(event)" id="OrderService"
+                                class="form-control custom-select w-full">[addorder.form.services.list] </select></div>
+                 <div>           
+  <div class="details_name">
+                            <h3>Description</h3>
+                          </div>
+                          <div class="coli">
+                            <div data-id="serviceDesc" id="description">
+  
+                            </div>
+                          </div>
+                        </div>
+                            <div class="form-group" id="order_link"><label class="control-label"
+                                for="link" style="font-weight: 800;">[addorder.form.link]</label><input class="form-control" name="order_url"
+                                type="text"></div>
+                            <p id="addon">
+                            <div class="form-group" id="have_comment" style="display:none;">
+                              <label>[addorder.form.comments]</label><textarea name="comments" id="service_comments"
+                                class="form-control" rows="6" placeholder="1 comment per line"
+                                style="width: 100%;"></textarea></div>
+                            <div class="form-group" id="order_quantity" style="display:none"><label class="control-label"
+                                for="quantity" style="font-weight: 800;">[addorder.form.amount]</label><input class="form-control" id="order_count"
+                                name="order_amount" type="text">
+                                <br>
+                                <span>Min:<span class="service_min_amount_span"></span></span>
+                                <span>Max:<span class="service_max_amount_span"></span></span>
+                               
+                               </div>
+                            <div class="form-group" id="have_username" style="display:none;"><label
+                                for="service_usernames">[addorder.form.usernames]</label><textarea name="usernames"
+                                id="service_usernames" class="form-control" rows="6" placeholder="1 username per line"
+                                style="width: 100%; height: 30%;"></textarea></div>
+                            <div class="form-group" id="have_hashtag" style="display:none;">
+                              <label>[addorder.form.hashtags]</label><textarea name="hashtags" id="service_hashtags"
+                                class="form-control" rows="6" placeholder="1 hashtag per line"
+                                style="width: 100%; height: 30%;"></textarea></div>
+                            <div class="form-group" id="have_media" style="display:none;">
+                              <label>[addorder.form.medias]</label><textarea name="medias" id="service_medias"
+                                class="form-control" rows="6" placeholder="1 Media per line"
+                                style="width: 100%; height: 30%;"></textarea></div>
+                            <div class="form-group" id="order_posts" style="display:none;"><label class="control-label"
+                                for="total_posts">[addorder.form.newposts]</label><input class="form-control"
+                                id="total_posts" name="total_posts" type="text"></div>
+                            <div class="form-group fields" id="order_min" style="display:none;">
+                              <label class="control-label"
+                                for="order_count_extra">[addorder.form.newposts.quantity]</label>
+                              <div class="row">
+                                <div class="col-xs-6" id='have_min' style="display:none;"><input class="form-control"
+                                    id="order_count_extra" name="min_amount" value="" placeholder="[addorder.form.min]"
+                                    type="text"></div>
+                                <div class="col-xs-6" id='have_max' style="display:none;"><input class="form-control"
+                                    id="order_count_extra" name="max_amount" value="" placeholder="[addorder.form.max]"
+                                    type="text"></div>
+                              </div>
+                            </div>
+                            <div id="dripfeed" style="display:none;">
+                              <div class="form-group fields" id="order_check">
+                                <label class="control-label has-depends " for="field-orderform-fields-check"><input
+                                    name="drip_feed_check" onclick="drip_feed_css()" value="1"
+                                    id="field-orderform-fields-check" type="checkbox">[addorder.form.dripfeed]</label>
+                                <div class="depend-fields" id="dripfeed-options"
+                                  data-depend="field-orderform-fields-check">
+                                  <div class="form-group"><label class="control-label"
+                                      for="field-orderform-fields-runs">[addorder.form.runs]</label><input
+                                      class="form-control" name="runs" value="" id="field-orderform-fields-runs"
+                                      type="text"></div>
+                                  <div class="form-group"><label class="control-label"
+                                      for="field-orderform-fields-interval">[addorder.form.interval]</label><input
+                                      class="form-control" name="interval" value="" id="field-orderform-fields-interval"
+                                      type="text"></div>
+                                  <div class="form-group"><label class="control-label"
+                                      for="field-orderform-fields-total-quantity">[addorder.form.total_quantity]</label><input
+                                      class="form-control" name="total_quantity" value=""
+                                      id="field-orderform-fields-total-quantity" readonly="" type="text"></div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="form-group fields" id="order_delay" style="display:none;">
+                              <div class="row">
+                                <div class="col-xs-6">
+                                  <label class="control-label"
+                                    for="field-orderform-fields-delay">[addorder.form.delay]</label>
+                                  <select class="form-control" name="delay" id="field-orderform-fields-delay">
+                                    <option value="0">No delay</option>
+                                    <option value="300">5 minutes</option>
+                                    <option value="600">10 minutes</option>
+                                    <option value="900">15 minutes</option>
+                                    <option value="1800">30 minutes</option>
+                                    <option value="3600">60 minutes</option>
+                                    <option value="5400">90 minutes</option>
+                                  </select>
+                                </div>
+                                <div class="col-xs-6">
+                                  <label for="field-orderform-fields-expiry">[addorder.form.expiry]</label>
+                                  <div class="input-group"><input class="form-control datetime" name="expiry" value=""
+                                      id="field-orderform-fields-expiry" type="text"><span class="input-group-btn"><button
+                                        class="btn btn-default clear-datetime" onclick="remove_date()" type="button"
+                                        data-rel="#field-orderform-fields-expiry"><span
+                                          class="fa fa-trash-o"></span></button></span></div>
+                                </div>
+                              </div>
+                            </div>
+                            </p>
+                            <div class="form-group" id="order_charge"><label class="control-label"
+                                for="charge" style="font-weight: 800;">[addorder.form.charge]</label><input class="form-control" id="charge"
+                                name="charge" disabled type="text"></div>
+                            [panel.csrf_protection] <input type="hidden" name="place_order" value="place_order"><button
+                              type="submit" class="btn btn-primary"
+                              name="place_order">[addorder.form.submit_button]</button>
+                          </form>
+                        </div>
+                      </div>
+                      <!-- Favorites Start -->
+                      <div class="tab-pane fade" id="pills-favorite" role="tabpanel" aria-labelledby="pills-favorite-tab">
+                        <div class="mt-4">
+                          <form action="" method="get" id="history-search">
+                            <div class="input-group">
+                              <input name="search" class="form-control" placeholder="Search orders" type="text">
+                              <span class="input-group-btn">
+                                <button type="submit" class="btn btn_search"><i class="fa fa-search"
+                                    aria-hidden="true"></i></button>
+                              </span>
+                            </div>
+                          </form>
+                        </div>
+                      </div>
+                      <!-- Favorites Start -->
+                      <!-- Search By Id Start -->
+                      <div class="tab-pane fade" id="pills-search" role="tabpanel" aria-labelledby="pills-search-tab">
+  
+                        <small class="text-danger">You can search by services id from here, please check
+                          <a href="/services">Services</a> Page and then you can
+                          enter the services id here.</small>
+                        <div id="error_search"></div>
+                      </div>
+                      <!-- // Search By Id Start -->
+                      <!-- Search By Id Start -->
+                      <div class="tab-pane fade" id="pills-auto" role="tabpanel" aria-labelledby="pills-auto-tab">
+                        <div class="alert alert-success">
+                          Auto Subscriptions will coming soon...
+                        </div>
+                      </div>
+                      <!-- // Search By Id Start -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card card_v2">
+                  <div class="card-body">
+                    <div id="newOrderTabsWrap">
+                      <ul class="nav nav-pills tab_btn_wrap mb-3 w-100 justify-content-between" id="pills-tab"
+                        role="tablist">
+                        <li class="nav-item" role="presentation">
+                          <button class="nav-link active" id="pills-details-tab" data-toggle="pill"
+                            data-target="#pills-details" type="button" role="tab" aria-controls="pills-details"
+                            aria-selected="true">
+                          🚨 Important Notice
+                          </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                          <button class="nav-link " id="pills-details-tab" data-toggle="pill"
+                          data-target="#news" type="button" role="tab" aria-controls="pills-details"
+                          aria-selected="true">
+                       <i class="fa fa-list-alt"></i> Service Update
+                        </button>
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="tab-content tab_wrap" id="pills-tabContent">
+                      <!-- Details Start -->
+                      <div class="tab-pane fade show active in" id="pills-details" role="tabpanel"
+                        aria-labelledby="pills-details-tab">
+                        <!-- <div class="details_data">
+                          <div class="details_name">
+                            <h3>Example Link</h3>
+                          </div>
+                          <div class="item">
+                            <div class="icon icon_link">
+                              <i class="fas fa-link"></i>
+                            </div>
+                            <div class="item_content">
+                              <span data-id="serviceLink">[addorder.form.link]</span>
+                            </div>
+                          </div>
+                        </div> -->
+                        <div class="details_data details_2 ">
+                          <div class="row">
+                            
+                           <div class="card" style="
+    padding: 20px;margin-top: 10px;
+" bis_skin_checked="1">
+                      <div class="new-order__content-image" bis_skin_checked="1">
+                              <a href="https://pasteboard.co/ACPliD1hmry3.jpg" target="_blank" bis_size="{&quot;x&quot;:893,&quot;y&quot;:622,&quot;w&quot;:413,&quot;h&quot;:23,&quot;abs_x&quot;:893,&quot;abs_y&quot;:622}">
+                  <img src="https://cdn.mypanel.link/aeroj9/5gg3e7ht7dpmdrkj.jpg" class="img-fluid" bis_size="{&quot;x&quot;:893,&quot;y&quot;:443,&quot;w&quot;:413,&quot;h&quot;:382,&quot;abs_x&quot;:893,&quot;abs_y&quot;:443}" bis_id="bn_4tvtcyajf36wj35arj0h5k">
+                </a>
+                          </div>
+                                <div class="new-order__content-title" bis_skin_checked="1">
+              <div class="position-relative" bis_skin_checked="1">
+                                  <h3><span style="color: var(--color-id-115)"><strong style="font-weight: bold">Attention!</strong></span></h3>
+<h4>Before ordering Instagram followers, disable the «Flag for review» option</h4>
+<h3><strong style="font-weight: bold">Guide:</strong></h3>
+<p>1. Go to «Settings and activity»&nbsp;</p>
+<p>2. Select «Follow and invite friends»&nbsp;</p>
+<p>3. Turn off «Flag for review» option</p>
+
+                              </div>
+            </div>
+                    <div class="new-order__content-text" bis_skin_checked="1">
+                          <p><br></p>
+                      </div>
+                  </div>
+                           
+                            
+                          </div>
+  
+                        </div>
+                        <div>
+                         
+                         
+                        </div>
+                        <!-- //Details Start -->
+                        <!-- Real Time Update -->
+                        <!-- <div
+                       class="tab-pane fade"
+                       id="pills-update"
+                       role="tabpanel"
+                       aria-labelledby="pills-update-tab"
+                     >
+                       <div class="alert alert-success">
+                         Here will show real time update
+                       </div>
+                     </div> -->
+                        <!-- // Real Time Update -->
+                      </div>
+  
+                      <div class="tab-pane fade show " id="news" role="tabpanel"
+                      aria-labelledby="pills-details-tab">
+                      <div class="news-wrapper-023904">
+                        <h3 class="news-title"><center>News</center></h3>
+                      
+                        <div class="timeLineWrapper">
+                          <ul class="news-wrap" id="news_updates_div"></ul>
+                        </div>
+                      </div>
+                    </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+<div class="container-fluid">
+        <div class="row">
+         <div class="col-md-6">
+              <div class="card card_v2  mb-5">
+                   <div class="card-body">
+                     <div class="fuk">
+                    <div class="position-relative">
+                     
+<h3 class="text-center"><span style="text-align: CENTER"><span style="font-size: 21px"><span style=""><u style="text-decoration: underline"><strong style="font-weight: bold;color: #7b4b00;">Please Follow</strong></u></span></span></span></h3>
+<h3 class="text-center"></h3>
+<p class="text-center"><span style="color: var(--color-id-502)"><span style="font-size: 13px"><span style="text-align: CENTER"><strong style="font-weight: bold">No Refill : There Is No Guarantee in any Case</strong></span></span></span></p>
+<p class="text-center"><span style="font-size: 14px"><span style="text-align: CENTER"><span style="">Refill : If Drop You Will Get Back</span></span></span></p>
+<p class="text-center"><span style="font-size: 14px"><span style="text-align: CENTER"><span style="color: var(--color-id-425)">Nondrop : Best Quality Service</span></span></span></p>
+<p class="text-center"><span style="font-size: 14px"><span style="text-align: CENTER"><span style="color: var(--color-id-425)">Lifetime &nbsp;: A service with Fully Guaranteed</span></span></span></p>
+<p class="text-center"></p>
+<p class="text-center"><span style="font-size: 14px"><span style="text-align: CENTER"><span style="color: var(--color-id-425)">⚠️ Orders will be marked as completed if the link is changed, hidden, or the account is blocked.</span></span></span></p>
+<p class="text-center"></p>
+<p class="text-center"><span style="font-size: 14px"><span style="text-align: CENTER"><span style="color: var(--color-id-425)">⚠️ If You Order Wrong Link You Will Not Get Refill/Refund</span></span></span></p>
+<p class="text-center"></p>
+<p class="text-center"><span style="font-size: 14px"><span style="text-align: CENTER"><span style="color: #7b4b00;">Place Your Order Quantity This Way:</span></span></span></p>
+<p class="text-center"><span style="font-size: 14px"><span style="text-align: CENTER"><span style="color: var(--color-id-425)">100, 200, 300, 500,10000</span></span></span></p>
+<p class="text-center"><span style="font-size: 14px"><span style="text-align: CENTER"><span style="color: var(--color-id-425)">Don't Place Your Order Quantity This Way:</span></span></span></p>
+<p class="text-center"><span style="font-size: 14px"><span style="text-align: CENTER"><span style="color: var(--color-id-425)">55, 61, 77,122, 788 , 1023, 5079</span></span></span></p>
+                              </div>
+           <div class="new-order__content-text">
+                          <p class="text-center"><span style="font-size: 16px"><span style="text-align: CENTER"><span style="color: #087825;"><strong style="font-weight: bold">Use 100% Non Drop &amp; Lifetime Garanteed service. &nbsp;For Best suppprt</strong></span></span></span></p>
+                      </div></div> </div>
+                    <div><br>
+
+                        <br>
+                         [addorder.bottom-content]
+                   </div>
+              </div>
+         </div>
+        </div>
+</div>
+        <!-- // New Orders Part -->
+        <script>
+        
+        function filterStarted(e, filter) {
+                 let btn_filter = document.getElementsByClassName("btn_filter");
+  
+  
+                 if (document.querySelector("#categoryFIlterWraper button.activeItem") !== null) {
+                      document.querySelector("#categoryFIlterWraper button.activeItem").classList.remove("activeItem")
+                 }
+                 e.classList.add("activeItem")
+                 var data_finder = filter.toLowerCase();
+                 
+                 var formField = document.getElementById('orderCategory');
+                 var options = formField.options;
+                 var set_selectPicker = 0;
+                 for( a = 0 ; a < options.length; a++  ){
+                      var raw_o = options[a].innerText;
+                      var o = options[a].innerText;
+                      
+                      icon = options[a].getAttribute('data-icon');
+                      
+                      if( typeof icon.length !== 'undefined' ){
+                           if( icon.length > 0 ){
+                                set_selectPicker = 1;
+                                //options[a].setAttribute('data-content', icon+" "+raw_o );
+                           }
+                      }
+                      
+                 }
+                 
+                 
+                 
+        if (options.length > 0) {
+    var matchFound = false;
+    for (a = 0; a < options.length; a++) {
+      var o = options[a].innerText.toLowerCase();
+      if (data_finder === "all") {
+        options[a].style.display = "block";
+        matchFound = true;
+      } else if (o.includes(data_finder)) {
+        options[a].style.display = "block";
+        matchFound = true;
+      } else {
+        options[a].style.display = "none";
+      }
+    }
+    if (!matchFound) {
+      options[a].style.display = "block"
+    } else {
+      // handle case when match found
+      var firstMatch = document.querySelector('#orderCategory option[style="display: block;"]');
+      if (firstMatch) {
+        document.getElementById('orderCategory').value = firstMatch.value;
+      }
+      if (set_selectPicker == 1) {
+        try {
+          $('#orderCategory').selectpicker('destroy');
+        } catch(err) {
+        }
+        $('#orderCategory').selectpicker();
+      }
+      change_cat();
+    }
+  }
+       
+                 
+  
+       
+                 // 
+  
+                 if ($(".form-group .control-label .custom-select.my-select").hasClass('my-select')) {
+  
+                      $('.my-select').selectpicker('destroy');
+                 } else if ($('.my-select').selectpicker('destroy')) {
+                      $(".form-group .control-label .custom-select").addClass("my-select");
+                      $('.my-select').selectpicker('');
+                 }
+            }
+          
+        </script>
+  
+  <script>
+    var post_data = "actionType=notifications&apiKey=[user.api_key]";
+    var xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function () {
+      if (this.readyState == 4 && this.status == 200) {
+        var response = JSON.parse(this.responseText);
+        var c = new Date();
+        var months = [
+          "January",
+          "February",
+          "March",
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September",
+          "October",
+          "November",
+          "December",
+        ];
+        var cc = c.getDate() + " " + months[c.getMonth()];
+        var content = "";
+        if (typeof response.data !== "undefined") {
+          var d = response.data;
+          if (d.length > 0) {
+            for (a = 0; a < d.length; a++) {
+              var f = d[a];
+              console.log(f);
+  
+              var subject = "";
+              if (typeof f.subject !== "undefined") {
+                subject = f.subject;
+              }
+  
+              var date = "";
+              if (typeof f.date !== "undefined") {
+                date = f.date;
+              }
+  
+              var c = new Date(date);
+              var months = [
+                "January",
+                "February",
+                "March",
+                "April",
+                "May",
+                "June",
+                "July",
+                "August",
+                "September",
+                "October",
+                "November",
+                "December",
+              ];
+              var date =
+                c.getDate() + " " + months[c.getMonth()] + " " + c.getFullYear();
+  
+              var message = "";
+              if (typeof f.message !== "undefined") {
+                message = f.message;
+              }
+  
+              var id = "";
+              if (typeof f.id !== "undefined") {
+                id = f.id;
+              }
+  
+              if (message.length > 0) {
+                content =
+                  content +
+                  ' <li class="singleNewsBlock"><div class="type-date"><p class="date"> &nbsp ' +
+                  date +
+                  ' </p></div><br><div class="news-desc">' +
+                  "<p><b>" +
+                  subject +
+                  "</b></p><p>" +
+                  message +
+                  "</p></div></li>";
+              }
+            }
+          }
+        }
+  
+        if (content.length == 0) {
+          content =
+            '<li><h4>Notification<span class="date">' +
+            cc +
+            "</span></h4><p>No Notification Found</p></li>";
+        }
+  
+        document.getElementById("news_updates_div").innerHTML = content;
+        //news_updates_div
+      }
+    };
+    xhttp.open("POST", "api", true);
+    xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xhttp.send(post_data);
+  </script>
+  <script>
+       window.addEventListener("load", function(){
+                 var monthly_spent = '[user.total_spent]';
+                 var available_funds = '[user.available_funds]';
+                 var total_orders = '[panel.last_order_id]';
+                 
+                 monthly_spent = monthly_spent.replace(",", ".");
+                 monthly_spent = parseFloat(monthly_spent);
+                 
+                 available_funds = available_funds.replace(",", ".");
+                 available_funds = parseFloat(available_funds);
+                 
+                 total_orders = total_orders.replace(",", ".");
+                 total_orders = parseFloat(total_orders);
+                 
+                 var exchange_rate = '[panel.currency.exchange_rate]';
+                 exchange_rate = exchange_rate.replace(",", ".");
+                 exchange_rate = parseFloat(exchange_rate);
+                 
+                 balance_limit  = 1000 * exchange_rate;
+                 
+                 var pcr_orders = ( total_orders / 100000000 ) * 100;
+                 
+                 prc_funds =  ( available_funds / balance_limit ) * 100;
+                 
+                 
+                 
+                 //console.log(exchange_rate);
+                 //monthly_spent = monthly_spent * exchange_rate;
+                 
+                 var subscriptions = '[{"name":"NEW","min":"0","max":"49.9999"},{"name":"JUNIOR","min":"50","max":"999.9999"},{"name":"FREQUENT","min":"1000","max":"2499.9999"},{"name":"ELITE","min":"2500","max":"14999.9999"},{"name":"VIP","min":"15000","max":"49999.9999"},{"name":"MASTER","min":"50000","max":"1000000000"}]';
+                 subscriptions = JSON.parse(subscriptions);
+                 if( subscriptions.length > 0 ){
+                      var total_subscription =  subscriptions.length;
+                      for (index = 0; index < subscriptions.length; index++) {
+                           if( typeof subscriptions[index].min !== 'undefined' ){
+                                var subs = subscriptions[index];
+                                var min_spent = parseFloat(subs.min) * exchange_rate;
+                                var max_spent = parseFloat(subs.max) * exchange_rate;
+                                
+                                
+                                
+                                if( monthly_spent >= min_spent && monthly_spent <= max_spent ){
+                                     
+                                     var total_spent_limit = max_spent - min_spent;
+                                     var above_monthly_spent = monthly_spent - min_spent;
+                                     var remaining_spent = max_spent - above_monthly_spent;
+                                     
+                                     
+                                     
+                                     
+                                     //total_spent_bar
+                                     //
+                                     $( ".account_status_span" ).html(subs.name);
+                                }
+                                
+                           }
+                      }
+                 }
+                 
+                 
+            });
+       </script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  let balanceEl = document.getElementById("userBalance");
+  let balanceText = balanceEl ? balanceEl.innerText.trim() : "0";
+
+  console.log("Raw Balance Text:", balanceText);
+
+  let balance = parseFloat(balanceText.replace(/[^0-9.]/g, ""));
+
+  console.log("Parsed Balance Number:", balance);
+
+  if (!isNaN(balance) && balance < 1) {
+    document.getElementById("lowBalanceAlert").style.display = "flex";
+  } else {
+    document.getElementById("lowBalanceAlert").style.display = "none";
+  }
+
+  document.getElementById("closeLowBalance").addEventListener("click", function() {
+    document.getElementById("lowBalanceAlert").style.display = "none";
+  });
+});
+</script>
+
+      </div>
+    </div>
+    [addorder.javascript-assets]
+  </div>
