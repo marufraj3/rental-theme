@@ -131,6 +131,54 @@
         </div>
       </div>
     </div>
+    <!-- ================= mobile bottom navigation ================= -->
+    <nav class="rp_mobile_nav" id="rpMobileNav" aria-label="Primary">
+      <a class="rp_mnav_item" href="/services" data-match="/services">
+        <i class="fas fa-th-large"></i>
+        <span>Services</span>
+      </a>
+      <a class="rp_mnav_item" href="/addfunds" data-match="/addfunds">
+        <i class="fas fa-wallet"></i>
+        <span>Add fund</span>
+      </a>
+      <a class="rp_mnav_item rp_mnav_primary" href="/neworder" data-match="/neworder|^/$" aria-label="New order">
+        <span class="rp_mnav_plus"><i class="fas fa-plus"></i></span>
+        <span>New order</span>
+      </a>
+      <a class="rp_mnav_item" href="/orders" data-match="/orders">
+        <i class="fas fa-box-open"></i>
+        <span>Orders</span>
+      </a>
+      <a class="rp_mnav_item" href="/tickets" data-match="/tickets">
+        <i class="fas fa-comment-dots"></i>
+        <span>Support</span>
+      </a>
+    </nav>
+    <script>
+      /* highlights the current page in the mobile bottom bar */
+      (function () {
+        var items = document.querySelectorAll("#rpMobileNav .rp_mnav_item");
+        var path = window.location.pathname || "/";
+
+        for (var i = 0; i < items.length; i++) {
+          var rule = items[i].getAttribute("data-match") || "";
+          if (!rule) continue;
+
+          var hit = false;
+
+          try {
+            hit = new RegExp(rule, "i").test(path);
+          } catch (e) {
+            hit = path.indexOf(rule) === 0;
+          }
+
+          if (hit) {
+            items[i].classList.add("is_active");
+            items[i].setAttribute("aria-current", "page");
+          }
+        }
+      })();
+    </script>
     <script>
       function toggleSidebar() {
         var containers = document.querySelectorAll(".main_container");

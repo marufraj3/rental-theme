@@ -1322,6 +1322,113 @@ a.balance {
 }
 #main_container.toogle_sidebar .content_area .content { border-radius: 0; }
 
+/* ---- mobile bottom navigation (phones only) ------------------------------
+   Glass bar pinned to the bottom with an elevated "+" button in the middle.
+   Items stay 48px tall so they clear the home indicator on modern phones. */
+.rp_mobile_nav { display: none; }
+
+@media (max-width: 768px) {
+  .authorized .rp_mobile_nav {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 1045;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: end;
+    gap: 2px;
+    padding: 8px 6px;
+    background: rgba(255, 255, 255, .86);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(3, 45, 20, .16);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .rp_mobile_nav .rp_mnav_item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    min-height: 48px;
+    padding: 6px 2px;
+    border-radius: 14px;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+    text-decoration: none;
+    transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+  }
+  .rp_mobile_nav .rp_mnav_item i { font-size: 17px; line-height: 1; }
+  .rp_mobile_nav .rp_mnav_item span { display: block; }
+  .rp_mobile_nav .rp_mnav_item:active { background: var(--surface-muted); }
+  .rp_mobile_nav .rp_mnav_item.is_active { color: var(--brand-700); }
+  .rp_mobile_nav .rp_mnav_item.is_active i { color: var(--brand-700); }
+
+  /* elevated primary button */
+  .rp_mobile_nav .rp_mnav_primary {
+    margin-top: -18px;
+    padding-top: 0;
+    color: var(--brand-800);
+    font-weight: 700;
+  }
+  .rp_mobile_nav .rp_mnav_primary .rp_mnav_plus {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 2px;
+    border-radius: 18px;
+    background: var(--brand-gradient-fallback);
+    background: var(--brand-gradient);
+    color: #fff;
+    font-size: 20px;
+    box-shadow: 0 8px 18px rgba(4, 90, 40, .38);
+    transition: transform var(--t-fast) var(--ease);
+  }
+  .rp_mobile_nav .rp_mnav_primary:active .rp_mnav_plus { transform: scale(.94); }
+  .rp_mobile_nav .rp_mnav_primary.is_active { color: var(--brand-700); }
+
+  /* keep content + drawer clear of the bar */
+  .authorized #main_container .content_area .content {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .authorized #main_container .sidebar {
+    padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* dark mode */
+  .authorized.nightmode .rp_mobile_nav,
+  .nightmode .authorized .rp_mobile_nav {
+    background: rgba(11, 31, 20, .86);
+    border-color: var(--border-strong);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+  }
+  .authorized.nightmode .rp_mobile_nav .rp_mnav_item,
+  .nightmode .authorized .rp_mobile_nav .rp_mnav_item { color: var(--text-muted); }
+  .authorized.nightmode .rp_mobile_nav .rp_mnav_item.is_active,
+  .nightmode .authorized .rp_mobile_nav .rp_mnav_item.is_active { color: var(--brand-100); }
+  .authorized.nightmode .rp_mobile_nav .rp_mnav_item.is_active i,
+  .nightmode .authorized .rp_mobile_nav .rp_mnav_item.is_active i { color: var(--brand-100); }
+}
+
+/* very small phones: label shrinks, plus button a touch smaller */
+@media (max-width: 380px) {
+  .authorized .rp_mobile_nav .rp_mnav_item { font-size: 10px; }
+  .authorized .rp_mobile_nav .rp_mnav_item i { font-size: 16px; }
+  .authorized .rp_mobile_nav .rp_mnav_primary .rp_mnav_plus { width: 48px; height: 48px; border-radius: 16px; }
+}
+
+/* printing never needs the bar */
+@media print {
+  .rp_mobile_nav { display: none !important; }
+}
+
 /* public pages never show the sidebar column */
 .unauthorized #main_container .content_area {
   width: 100% !important;
