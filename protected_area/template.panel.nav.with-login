@@ -145,7 +145,7 @@
         <span class="rp_mnav_plus"><i class="fas fa-plus"></i></span>
         <span>New order</span>
       </a>
-      <a class="rp_mnav_item" href="/orders" data-match="/orders">
+      <a class="rp_mnav_item" href="/order-history" data-match="/order-history">
         <i class="fas fa-box-open"></i>
         <span>Orders</span>
       </a>
