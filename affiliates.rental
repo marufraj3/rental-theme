@@ -1,171 +1,558 @@
 <div class="main_container" id="main_container">
   <div class="content_area">
-    <div class="content">
-      <!-- page and other top info -->
+    <div class="content affiliates_page">
+
+      <!-- ===================================================================
+           AFFILIATES · page styles
+           Global shell / cards / buttons / forms come from layout.rental.
+           Everything below is scoped to .affiliates_page.
+           ==================================================================== -->
+      <style>
+        /* ---- 1. page head --------------------------------------------------- */
+        .affiliates_page .ap_head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--s-3);
+          margin-bottom: var(--s-4);
+        }
+        .affiliates_page .ap_head_title {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          min-width: 0;
+        }
+        .affiliates_page .ap_head_title .ap_icon {
+          display: grid;
+          place-items: center;
+          flex: 0 0 auto;
+          width: 42px;
+          height: 42px;
+          border-radius: var(--radius-sm);
+          background: var(--brand-gradient-fallback);
+          background: var(--brand-gradient);
+          color: #fff;
+          font-size: 16px;
+        }
+        .affiliates_page .ap_head_title h1 {
+          margin: 0;
+          font-size: var(--fs-xl);
+          font-weight: 700;
+          color: var(--text-strong);
+          line-height: 1.2;
+        }
+        .affiliates_page .ap_head_title p {
+          margin: 2px 0 0;
+          color: var(--text-muted);
+          font-size: var(--fs-sm);
+        }
+        .affiliates_page .ap_earn {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 8px 14px;
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-pill);
+          color: var(--text-muted);
+          font-size: var(--fs-sm);
+          font-weight: 600;
+          white-space: nowrap;
+        }
+        .affiliates_page .ap_earn b { color: var(--brand-700); font-size: var(--fs-md); }
+        .nightmode .affiliates_page .ap_head_title h1 { color: var(--text); }
+        .nightmode .affiliates_page .ap_earn { background: var(--surface-muted); border-color: var(--border-strong); }
+        .nightmode .affiliates_page .ap_earn b { color: var(--brand-100); }
+
+        /* ---- 2. cards / grid ------------------------------------------------ */
+        .affiliates_page .ap_grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          gap: var(--s-4);
+          align-items: start;
+        }
+        .affiliates_page .ap_card {
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          box-shadow: var(--shadow-xs);
+          overflow: hidden;
+        }
+        .affiliates_page .ap_card_body { padding: 18px; }
+        .affiliates_page .ap_card_head {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 14px 18px;
+          border-bottom: 1px solid var(--border);
+          background: var(--surface-sunken);
+        }
+        .affiliates_page .ap_card_head .icon {
+          display: grid;
+          place-items: center;
+          width: 30px;
+          height: 30px;
+          border-radius: var(--radius-sm);
+          background: var(--brand-gradient-fallback);
+          background: var(--brand-gradient);
+          color: #fff;
+          font-size: 13px;
+        }
+        .affiliates_page .ap_card_head .name {
+          margin: 0;
+          font-size: var(--fs-md);
+          font-weight: 700;
+          color: var(--text-strong);
+        }
+        .nightmode .affiliates_page .ap_card { background: var(--surface-muted); border-color: var(--border-strong); }
+        .nightmode .affiliates_page .ap_card_head { background: var(--surface-night-4); border-color: var(--border-strong); }
+        .nightmode .affiliates_page .ap_card_head .name { color: var(--text); }
+
+        /* ---- 3. warning card ------------------------------------------------ */
+        .affiliates_page .ap_warning {
+          display: flex;
+          align-items: flex-start;
+          gap: 12px;
+          padding: 14px 16px;
+          background: var(--warn-soft);
+          border: 1px solid var(--warn-line);
+          border-radius: var(--radius);
+          color: var(--warn-ink);
+          font-size: var(--fs-sm);
+          line-height: 1.6;
+        }
+        .affiliates_page .ap_warning i {
+          flex: 0 0 auto;
+          margin-top: 3px;
+          font-size: var(--fs-md);
+          color: var(--warn);
+        }
+        .nightmode .affiliates_page .ap_warning {
+          background: rgba(245, 158, 11, .12);
+          border-color: rgba(245, 158, 11, .38);
+          color: var(--warn);
+        }
+
+        /* ---- 4. referral link ----------------------------------------------- */
+        .affiliates_page .ap_link_row {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 8px;
+          align-items: stretch;
+        }
+        .affiliates_page .ap_link_row .form-control {
+          height: 46px;
+          background: var(--surface-sunken);
+          font-size: var(--fs-sm);
+          font-weight: 600;
+          color: var(--text);
+        }
+        .affiliates_page .ap_link_row .btn {
+          height: 46px;
+          padding: 0 20px;
+          white-space: nowrap;
+        }
+        .affiliates_page #msg {
+          min-height: 0;
+          margin: 8px 0 0;
+          color: var(--ok);
+          font-size: var(--fs-xs);
+          font-weight: 700;
+        }
+        .affiliates_page #msg:empty { display: none; }
+
+        /* quick share row */
+        .affiliates_page .ap_share {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin-top: var(--s-3);
+          padding-top: var(--s-3);
+          border-top: 1px solid var(--border);
+        }
+        .affiliates_page .ap_share a,
+        .affiliates_page .ap_share button {
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
+          padding: 7px 14px;
+          background: var(--surface-sunken);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-pill);
+          color: var(--text-muted);
+          font-size: var(--fs-xs);
+          font-weight: 600;
+          cursor: pointer;
+          text-decoration: none;
+        }
+        .affiliates_page .ap_share a:hover,
+        .affiliates_page .ap_share button:hover {
+          background: var(--brand-50);
+          border-color: var(--brand-300);
+          color: var(--brand-800);
+        }
+        .nightmode .affiliates_page .ap_share a,
+        .nightmode .affiliates_page .ap_share button { background: var(--surface-inset); border-color: var(--border-strong); color: var(--text); }
+
+        /* ---- 5. rate rows --------------------------------------------------- */
+        .affiliates_page .aff_item {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--s-3);
+          padding: 12px 0;
+          border-bottom: 1px solid var(--border);
+        }
+        .affiliates_page .aff_item:last-child { border-bottom: 0; padding-bottom: 0; }
+        .affiliates_page .aff_item .item_left {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          min-width: 0;
+          color: var(--text-muted);
+          font-size: var(--fs-sm);
+          font-weight: 500;
+        }
+        .affiliates_page .aff_item .item_left .icon {
+          display: grid;
+          place-items: center;
+          flex: 0 0 auto;
+          width: 32px;
+          height: 32px;
+          border-radius: var(--radius-sm);
+          background: var(--surface-muted);
+          color: var(--brand-700);
+          font-size: 13px;
+        }
+        .affiliates_page .aff_item .item_right {
+          color: var(--brand-700);
+          font-size: var(--fs-md);
+          font-weight: 700;
+          white-space: nowrap;
+        }
+        .nightmode .affiliates_page .aff_item { border-color: var(--border-strong); }
+        .nightmode .affiliates_page .aff_item .item_left .icon { background: var(--surface-inset); color: var(--brand-100); }
+        .nightmode .affiliates_page .aff_item .item_right { color: var(--brand-100); }
+
+        /* ---- 6. stat tiles -------------------------------------------------- */
+        .affiliates_page .affiliate_wrap {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: var(--s-3);
+        }
+        .affiliates_page .sm_aff_item {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          min-width: 0;
+          padding: 12px;
+          background: var(--surface-sunken);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-sm);
+        }
+        .affiliates_page .sm_aff_item .icon {
+          display: grid;
+          place-items: center;
+          flex: 0 0 auto;
+          width: 34px;
+          height: 34px;
+          border-radius: var(--radius-xs);
+          background: var(--brand-50);
+          color: var(--brand-700);
+          font-size: 13px;
+        }
+        .affiliates_page .sm_aff_item .sm_content { min-width: 0; }
+        .affiliates_page .sm_aff_item .sm_content p {
+          margin: 0 0 2px;
+          color: var(--text-muted);
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: .03em;
+          text-transform: uppercase;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .affiliates_page .sm_aff_item .sm_content h4 {
+          margin: 0;
+          color: var(--text-strong);
+          font-size: var(--fs-md);
+          font-weight: 700;
+          line-height: 1.2;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .nightmode .affiliates_page .sm_aff_item { background: var(--surface-inset); border-color: var(--border-strong); }
+        .nightmode .affiliates_page .sm_aff_item .icon { background: var(--surface-night-5); color: var(--brand-100); }
+        .nightmode .affiliates_page .sm_aff_item .sm_content h4 { color: var(--text); }
+
+        /* ---- 7. payout note ------------------------------------------------- */
+        .affiliates_page .ap_note {
+          display: flex;
+          align-items: flex-start;
+          gap: 10px;
+          margin-top: var(--s-4);
+          padding: 12px 14px;
+          background: var(--surface-sunken);
+          border: 1px dashed var(--border-strong);
+          border-radius: var(--radius-sm);
+          color: var(--text-muted);
+          font-size: var(--fs-sm);
+          line-height: 1.6;
+        }
+        .affiliates_page .ap_note i { flex: 0 0 auto; margin-top: 3px; color: var(--brand-600); }
+        .affiliates_page .ap_note b { color: var(--text); }
+        .nightmode .affiliates_page .ap_note { background: var(--surface-inset); border-color: var(--border-strong); }
+
+        /* ---- 8. responsive -------------------------------------------------- */
+        @media (max-width: 1200px) {
+          .affiliates_page .affiliate_wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 992px) {
+          .affiliates_page .ap_grid { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 576px) {
+          .affiliates_page .ap_head { flex-direction: column; align-items: stretch; }
+          .affiliates_page .affiliate_wrap { grid-template-columns: minmax(0, 1fr); }
+          .affiliates_page .ap_link_row { grid-template-columns: minmax(0, 1fr); }
+          .affiliates_page .ap_link_row .btn { width: 100%; }
+          .affiliates_page .ap_head_title h1 { font-size: var(--fs-lg); }
+        }
+      </style>
+
+      <!-- ================================================================== -->
+      <!--  1. PAGE HEAD                                                      -->
+      <!-- ================================================================== -->
+      <div class="ap_head">
+        <div class="ap_head_title">
+          <div class="ap_icon"><i class="fas fa-user-friends"></i></div>
+          <div>
+            <h1>Affiliates</h1>
+            <p>Share your link — earn a commission on every order your referrals place.</p>
+          </div>
+        </div>
+        <span class="ap_earn">
+          <i class="fas fa-hand-holding-usd"></i> Unpaid
+          <b>[panel.currency.symbol][user.affiliates.unpaid_earning]</b>
+        </span>
+      </div>
+
       <div class="page_top_info" id="page_top_info"></div>
 
       <section class="secction-afiliates">
         <div id="affiliates">
-          <div class="container-fluid">
-            <div class="row">
-               <div class="col-md-6">
-                <div class="card card_v2">
-                  <div class="card-body">
-                   🛑Warning: If we somehow understand that you are taking referral bonus by creating two to three or more accounts yourself and spending on our website using your referral account, then we will not pay you the referral bonus payment if we want. (Authority)
+          <div class="ap_grid">
+
+            <!-- ---------------- 1. warning ---------------- -->
+            <div class="ap_card">
+              <div class="ap_card_head">
+                <div class="icon"><i class="fas fa-exclamation-triangle"></i></div>
+                <h3 class="name">Referral rules</h3>
+              </div>
+              <div class="ap_card_body">
+                <div class="ap_warning">
+                  <i class="fas fa-exclamation-circle"></i>
+                  <span>
+                    Creating two or more accounts for yourself to collect the referral bonus, or spending
+                    on the panel through your own referral account, means the bonus will not be paid.
+                    We reserve the right to check and reject such referrals.
+                  </span>
+                </div>
+
+                <div class="aff_item">
+                  <div class="item_left">
+                    <div class="icon"><i class="fas fa-percent"></i></div>
+                    [affiliates.table.comission_rate]
+                  </div>
+                  <div class="item_right">[affiliates.settings.comission_rate]%</div>
+                </div>
+
+                <div class="aff_item">
+                  <div class="item_left">
+                    <div class="icon"><i class="fas fa-sack-dollar"></i></div>
+                    [affiliates.table.minimum_payout]
+                  </div>
+                  <div class="item_right">
+                    [panel.currency.symbol][affiliates.settings.minimum_payout]
                   </div>
                 </div>
               </div>
-              <div class="col-md-6">
-                <div class="card card_v2">
-                  <div class="card-body">
-                    <div class="aff_item_link">
-                      <div id="def_side_title">
-                        <div class="icon">
-                          <i class="far fa-link"></i>
-                        </div>
-                        <div class="name">
-                          [affiliates.table.affiliate_link]
-                        </div>
-                      </div>
-                      <div id="msg"></div>
-                      <div class="item_link">
-                        <input
-                          type="text"
-                          class="form-control"
-                          id="myInput"
-                          value="[user.affiliate_link]"
-                          autofocus=""
-                        />
-                      </div>
-                      <button
-                        class="btn btn-primary d-block w-100 mt-3"
-                        onclick="copyLink()"
-                        id="copy"
-                      >
-                        Copy Link
-                      </button>
-                      <script>
-                        function copyLink() {
-                          let copy = document.getElementById("copy");
-                          copy.innerHTML = "Copied";
-                          let copytext = document.getElementById("myInput");
-                          copytext.select();
-                          navigator.clipboard.writeText(copytext.value);
-                          document.getElementById("msg").classList.toggle("active")
-                          document.getElementById("msg").innerHTML =
-                            "Your Link is Copied";
-                          document
-                            .getElementById("msg")
-                            .classList.togle("msg_copied");
-                        }
-                      </script>
-                    </div>
-                    <div class="aff_item">
-                      <div class="item_left">
-                        <div class="icon">
-                          <i class="far fa-percent"></i>
-                        </div>
-                        [affiliates.table.comission_rate]
-                      </div>
-                      <div class="item_right">
-                        [affiliates.settings.comission_rate]%
-                      </div>
-                    </div>
-                    <div class="aff_item">
-                      <div class="item_left">
-                        <div class="icon">
-                          <i class="far fa-sack-dollar"></i>
-                        </div>
-                        [affiliates.table.minimum_payout]
-                      </div>
-                      <div class="item_right">
-                        [panel.currency.symbol]
-                        [affiliates.settings.minimum_payout]
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="card card_v2">
-                  <div class="card-body">
-                    <div id="def_side_title">
-                      <div class="icon">
-                        <i class="far fa-link"></i>
-                      </div>
-                      <div class="name">Affiliates Statistics</div>
-                    </div>
-                    <hr />
-                    <div class="affiliate_wrap">
-                      <div class="sm_aff_item">
-                        <div class="icon">
-                          <i class="fas fa-mouse-pointer"></i>
-                        </div>
-                        <div class="sm_content">
-                          <p>[affiliates.table.total_visits]</p>
-                          <h4>[user.affiliates.total_visits]</h4>
-                        </div>
-                      </div>
-                      <div class="sm_aff_item">
-                        <div class="icon">
-                          <i class="far fa-user-plus"></i>
-                        </div>
-                        <div class="sm_content">
-                          <p>[affiliates.table.total_unpaid_refferals]</p>
-                          <h4>[user.affiliates.unpaid_refferals]</h4>
-                        </div>
-                      </div>
-                      <div class="sm_aff_item">
-                        <div class="icon">
-                          <i class="far fa-hand-holding-usd"></i>
-                        </div>
-                        <div class="sm_content">
-                          <p>[affiliates.table.total_paid_refferals]</p>
-                          <h4>[user.affiliates.paid_refferals]</h4>
-                        </div>
-                      </div>
-                      <div class="sm_aff_item">
-                        <div class="icon">
-                          <i class="far fa-user-check"></i>
-                        </div>
-                        <div class="sm_content">
-                          <p>[affiliates.table.conversion_rate]</p>
-                          <h4>[user.affiliates.conversion_rate]%</h4>
-                        </div>
-                      </div>
-                      <div class="sm_aff_item">
-                        <div class="icon">
-                          <i class="far fa-badge-dollar"></i>
-                        </div>
-                        <div class="sm_content">
-                          <p>[affiliates.table.total_earning]</p>
-                          <h4>
-                            [panel.currency.symbol]
-                            [user.affiliates.total_earning]
-                          </h4>
-                        </div>
-                      </div>
-                      <div class="sm_aff_item">
-                        <div class="icon">
-                          <i class="far fa-sack-dollar"></i>
-                        </div>
-                        <div class="sm_content">
-                          <p>[affiliates.table.unpaid_earnings]</p>
-                          <h4>
-                            [panel.currency.symbol]
-                            [user.affiliates.unpaid_earning]
-                          </h4>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-             
             </div>
+
+            <!-- ---------------- 2. referral link ---------------- -->
+            <div class="ap_card">
+              <div class="ap_card_head">
+                <div class="icon"><i class="fas fa-link"></i></div>
+                <h3 class="name">[affiliates.table.affiliate_link]</h3>
+              </div>
+              <div class="ap_card_body">
+                <div class="aff_item_link">
+                  <div class="ap_link_row">
+                    <input type="text" class="form-control" id="myInput" value="[user.affiliate_link]" readonly
+                      onfocus="this.select()" />
+                    <button class="btn btn-primary" onclick="copyLink()" id="copy" type="button">
+                      <i class="fas fa-copy"></i> Copy link
+                    </button>
+                  </div>
+                  <div id="msg"></div>
+
+                  <div class="ap_share">
+                    <a id="shareWhatsapp" href="#" target="_blank" rel="noopener">
+                      <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a id="shareTelegram" href="#" target="_blank" rel="noopener">
+                      <i class="fab fa-telegram-plane"></i> Telegram
+                    </a>
+                    <a id="shareFacebook" href="#" target="_blank" rel="noopener">
+                      <i class="fab fa-facebook-f"></i> Facebook
+                    </a>
+                    <button type="button" id="shareNative">
+                      <i class="fas fa-share-alt"></i> Share
+                    </button>
+                  </div>
+                </div>
+
+                <div class="ap_note">
+                  <i class="fas fa-info-circle"></i>
+                  <span>
+                    Payouts are processed manually once your unpaid balance reaches the
+                    <b>minimum payout</b> amount. Commission is credited for completed orders only.
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ---------------- 3. statistics ---------------- -->
+            <div class="ap_card" style="grid-column: 1 / -1;">
+              <div class="ap_card_head">
+                <div class="icon"><i class="fas fa-chart-line"></i></div>
+                <h3 class="name">Affiliate statistics</h3>
+              </div>
+              <div class="ap_card_body">
+                <div class="affiliate_wrap">
+                  <div class="sm_aff_item">
+                    <div class="icon"><i class="fas fa-mouse-pointer"></i></div>
+                    <div class="sm_content">
+                      <p>[affiliates.table.total_visits]</p>
+                      <h4>[user.affiliates.total_visits]</h4>
+                    </div>
+                  </div>
+                  <div class="sm_aff_item">
+                    <div class="icon"><i class="fas fa-user-plus"></i></div>
+                    <div class="sm_content">
+                      <p>[affiliates.table.total_unpaid_refferals]</p>
+                      <h4>[user.affiliates.unpaid_refferals]</h4>
+                    </div>
+                  </div>
+                  <div class="sm_aff_item">
+                    <div class="icon"><i class="fas fa-hand-holding-usd"></i></div>
+                    <div class="sm_content">
+                      <p>[affiliates.table.total_paid_refferals]</p>
+                      <h4>[user.affiliates.paid_refferals]</h4>
+                    </div>
+                  </div>
+                  <div class="sm_aff_item">
+                    <div class="icon"><i class="fas fa-user-check"></i></div>
+                    <div class="sm_content">
+                      <p>[affiliates.table.conversion_rate]</p>
+                      <h4>[user.affiliates.conversion_rate]%</h4>
+                    </div>
+                  </div>
+                  <div class="sm_aff_item">
+                    <div class="icon"><i class="fas fa-badge-dollar"></i></div>
+                    <div class="sm_content">
+                      <p>[affiliates.table.total_earning]</p>
+                      <h4>[panel.currency.symbol][user.affiliates.total_earning]</h4>
+                    </div>
+                  </div>
+                  <div class="sm_aff_item">
+                    <div class="icon"><i class="fas fa-sack-dollar"></i></div>
+                    <div class="sm_content">
+                      <p>[affiliates.table.unpaid_earnings]</p>
+                      <h4>[panel.currency.symbol][user.affiliates.unpaid_earning]</h4>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
+
+      <!-- ================================================================== -->
+      <!--  SCRIPTS                                                           -->
+      <!-- ================================================================== -->
+      <script>
+        /* Copy + share. The old handler called a classList.togle() typo which
+           threw after the copy and left the button saying "Copied"; it also
+           crashed where navigator.clipboard is unavailable (http). */
+        (function () {
+          var input = document.getElementById("myInput");
+          var msg = document.getElementById("msg");
+          var copyBtn = document.getElementById("copy");
+
+          function flash(text) {
+            if (!msg) return;
+            msg.textContent = text;
+            window.setTimeout(function () { msg.textContent = ""; }, 2600);
+          }
+
+          window.copyLink = function () {
+            if (!input) return;
+
+            var value = input.value;
+            input.select();
+
+            function done() {
+              if (copyBtn) {
+                copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied';
+                window.setTimeout(function () {
+                  copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy link';
+                }, 2200);
+              }
+              flash("Your link is copied.");
+            }
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(value).then(done, function () {
+                try { document.execCommand("copy"); done(); }
+                catch (e) { flash("Press Ctrl+C to copy the link."); }
+              });
+            } else {
+              try { document.execCommand("copy"); done(); }
+              catch (e) { flash("Press Ctrl+C to copy the link."); }
+            }
+          };
+
+          /* share targets are built from the live link value */
+          function link() { return input ? input.value : ""; }
+
+          var wa = document.getElementById("shareWhatsapp");
+          var tg = document.getElementById("shareTelegram");
+          var fb = document.getElementById("shareFacebook");
+          var native = document.getElementById("shareNative");
+
+          if (link()) {
+            if (wa) { wa.href = "https://wa.me/?text=" + encodeURIComponent("Join us: " + link()); }
+            if (tg) { tg.href = "https://t.me/share/url?url=" + encodeURIComponent(link()); }
+            if (fb) { fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(link()); }
+          }
+
+          if (native) {
+            if (!navigator.share) {
+              native.style.display = "none";
+            } else {
+              native.addEventListener("click", function () {
+                navigator.share({ title: "Join us", url: link() }).catch(function () {});
+              });
+            }
+          }
+        })();
+      </script>
+
     </div>
   </div>
 </div>
