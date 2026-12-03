@@ -13,7 +13,7 @@
     <meta property="og:title" content="[panel.title] - #1 SMM Panel | BD Main Provider & Cheap SMM Panel For Resellers" />
     <meta name="description" content="World's Best Cheap & Easy SMM Panel! Our SMM Panel offers you the possibility to promote your business on social networks with high quality and a cheap price. [panel.title] is the fastest and cheapest SMM Panel. You can also earn money by joining our affiliate program or start your own SMM panel through our SMM reseller panel. Join [panel.title], your trusted partner for over 3 years, and unlock the potential to grow your business like never before!">
     <meta property="og:image" content=""/>
-    [panel.header] [panel.theme-assets] [panel.css-assets]
+    [panel.header] 
     [panel.google-recaptcha-api]
     <link
       rel="stylesheet"
