@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sign in · demo</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" />
+
+<style>
+/* ============================================================================
+   SIGN IN · demo (green theme)
+   Layout mirrors the reference: slim top nav → split card with the sign-in form
+   on the left and the trust panel on the right → a feature strip underneath.
+   Every colour comes from :root, exactly like layout.rental.
+   ========================================================================== */
+:root {
+  --brand-950: #032d14;
+  --brand-900: #004d1f;
+  --brand-800: #006528;
+  --brand-700: #087825;
+  --brand-600: #1f8120;
+  --brand-500: #238e22;
+  --brand-400: #40a61e;
+  --brand-300: #7ed31e;
+  --brand-200: #9ce823;
+  --brand-100: #b9fb22;
+  --brand-50:  #e6f5e9;
+
+  --brand-gradient:
+    linear-gradient(315deg in oklch,
+      oklch(44.10% 0.1243 149.04) 0.0%,
+      oklch(50.00% 0.1502 145.89) 14.3%,
+      oklch(56.69% 0.1722 142.72) 28.6%,
+      oklch(64.17% 0.1915 139.55) 42.9%,
+      oklch(71.26% 0.2039 136.38) 57.1%,
+      oklch(78.35% 0.2136 133.21) 71.4%,
+      oklch(85.04% 0.2205 130.04) 85.7%,
+      oklch(90.94% 0.2274 126.87) 100.0%);
+  --brand-gradient-fallback:
+    linear-gradient(315deg, #006528 0%, #087825 14.3%, #238e22 28.6%, #40a61e 42.9%,
+      #5fbd1d 57.1%, #7ed31e 71.4%, #9ce823 85.7%, #b9fb22 100%);
+  --brand-gradient-deep:
+    linear-gradient(315deg, #032d14 0%, #004d1f 26%, #006528 56%, #087825 100%);
+  --brand-gradient-veil:
+    linear-gradient(315deg, rgba(3, 45, 20, .58), rgba(3, 45, 20, .58)),
+    var(--brand-gradient-fallback);
+
+  --surface: #ffffff;
+  --surface-sunken: #f2f8f3;
+  --surface-muted: #e8f3ea;
+  --surface-inset: #edf5ee;
+
+  --text: #12301d;
+  --text-strong: #08210f;
+  --text-muted: #5b7466;
+  --text-faint: #8ba295;
+
+  --border: #d9e8dc;
+  --border-strong: #c2dcc8;
+
+  --ok: #087825;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(3, 45, 20, .06);
+  --shadow-sm: 0 6px 16px rgba(3, 45, 20, .08);
+  --shadow-lg: 0 24px 60px rgba(3, 45, 20, .14);
+  --ring: 0 0 0 4px rgba(35, 142, 34, .16);
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+
+  --fs-xs: 12px; --fs-sm: 13px; --fs-base: 14px; --fs-md: 16px;
+  --fs-lg: 20px; --fs-xl: 28px; --fs-2xl: 38px; --fs-3xl: 52px;
+
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --t-fast: .18s;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  color: var(--text);
+  background:
+    radial-gradient(900px 520px at 12% -10%, rgba(126, 211, 30, .18), transparent 62%),
+    radial-gradient(760px 480px at 100% 0%, rgba(8, 120, 37, .12), transparent 58%),
+    var(--surface-sunken);
+  min-height: 100vh;
+}
+
+a { color: var(--brand-700); text-decoration: none; }
+
+/* ---------------------------------------------------------------- top nav */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: 14px clamp(16px, 4vw, 56px);
+  background: rgba(255, 255, 255, .78);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-strong);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+.brand .mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--brand-gradient-fallback);
+  background: var(--brand-gradient);
+  color: #fff;
+  font-size: 14px;
+  box-shadow: var(--shadow-xs);
+}
+.nav_links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: var(--s-2);
+}
+.nav_links a {
+  padding: 8px 12px;
+  border-radius: var(--radius-xs);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+.nav_links a:hover { background: var(--brand-50); color: var(--brand-800); }
+.nav_actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+/* ------------------------------------------------------------------ layout */
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: stretch;
+  width: min(1180px, 100% - 40px);
+  margin: clamp(24px, 4vw, 56px) auto 0;
+}
+
+/* left: form card */
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.card_head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 26px 0;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.eyebrow .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-500);
+  box-shadow: 0 0 0 4px rgba(35, 142, 34, .14);
+}
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-50);
+  color: var(--brand-800);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.live i { font-size: 6px; }
+
+/* tabs */
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 18px 26px 0;
+  padding: 4px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.tabs button {
+  padding: 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease),
+              box-shadow var(--t-fast) var(--ease);
+}
+.tabs button.is_active {
+  background: var(--surface);
+  color: var(--brand-800);
+  box-shadow: var(--shadow-xs);
+}
+
+.form_body { padding: 22px 26px 26px; }
+.form_body h1 {
+  margin: 0 0 6px;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--text-strong);
+}
+.form_body .lead { margin: 0 0 22px; color: var(--text-muted); font-size: var(--fs-sm); }
+
+.field { margin-bottom: 16px; }
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.control > i {
+  position: absolute;
+  left: 14px;
+  color: var(--text-faint);
+  font-size: 13px;
+  pointer-events: none;
+}
+.control input {
+  width: 100%;
+  height: 48px;
+  padding: 0 44px 0 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-base);
+  transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease),
+              box-shadow var(--t-fast) var(--ease);
+}
+.control input::placeholder { color: var(--text-faint); }
+.control input:focus {
+  outline: 0;
+  background: var(--surface);
+  border-color: var(--brand-400);
+  box-shadow: var(--ring);
+}
+.control .peek {
+  position: absolute;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.control .peek:hover { background: var(--surface-muted); color: var(--brand-800); }
+
+.form_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin: 4px 0 20px;
+  font-size: var(--fs-sm);
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.check input { width: 17px; height: 17px; accent-color: var(--brand-700); margin: 0; }
+.form_row a { font-weight: 600; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease),
+              background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.btn_primary {
+  width: 100%;
+  background: var(--brand-gradient-fallback);
+  background: var(--brand-gradient);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(8, 120, 37, .26);
+}
+.btn_primary:hover { transform: translateY(-1px); box-shadow: 0 14px 28px rgba(8, 120, 37, .30); }
+.btn_ghost {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text-strong);
+}
+.btn_ghost:hover { background: var(--brand-50); border-color: var(--brand-300); color: var(--brand-800); }
+.btn_sm { height: 38px; padding: 0 16px; font-size: var(--fs-sm); }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.divider::before,
+.divider::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--border); }
+
+.switch {
+  margin: 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+.switch a { font-weight: 700; }
+
+/* right: trust panel */
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-5);
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: var(--radius-xl);
+  background: var(--brand-gradient-deep);
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.panel::after {
+  content: "";
+  position: absolute;
+  right: -90px;
+  bottom: -120px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(185, 251, 34, .30), transparent 66%);
+  pointer-events: none;
+}
+.panel_top { position: relative; }
+.panel_badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, .12);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+.panel_badge i { color: var(--brand-100); font-size: 10px; }
+.panel h2 {
+  margin: 16px 0 8px;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+.panel p { margin: 0; color: rgba(255, 255, 255, .78); font-size: var(--fs-sm); }
+
+.stats {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.stat {
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, .08);
+  backdrop-filter: blur(6px);
+}
+.stat b {
+  display: block;
+  color: #fff;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.stat span {
+  display: block;
+  margin-top: 2px;
+  color: rgba(255, 255, 255, .70);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}
+
+.panel_list {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.panel_list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, .86);
+  font-size: var(--fs-sm);
+}
+.panel_list i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .14);
+  color: var(--brand-100);
+  font-size: 11px;
+}
+
+/* feature strip */
+.features {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  width: min(1180px, 100% - 40px);
+  margin: var(--s-5) auto 0;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.feature i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--brand-50);
+  color: var(--brand-700);
+  font-size: 12px;
+}
+
+.foot {
+  width: min(1180px, 100% - 40px);
+  margin: var(--s-5) auto var(--s-7);
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+.foot a { color: var(--text-muted); }
+
+/* ------------------------------------------------------------- responsive */
+@media (max-width: 1024px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .panel { order: -1; }
+  .features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .nav_links { display: none; }
+  .shell { width: calc(100% - 24px); margin-top: 16px; }
+  .features, .foot { width: calc(100% - 24px); }
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card_head, .tabs, .form_body { padding-left: 18px; padding-right: 18px; }
+  .tabs { margin-left: 18px; margin-right: 18px; }
+  .form_body h1 { font-size: var(--fs-lg); }
+  .stats { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 420px) {
+  .form_row { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .features { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+
+<body>
+<!-- ----------------------------------------------------------------- nav -->
+<header class="topbar">
+  <a class="brand" href="#">
+    <span class="mark"><i class="fas fa-cube"></i></span>
+    FollowCube
+  </a>
+
+  <nav class="nav_links">
+    <a href="#">Home</a>
+    <a href="#">Services</a>
+    <a href="#">API</a>
+    <a href="#">Blog</a>
+  </nav>
+
+  <div class="nav_actions">
+    <a class="btn btn_ghost btn_sm" href="#">Sign in</a>
+    <a class="btn btn_primary btn_sm" href="#" style="width:auto;box-shadow:none">Sign up</a>
+  </div>
+</header>
+
+<!-- ----------------------------------------------------------------- body -->
+<main class="shell">
+
+  <!-- ------------------------------- form -->
+  <section class="card">
+    <div class="card_head">
+      <span class="eyebrow"><span class="dot"></span> Account access</span>
+      <span class="live"><i class="fas fa-circle"></i> LIVE</span>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="is_active" role="tab" aria-selected="true">Sign in</button>
+      <button role="tab" aria-selected="false">Sign up</button>
+    </div>
+
+    <div class="form_body">
+      <h1>Welcome back</h1>
+      <p class="lead">Sign in to place and track your orders.</p>
+
+      <form action="#" method="post">
+        <div class="field">
+          <label for="username">Username</label>
+          <div class="control">
+            <i class="fas fa-user"></i>
+            <input id="username" name="username" type="text" placeholder="your username" autocomplete="username" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="control">
+            <i class="fas fa-lock"></i>
+            <input id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" />
+            <button type="button" class="peek" id="peek" aria-label="Show password">
+              <i class="far fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form_row">
+          <label class="check">
+            <input type="checkbox" name="remember" /> Remember me
+          </label>
+          <a href="#">Forgot password?</a>
+        </div>
+
+        <button class="btn btn_primary" type="submit">
+          Sign in <i class="fas fa-arrow-right" style="font-size:12px"></i>
+        </button>
+      </form>
+
+      <div class="divider">or</div>
+
+      <button class="btn btn_ghost" type="button" style="width:100%">
+        <i class="fas fa-headset"></i> Continue with support
+      </button>
+
+      <p class="switch" style="margin-top:18px">
+        Do not have an account? <a href="#">Sign up</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ------------------------------- trust panel -->
+  <aside class="panel">
+    <div class="panel_top">
+      <span class="panel_badge"><i class="fas fa-bolt"></i> Most orders start in minutes</span>
+      <h2>One reliable panel for real social growth.</h2>
+      <p>Order followers, likes, views and engagement across every major platform — then track each order from one dashboard.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>99.8%</b><span>Completion rate</span></div>
+      <div class="stat"><b>24/7</b><span>Human support</span></div>
+      <div class="stat"><b>API</b><span>Ready for volume</span></div>
+      <div class="stat"><b>Refill</b><span>Eligible services</span></div>
+    </div>
+
+    <ul class="panel_list">
+      <li><i class="fas fa-bolt"></i> 42-second average start time</li>
+      <li><i class="fas fa-shield-alt"></i> 100% secure payments</li>
+      <li><i class="fas fa-sync-alt"></i> Refill guarantee on eligible services</li>
+      <li><i class="fas fa-tag"></i> Transparent pricing from $0.001 / 1K</li>
+    </ul>
+  </aside>
+</main>
+
+<!-- --------------------------------------------------------------- features -->
+<section class="features">
+  <div class="feature"><i class="fas fa-bolt"></i><span>42-second average start</span></div>
+  <div class="feature"><i class="fas fa-shield-alt"></i><span>100% secure payments</span></div>
+  <div class="feature"><i class="fas fa-headset"></i><span>24/7 support</span></div>
+  <div class="feature"><i class="fas fa-sync-alt"></i><span>Refill guarantee</span></div>
+  <div class="feature"><i class="fas fa-tag"></i><span>From $0.001 / 1K</span></div>
+  <div class="feature"><i class="fas fa-award"></i><span>12+ years in business</span></div>
+</section>
+
+<p class="foot">
+  © <span id="year">2026</span> FollowCube · <a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">API docs</a>
+</p>
+
+<script>
+  /* password peek */
+  document.getElementById("peek").addEventListener("click", function () {
+    var input = document.getElementById("password");
+    var show = input.type === "password";
+    input.type = show ? "text" : "password";
+    this.querySelector("i").className = show ? "far fa-eye-slash" : "far fa-eye";
+  });
+
+  /* tab switch is visual only in the demo */
+  document.querySelectorAll(".tabs button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".tabs button").forEach(function (b) {
+        b.classList.remove("is_active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("is_active");
+      btn.setAttribute("aria-selected", "true");
+    });
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
