@@ -1,118 +1,370 @@
 <div class="main_container" id="main_container">
-	<div class="content_area">
-	  <div class="content">
-	    <!-- page and other top info -->
-	    <div class="page_top_info" id="page_top_info"></div>
-    <div class="row">
-      <div class="col-md-12">
-       <div class="card card_v2">
-		<div class="card-body">
-			<div id="main-page" class="">
-				<div class="">
-				  [error_message]
-		
-				  <form method="post" action="">
-				    <div class="form-group">
-					 <label class="control-label" for="current_password"
-					   >[settings.form.current_password]</label
-					 >
-					 <input
-					   name="current_password"
-					   class="form-control"
-					   id="current_password"
-					   value=""
-					   type="password"
-					 />
-					 <p class="help-block help-block-error"></p>
-				    </div>
-		
-				    <div class="form-group">
-					 <label class="control-label" for="new_password"
-					   >[settings.form.new_password]</label
-					 >
-					 <input
-					   name="new_password"
-					   class="form-control"
-					   id="new_password"
-					   type="password"
-					 />
-					 <p class="help-block help-block-error"></p>
-				    </div>
-		
-				    <div class="form-group">
-					 <label class="control-label" for="new_password2"
-					   >[settings.form.retype_password]</label
-					 >
-					 <input
-					   name="new_password2"
-					   class="form-control"
-					   id="new_password2"
-					   type="password"
-					 />
-					 <p class="help-block help-block-error"></p>
-				    </div>
-				    <input
-					 type="hidden"
-					 name="password_reset"
-					 value="password_reset"
-				    />
-				    <button type="submit" class="btn btn-primary d-block w-100">
-					 [settings.form.submit_pass_button]
-				    </button>
-				    [panel.csrf_protection]
-				  </form>
-		
-				  <form action="" method="POST">
-				    <div class="form-group panel-border-top">
-					 <label class="control-label" for="default_time_zone"
-					   >[settings.form.timezone]</label
-					 >
-					 <select
-					   name="default_time_zone"
-					   id="default_time_zone"
-					   class="form-control"
-					 >
-					   [settings.form.timezone_list]
-					 </select>
-				    </div>
-		
-				    <input
-					 type="hidden"
-					 name="change_default_time_zone"
-					 value="change_default_time_zone"
-				    />
-				    <button type="submit" class="btn btn-primary d-block w-100">
-					 [settings.form.timezone_button]
-				    </button>
-				    [panel.csrf_protection]
-				  </form>
-		
-				  <form action="" method="POST">
-				    <div class="form-group panel-border-top">
-					 <label class="control-label" for="api_key"
-					   >[settings.form.api_key_text]</label
-					 >
-					 <input
-					   class="form-control"
-					   id="api_key"
-					   value="[user.api_key]"
-					   readonly="readonly"
-					   type="text"
-					 />
-				    </div>
-		
-				    <input type="hidden" name="api_reset" value="api_reset" />
-				    <button type="submit" class="btn btn-primary d-block w-100">
-					 [settings.form.api_key_button]
-				    </button>
-				    [panel.csrf_protection]
-				  </form>
-				</div>
-			   </div>
-		</div>
-	  </div>
+  <div class="content_area">
+    <div class="content account_page">
+
+      <!-- ===================================================================
+           ACCOUNT (settings) · page styles
+           Global shell / forms / cards / buttons come from layout.rental.
+           Everything below is scoped to .account_page.
+           ==================================================================== -->
+      <style>
+        /* ---- 1. page head --------------------------------------------------- */
+        .account_page .ac_head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--s-3);
+          margin-bottom: var(--s-4);
+        }
+        .account_page .ac_head_title {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          min-width: 0;
+        }
+        .account_page .ac_head_title .ac_icon {
+          display: grid;
+          place-items: center;
+          flex: 0 0 auto;
+          width: 42px;
+          height: 42px;
+          border-radius: var(--radius-sm);
+          background: var(--brand-gradient-fallback);
+          background: var(--brand-gradient);
+          color: #fff;
+          font-size: 16px;
+        }
+        .account_page .ac_head_title h1 {
+          margin: 0;
+          font-size: var(--fs-xl);
+          font-weight: 700;
+          color: var(--text-strong);
+          line-height: 1.2;
+        }
+        .account_page .ac_head_title p {
+          margin: 2px 0 0;
+          color: var(--text-muted);
+          font-size: var(--fs-sm);
+        }
+        .account_page .ac_user {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 8px 14px;
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-pill);
+          color: var(--text-muted);
+          font-size: var(--fs-sm);
+          font-weight: 600;
+          white-space: nowrap;
+        }
+        .account_page .ac_user i { color: var(--brand-700); }
+        .nightmode .account_page .ac_head_title h1 { color: var(--text); }
+        .nightmode .account_page .ac_user { background: var(--surface-muted); border-color: var(--border-strong); }
+
+        /* ---- 2. cards ------------------------------------------------------- */
+        .account_page .ac_grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: var(--s-4);
+          align-items: start;
+        }
+        .account_page .ac_card {
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          box-shadow: var(--shadow-xs);
+          overflow: hidden;
+        }
+        .account_page .ac_card.is_wide { grid-column: 1 / -1; }
+        .account_page .ac_card_head {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 14px 18px;
+          border-bottom: 1px solid var(--border);
+          background: var(--surface-sunken);
+        }
+        .account_page .ac_card_head .icon {
+          display: grid;
+          place-items: center;
+          width: 30px;
+          height: 30px;
+          border-radius: var(--radius-sm);
+          background: var(--brand-gradient-fallback);
+          background: var(--brand-gradient);
+          color: #fff;
+          font-size: 13px;
+        }
+        .account_page .ac_card_head .name {
+          margin: 0;
+          font-size: var(--fs-md);
+          font-weight: 700;
+          color: var(--text-strong);
+        }
+        .account_page .ac_card_body { padding: 18px; }
+        .account_page .ac_card_body > form + form { margin-top: var(--s-4); }
+        .nightmode .account_page .ac_card { background: var(--surface-muted); border-color: var(--border-strong); }
+        .nightmode .account_page .ac_card_head { background: var(--surface-night-4); border-color: var(--border-strong); }
+        .nightmode .account_page .ac_card_head .name { color: var(--text); }
+
+        /* ---- 3. form blocks ------------------------------------------------- */
+        .account_page .ac_form_block + .ac_form_block {
+          margin-top: var(--s-4);
+          padding-top: var(--s-4);
+          border-top: 1px solid var(--border);
+        }
+        .account_page .panel-border-top {
+          margin-top: var(--s-4);
+          padding-top: var(--s-4);
+          border-top: 1px solid var(--border);
+        }
+        .account_page .form-group { margin-bottom: var(--s-3); }
+        .account_page .form-group:last-of-type { margin-bottom: var(--s-3); }
+        .account_page .help-block { margin: 6px 0 0; }
+
+        /* password field with a show/hide toggle */
+        .account_page .ac_pw { position: relative; }
+        .account_page .ac_pw .form-control { padding-right: 46px; }
+        .account_page .ac_pw .ac_pw_toggle {
+          position: absolute;
+          top: 50%;
+          right: 6px;
+          transform: translateY(-50%);
+          display: grid;
+          place-items: center;
+          width: 34px;
+          height: 34px;
+          border: 0;
+          border-radius: var(--radius-xs);
+          background: transparent;
+          color: var(--text-muted);
+          font-size: 13px;
+          cursor: pointer;
+        }
+        .account_page .ac_pw .ac_pw_toggle:hover { background: var(--surface-muted); color: var(--brand-800); }
+
+        /* api key row */
+        .account_page .ac_api_row {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 8px;
+          align-items: stretch;
+        }
+        .account_page .ac_api_row .form-control {
+          height: 46px;
+          background: var(--surface-sunken);
+          font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+          font-size: var(--fs-xs);
+          letter-spacing: .02em;
+        }
+        .account_page .ac_api_row .btn { height: 46px; padding: 0 16px; }
+        .account_page .ac_api_note {
+          margin: 8px 0 0;
+          color: var(--text-muted);
+          font-size: var(--fs-xs);
+          line-height: 1.6;
+        }
+        .account_page .ac_api_note a { color: var(--brand-700); font-weight: 600; }
+
+        /* submit button */
+        .account_page .ac_card_body .btn-primary {
+          width: 100%;
+          padding: 12px 20px;
+          margin-top: var(--s-1);
+        }
+        .account_page .ac_card_body .btn-primary i { font-size: 13px; }
+
+        /* ---- 4. responsive -------------------------------------------------- */
+        @media (max-width: 992px) {
+          .account_page .ac_grid { grid-template-columns: minmax(0, 1fr); }
+          .account_page .ac_card.is_wide { grid-column: auto; }
+        }
+        @media (max-width: 576px) {
+          .account_page .ac_head { flex-direction: column; align-items: flex-start; }
+          .account_page .ac_card_body { padding: 14px; }
+          .account_page .ac_api_row { grid-template-columns: minmax(0, 1fr); }
+          .account_page .ac_api_row .btn { width: 100%; }
+          .account_page .ac_head_title h1 { font-size: var(--fs-lg); }
+        }
+      </style>
+
+      <!-- ================================================================== -->
+      <!--  1. PAGE HEAD                                                      -->
+      <!-- ================================================================== -->
+      <div class="ac_head">
+        <div class="ac_head_title">
+          <div class="ac_icon"><i class="fas fa-user-cog"></i></div>
+          <div>
+            <h1>Account settings</h1>
+            <p>Manage your password, timezone and API access.</p>
+          </div>
+        </div>
+        <span class="ac_user"><i class="fas fa-user-circle"></i> [user.username]</span>
       </div>
+
+      <div class="page_top_info" id="page_top_info"></div>
+
+      <div class="ac_grid">
+
+        <!-- ================= password ================= -->
+        <div class="ac_card">
+          <div class="ac_card_head">
+            <div class="icon"><i class="fas fa-lock"></i></div>
+            <h3 class="name">Change password</h3>
+          </div>
+          <div class="ac_card_body ac_form_block">
+            <div id="main-page">
+              [error_message]
+
+              <form method="post" action="" autocomplete="off">
+                <div class="form-group">
+                  <label class="control-label" for="current_password">[settings.form.current_password]</label>
+                  <div class="ac_pw">
+                    <input name="current_password" class="form-control" id="current_password" value=""
+                      type="password" autocomplete="current-password" />
+                    <button type="button" class="ac_pw_toggle" data-target="#current_password" aria-label="Show password">
+                      <i class="far fa-eye"></i>
+                    </button>
+                  </div>
+                  <p class="help-block help-block-error"></p>
+                </div>
+
+                <div class="form-group">
+                  <label class="control-label" for="new_password">[settings.form.new_password]</label>
+                  <div class="ac_pw">
+                    <input name="new_password" class="form-control" id="new_password" type="password"
+                      autocomplete="new-password" />
+                    <button type="button" class="ac_pw_toggle" data-target="#new_password" aria-label="Show password">
+                      <i class="far fa-eye"></i>
+                    </button>
+                  </div>
+                  <p class="help-block help-block-error"></p>
+                </div>
+
+                <div class="form-group">
+                  <label class="control-label" for="new_password2">[settings.form.retype_password]</label>
+                  <div class="ac_pw">
+                    <input name="new_password2" class="form-control" id="new_password2" type="password"
+                      autocomplete="new-password" />
+                    <button type="button" class="ac_pw_toggle" data-target="#new_password2" aria-label="Show password">
+                      <i class="far fa-eye"></i>
+                    </button>
+                  </div>
+                  <p class="help-block help-block-error"></p>
+                </div>
+
+                <input type="hidden" name="password_reset" value="password_reset" />
+
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-check"></i> [settings.form.submit_pass_button]
+                </button>
+                [panel.csrf_protection]
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= timezone ================= -->
+        <div class="ac_card">
+          <div class="ac_card_head">
+            <div class="icon"><i class="fas fa-clock"></i></div>
+            <h3 class="name">Timezone</h3>
+          </div>
+          <div class="ac_card_body">
+            <form action="" method="post">
+              <div class="form-group">
+                <label class="control-label" for="default_time_zone">[settings.form.timezone]</label>
+                <select name="default_time_zone" id="default_time_zone" class="form-control custom-select">
+                  [settings.form.timezone_list]
+                </select>
+              </div>
+
+              <input type="hidden" name="change_default_time_zone" value="change_default_time_zone" />
+
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-check"></i> [settings.form.timezone_button]
+              </button>
+              [panel.csrf_protection]
+            </form>
+
+            <div class="panel-border-top">
+              <label class="control-label" for="api_key">[settings.form.api_key_text]</label>
+              <div class="ac_api_row">
+                <input class="form-control" id="api_key" value="[user.api_key]" readonly type="text"
+                  aria-label="API key" />
+                <button type="button" class="btn btn-primary" onclick="copyApiKey()">
+                  <i class="fas fa-copy"></i> Copy
+                </button>
+              </div>
+              <p class="ac_api_note">
+                Keep this key secret — it gives full access to your account through the
+                <a href="/api_docs" target="_blank" rel="noopener">API</a>.
+              </p>
+
+              <form action="" method="post" id="api_reset_form">
+                <input type="hidden" name="api_reset" value="api_reset" />
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-sync-alt"></i> [settings.form.api_key_button]
+                </button>
+                [panel.csrf_protection]
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================================================================== -->
+      <!--  SCRIPTS                                                           -->
+      <!-- ================================================================== -->
+      <script>
+        /* show / hide password + copy the API key (null-safe) */
+        (function () {
+          var toggles = document.querySelectorAll(".ac_pw_toggle");
+
+          for (var i = 0; i < toggles.length; i++) {
+            toggles[i].addEventListener("click", function () {
+              var input = document.querySelector(this.getAttribute("data-target"));
+              if (!input) return;
+
+              var show = input.type === "password";
+              input.type = show ? "text" : "password";
+
+              var icon = this.querySelector("i");
+              if (icon) { icon.className = show ? "far fa-eye-slash" : "far fa-eye"; }
+            });
+          }
+
+          window.copyApiKey = function () {
+            var field = document.getElementById("api_key");
+            if (!field) return;
+
+            field.select();
+
+            function done() {
+              window.setTimeout(function () {
+                var btn = document.querySelector(".ac_api_row .btn");
+                if (btn) { btn.innerHTML = '<i class="fas fa-copy"></i> Copy'; }
+              }, 1800);
+
+              var btn = document.querySelector(".ac_api_row .btn");
+              if (btn) { btn.innerHTML = '<i class="fas fa-check"></i> Copied'; }
+            }
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(field.value).then(done, function () {
+                try { document.execCommand("copy"); done(); } catch (e) {}
+              });
+            } else {
+              try { document.execCommand("copy"); done(); } catch (e) {}
+            }
+          };
+        })();
+      </script>
+
     </div>
   </div>
-</div>
 </div>
