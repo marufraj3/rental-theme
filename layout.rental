@@ -394,21 +394,46 @@ hr,
 .hr_primary { border-top-color: rgba(255, 255, 255, .18); }
 
 /* ---- icons --------------------------------------------------------------
-   The markup uses Font Awesome 5 classes (.fas / .far / .fab). The sheet is
-   linked in <head>; these rules only normalise metrics and add the spin
-   animation, and they never touch `font-family`, so a `font-family` on a text
-   element can't turn a glyph into an empty box. */
-.fa, .fas, .far, .fal, .fad, .fab, .fak,
+   The markup uses Font Awesome classes (.fas / .far / .fab, and occasionally
+   the v6 names .fa-solid / .fa-regular). The family is declared here on
+   purpose: the old theme shipped
+       .fa, .fas { font-family: "Font Awesome 5 Pro"; }
+   and that "Pro" family is not installed on most panels, so every icon fell
+   back to a text font and rendered as nothing. Declaring the free families
+   (with a fallback stack) keeps the glyphs whatever else is loaded. */
+.fa, .fas, .fa-solid {
+  font-family: "Font Awesome 5 Free", "Font Awesome 6 Free", "Font Awesome 6 Pro",
+               "Font Awesome 5 Pro", sans-serif;
+  font-weight: 900;
+}
+.far, .fa-regular {
+  font-family: "Font Awesome 5 Free", "Font Awesome 6 Free", "Font Awesome 6 Pro",
+               "Font Awesome 5 Pro", sans-serif;
+  font-weight: 400;
+}
+.fal, .fa-light, .fat, .fa-thin, .fad, .fa-duotone {
+  font-family: "Font Awesome 6 Pro", "Font Awesome 6 Free", "Font Awesome 5 Pro", sans-serif;
+  font-weight: 300;
+}
+.fab, .fa-brands {
+  font-family: "Font Awesome 5 Brands", "Font Awesome 6 Brands", sans-serif;
+  font-weight: 400;
+}
+.fa, .fas, .far, .fal, .fat, .fad, .fab,
 .fa-solid, .fa-regular, .fa-light, .fa-thin, .fa-duotone, .fa-brands,
 .fas::before, .far::before, .fab::before, .fa::before {
   font-style: normal;
   line-height: 1;
-  -webkit-font-smoothing: antialiased;
   display: inline-block;
+  -webkit-font-smoothing: antialiased;
   text-rendering: auto;
 }
 .fa-spin { animation: fa-spin 1.6s infinite linear; }
 @keyframes fa-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+/* the panel can also emit plain <i class="fa fa-…"> (v4 names) — those rely on
+   the same face, and a zero-width icon would otherwise collapse the row */
+[class^="fa-"], [class*=" fa-"] { font-style: normal; }
 
 /* ------------------------------------------------ 03 TYPOGRAPHY & HELPERS */
 
@@ -830,7 +855,25 @@ a.balance {
   font-size: 15px;
   color: inherit;
 }
-.sidebar_menu .menu_item .menu_icon i { font-size: inherit; color: inherit; }
+.sidebar_menu .menu_item .menu_icon i,
+.sidebar_menu .menu_item .menu_icon svg {
+  font-size: inherit;
+  color: inherit;
+  line-height: 1;
+}
+.sidebar_menu .menu_item .menu_icon img,
+.sidebar_menu .menu_item .menu_icon svg {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: .92;
+}
+.sidebar_menu .nav-item.active .menu_item .menu_icon img,
+.sidebar_menu .menu_item.active .menu_icon img {
+  filter: brightness(0) saturate(100%) invert(33%) sepia(24%) saturate(1600%) hue-rotate(95deg);
+  opacity: 1;
+}
 /* counters arrive as a bare .badge span after the label */
 .sidebar_menu .menu_item > .badge { flex: 0 0 auto; }
 .sidebar_menu .menu_item .menu_name { flex: 1 1 auto; min-width: 0; }
