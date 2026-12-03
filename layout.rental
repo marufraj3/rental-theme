@@ -527,6 +527,19 @@ strong, b { font-weight: 600; }
 /* ---- public navbar (template.panel.nav.without-login) --------------------
    Desktop: slim centred bar — brand, inline links, ghost + filled buttons.
    ≤991px: links move into a full-screen sheet toggled by .fc_burger. */
+/* the public markup is Bootstrap-free, so the bar resets list + link defaults
+   itself — without this the menu renders as a plain bulleted list. */
+.fc_nav ul,
+.fc_nav li {
+  list-style: none;
+  margin: 0;
+}
+.fc_nav ul { padding: 0; }
+.fc_nav a { text-decoration: none; }
+.fc_nav,
+.fc_nav * { box-sizing: border-box; }
+.fc_nav img { max-height: 34px; width: auto; display: block; }
+
 .fc_nav {
   position: sticky;
   top: 0;
@@ -3906,8 +3919,6 @@ button.btn.btn-default.btn-big-secondary.clear-datetime { background: var(--bran
 </main>
     
     <div class="" id="navbars"></div>
-  </body>
-  
 
   <script
     src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
@@ -4198,6 +4209,7 @@ $("#message").on('keyup', function() {
 	}
 	
 </script>
- 
+
   [panel.javascript-assets] [panel.custom-javascript]
+  </body>
 </html>
