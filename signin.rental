@@ -1,949 +1,1369 @@
-<link rel="stylesheet" type="text/css" href="https://cdn.whoispanel.com/landing/11/css/mznflrdgh41pgy5q.css"> 
-<section class="welcome" id="sex">
-         <div class="container">
-            <div class="welcome__inner">
-               <div class="welcome__left">
-                  <h2 class="don"> 🔥No. #1 SMM Panel</h2>
-                  <h1 class="title welcome__title">World's Best Cheap &amp; Easy SMM Panel</h1>
-                  <p class="text welcome__text">
-             <strong>[panel.name]</strong> Panel Is Best & Cheapest SMM Panel. We Provide High Quality Social Media Services For Resellers. Experience the difference with <strong>[panel.name]</strong>. We’re the leading API provider for SMM panels. Join us today and enhance your social media strategy!
-                  </p>
-                  <p class="text">
-                     Join <strong>[panel.name]</strong>, your trusted partner for over 4 years, completed over [panel.last_order_id] order and unlock the potential to grow your business like never before!
-                  </p>
-                 <br>
-                 <form  method="post" action="">
-              [error_message]
-              <div class="form_group mb-2">
-                <div class="form_icon">
-                  <i class="fas fa-user-astronaut"></i>
-                </div>
-                <input
-                  name="username" class="form-control" id="username" type="text" placeholder="[login.form.username]"
-                  />
-              </div>
-              <div class="form_group mb-2">
-                <div class="form_icon">
-                  <i class="fas fa-lock"></i>
-                </div>
-                <input
-                  name="password" class="form-control" id="password" type="password" placeholder="[login.form.password]"
-                  />
-              </div>
-              <div class="form-group">
-                <label for="remember">
-                <input
-                  type="checkbox"
-                  id="remembered" value='1' 
-                  name="remember_me"
-                  checked=""
-                  />
-                [login.form.remember_me_text]
-                </label>
-              </div>
-              [login.form.wrong_enter]
-              [login.form.csrf_protection]
-              <button id="codecopykorle-tormarechudi"class="btn btn__home btn__fill w-100 btn_login mt-3" type="submit" name="login_btn">
-              [login.form.submit_button]
-              </button>
-              <p class="p-0 m-0 text-center">
-                <a href="reset-password" class="forget-pass">[login.form.reset_password_button]</a>
-              </p>
-              <p class="p-0 m-0 text-center" id="olo">
-                 [login.form.signup_text] <a href="signup" class="m-l">[login.form.signup_button]</a>
-              </p>
-            </form>
-               </div>
-               <div class="welcome__right">
-                  <img class="welcome__img" src="https://smmjet.com/wp-content/uploads/2024/09/IMG02.png" alt="Best Cheap &amp; Easy SMM Panel ">
-                  <img class="black-welcome__img" src="https://smmjet.com/wp-content/uploads/2024/09/IMG02.png" alt="Best Cheap &amp; Easy SMM Panel">
-               </div>
+<section class="si_page">
+
+  <!-- ===================================================================
+       SIGN IN / LANDING · page styles
+       Global shell, navbar and footer come from layout.rental.
+       Everything here is scoped to .si_page.
+       ==================================================================== -->
+  <style>
+    /* ---- 1. hero + auth card -------------------------------------------- */
+    .si_page .si_hero {
+      position: relative;
+      padding: clamp(28px, 4vw, 56px) 0 clamp(20px, 3vw, 40px);
+      background:
+        radial-gradient(900px 520px at 8% -20%, rgba(126, 211, 30, .18), transparent 62%),
+        radial-gradient(760px 460px at 100% 0%, rgba(8, 120, 37, .10), transparent 58%),
+        var(--surface-sunken);
+    }
+    .si_page .si_hero_inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      gap: clamp(20px, 3vw, 44px);
+      align-items: start;
+    }
+    .si_page .si_eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 6px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      color: var(--text-muted);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+    }
+    .si_page .si_eyebrow .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-500);
+      box-shadow: 0 0 0 4px rgba(35, 142, 34, .14);
+    }
+    .si_page .si_hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 4vw, var(--fs-3xl));
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -.025em;
+      color: var(--text-strong);
+    }
+    .si_page .si_hero h1 .grad {
+      display: block;
+      background: var(--brand-gradient-fallback);
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .si_page .si_lead {
+      margin: 0 0 18px;
+      max-width: 56ch;
+      color: var(--text-muted);
+      font-size: var(--fs-md);
+      line-height: 1.65;
+    }
+    .si_page .si_points {
+      display: grid;
+      gap: 10px;
+      margin: 0 0 22px;
+      padding: 0;
+      list-style: none;
+    }
+    .si_page .si_points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--text);
+      font-size: var(--fs-sm);
+      line-height: 1.5;
+    }
+    .si_page .si_points i {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      border-radius: 7px;
+      background: var(--brand-50);
+      color: var(--brand-700);
+      font-size: 10px;
+    }
+    .si_page .si_hero_stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .si_page .si_hero_stat {
+      flex: 1 1 120px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-xs);
+    }
+    .si_page .si_hero_stat b {
+      display: block;
+      color: var(--brand-700);
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .si_page .si_hero_stat span {
+      display: block;
+      margin-top: 2px;
+      color: var(--text-muted);
+      font-size: var(--fs-xs);
+      font-weight: 500;
+    }
+    .nightmode .si_page .si_hero { background: var(--surface-sunken); }
+    .nightmode .si_page .si_hero h1 { color: var(--text); }
+    .nightmode .si_page .si_eyebrow,
+    .nightmode .si_page .si_hero_stat { background: var(--surface-muted); border-color: var(--border-strong); }
+    .nightmode .si_page .si_points i { background: var(--surface-night-4); color: var(--brand-100); }
+    .nightmode .si_page .si_hero_stat b { color: var(--brand-100); }
+
+    /* auth card */
+    .si_page .si_card {
+      position: sticky;
+      top: 88px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .si_page .si_card_head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 24px 0;
+    }
+    .si_page .si_card_head .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-muted);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .si_page .si_card_head .live {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-50);
+      color: var(--brand-800);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+    .si_page .si_card_head .live i { font-size: 6px; }
+    .si_page .si_tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin: 16px 24px 0;
+      padding: 4px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+    }
+    .si_page .si_tabs a {
+      display: block;
+      padding: 9px;
+      border-radius: var(--radius-pill);
+      color: var(--text-muted);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+    }
+    .si_page .si_tabs a.is_active {
+      background: var(--surface);
+      color: var(--brand-800);
+      box-shadow: var(--shadow-xs);
+    }
+    .si_page .si_card_body { padding: 20px 24px 24px; }
+    .si_page .si_card_body h2 {
+      margin: 0 0 4px;
+      font-size: var(--fs-xl);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--text-strong);
+    }
+    .si_page .si_card_body .si_sub {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: var(--fs-sm);
+    }
+    .si_page .si_field { margin-bottom: 14px; }
+    .si_page .si_field > label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+    }
+    .si_page .si_control { position: relative; display: flex; align-items: center; }
+    .si_page .si_control > .form_icon {
+      position: absolute;
+      left: 14px;
+      display: grid;
+      place-items: center;
+      color: var(--text-faint);
+      font-size: 13px;
+      pointer-events: none;
+    }
+    .si_page .si_control .form-control {
+      height: 48px;
+      padding: 0 46px 0 40px;
+      background: var(--surface-sunken);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: var(--fs-base);
+    }
+    .si_page .si_control .form-control:focus {
+      background: var(--surface);
+      border-color: var(--brand-400);
+      box-shadow: var(--ring);
+    }
+    .si_page .si_control .si_peek {
+      position: absolute;
+      right: 6px;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: var(--radius-xs);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .si_page .si_control .si_peek:hover { background: var(--surface-muted); color: var(--brand-800); }
+    .si_page .si_row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-3);
+      margin: 2px 0 16px;
+      font-size: var(--fs-sm);
+    }
+    .si_page .si_row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      color: var(--text-muted);
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .si_page .si_row input[type="checkbox"] { width: 17px; height: 17px; margin: 0; accent-color: var(--brand-700); }
+    .si_page .si_row .forget-pass { color: var(--brand-700); font-weight: 600; }
+    .si_page .si_card_body .btn_login {
+      width: 100%;
+      height: 48px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: var(--brand-gradient-fallback);
+      background: var(--brand-gradient);
+      color: #fff;
+      font-size: var(--fs-base);
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(8, 120, 37, .24);
+      transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+    }
+    .si_page .si_card_body .btn_login:hover { transform: translateY(-1px); box-shadow: 0 14px 28px rgba(8, 120, 37, .30); }
+    .si_page .si_divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0;
+      color: var(--text-faint);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .si_page .si_divider::before,
+    .si_page .si_divider::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--border); }
+    .si_page .si_support {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      height: 46px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text-strong);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .si_page .si_support:hover { background: var(--brand-50); border-color: var(--brand-300); color: var(--brand-800); }
+    .si_page .si_switch { margin: 16px 0 0; text-align: center; color: var(--text-muted); font-size: var(--fs-sm); }
+    .si_page .si_switch a { color: var(--brand-700); font-weight: 700; }
+    .nightmode .si_page .si_card { background: var(--surface-muted); border-color: var(--border-strong); }
+    .nightmode .si_page .si_card_body h2 { color: var(--text); }
+    .nightmode .si_page .si_tabs { background: var(--surface-inset); border-color: var(--border-strong); }
+    .nightmode .si_page .si_tabs a.is_active { background: var(--surface-night-4); color: var(--brand-100); }
+    .nightmode .si_page .si_control .form-control { background: var(--surface-inset); border-color: var(--border-strong); color: var(--text); }
+    .nightmode .si_page .si_support { background: var(--surface-inset); border-color: var(--border-strong); color: var(--text); }
+
+    /* ---- 2. counters ----------------------------------------------------- */
+    .si_page .si_counters {
+      padding: clamp(18px, 3vw, 32px) 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .si_page .si_counters_grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--s-3);
+    }
+    .si_page .counter_item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      background: var(--surface-sunken);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .si_page .counter_item .counter_icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-gradient-fallback);
+      background: var(--brand-gradient);
+      color: #fff;
+      font-size: 15px;
+    }
+    .si_page .counter_item .counter_count { min-width: 0; }
+    .si_page .counter_item h4 {
+      margin: 0;
+      color: var(--text-strong);
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .si_page .counter_item h5 {
+      margin: 1px 0 0;
+      color: var(--text-muted);
+      font-size: var(--fs-xs);
+      font-weight: 500;
+      letter-spacing: .02em;
+    }
+    .nightmode .si_page .si_counters { background: var(--surface-muted); border-color: var(--border-strong); }
+    .nightmode .si_page .counter_item { background: var(--surface-inset); border-color: var(--border-strong); }
+    .nightmode .si_page .counter_item h4 { color: var(--text); }
+
+    /* ---- 3. generic section shell --------------------------------------- */
+    .si_page .si_section { padding: clamp(32px, 5vw, 72px) 0; }
+    .si_page .si_section.is_tinted { background: var(--surface); border-block: 1px solid var(--border); }
+    .si_page .si_sec_head {
+      max-width: 720px;
+      margin: 0 auto clamp(20px, 3vw, 36px);
+      text-align: center;
+    }
+    .si_page .si_sec_head h5 {
+      margin: 0 0 8px;
+      color: var(--brand-700);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+    }
+    .si_page .si_sec_head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 2.6vw, var(--fs-xl));
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--text-strong);
+    }
+    .si_page .si_sec_head p { margin: 0; color: var(--text-muted); font-size: var(--fs-base); line-height: 1.65; }
+    .nightmode .si_page .si_section.is_tinted { background: var(--surface-muted); border-color: var(--border-strong); }
+    .nightmode .si_page .si_sec_head h2 { color: var(--text); }
+    .nightmode .si_page .si_sec_head h5 { color: var(--brand-100); }
+
+    /* two-column feature rows */
+    .si_page .si_split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(20px, 3vw, 44px);
+      align-items: center;
+    }
+    .si_page .si_split h2 {
+      margin: 0 0 12px;
+      font-size: clamp(22px, 2.6vw, var(--fs-xl));
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--text-strong);
+    }
+    .si_page .si_split h2 .text__primary { color: var(--brand-700); }
+    .si_page .si_split p { margin: 0 0 14px; color: var(--text-muted); line-height: 1.7; }
+    .si_page .more_cheap { display: grid; gap: 10px; margin-bottom: 20px; }
+    .si_page .more_item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-xs);
+    }
+    .si_page .more_item .icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--brand-50);
+      color: var(--brand-700);
+      font-size: 11px;
+    }
+    .si_page .more_item h4 { margin: 0; color: var(--text); font-size: var(--fs-sm); font-weight: 600; }
+    .si_page .banner_btn { display: flex; flex-wrap: wrap; gap: 10px; }
+    .nightmode .si_page .si_split h2 { color: var(--text); }
+    .nightmode .si_page .si_split h2 .text__primary { color: var(--brand-100); }
+    .nightmode .si_page .more_item { background: var(--surface-muted); border-color: var(--border-strong); }
+    .nightmode .si_page .more_item .icon { background: var(--surface-night-4); color: var(--brand-100); }
+
+    /* illustration panel */
+    .si_page .si_art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 280px;
+      padding: 22px;
+      border-radius: var(--radius-xl);
+      background: var(--brand-gradient-deep);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .si_page .si_art::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -100px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(185, 251, 34, .30), transparent 66%);
+    }
+    .si_page .si_art_card {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      padding: 16px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .10);
+      border: 1px solid rgba(255, 255, 255, .18);
+      color: #fff;
+      backdrop-filter: blur(8px);
+    }
+    .si_page .si_art_card .row1 { display: flex; align-items: center; justify-content: space-between; }
+    .si_page .si_art_card .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, .16);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .05em;
+    }
+    .si_page .si_art_card h3 { margin: 14px 0 2px; font-size: 26px; font-weight: 700; }
+    .si_page .si_art_card .small { color: rgba(255, 255, 255, .74); font-size: var(--fs-xs); }
+    .si_page .si_bars { display: flex; align-items: flex-end; gap: 6px; height: 74px; margin-top: 14px; }
+    .si_page .si_bars span {
+      flex: 1 1 0;
+      border-radius: 6px 6px 3px 3px;
+      background: linear-gradient(180deg, rgba(185, 251, 34, .95), rgba(126, 211, 30, .45));
+    }
+
+    /* ---- 4. why choose cards -------------------------------------------- */
+    .si_page .box_wraper {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--s-3);
+    }
+    .si_page .box_item_wrap {
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-xs);
+      transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease);
+    }
+    .si_page .box_item_wrap:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .si_page .box_item_wrap .box_icon {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      margin-bottom: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-gradient-fallback);
+      background: var(--brand-gradient);
+      color: #fff;
+      font-size: 14px;
+    }
+    .si_page .box_item_wrap h4 { margin: 0 0 4px; color: var(--text-strong); font-size: var(--fs-md); font-weight: 700; }
+    .si_page .box_item_wrap p { margin: 0; color: var(--text-muted); font-size: var(--fs-sm); line-height: 1.6; }
+    .nightmode .si_page .box_item_wrap { background: var(--surface-muted); border-color: var(--border-strong); }
+    .nightmode .si_page .box_item_wrap h4 { color: var(--text); }
+
+    /* ---- 5. platform tabs ----------------------------------------------- */
+    .si_page .si_platforms { background: var(--surface-muted); border: 1px solid var(--border); border-radius: var(--radius-pill); padding: 5px; display: inline-flex; flex-wrap: wrap; gap: 4px; }
+    .si_page .si_platforms_wrap { display: flex; justify-content: center; margin-bottom: 22px; }
+    .si_page .si_platforms .nav-item { list-style: none; }
+    .si_page .si_platforms .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .si_page .si_platforms .nav-link i { font-size: 14px; }
+    .si_page .si_platforms .nav-link:hover { color: var(--brand-800); }
+    .si_page .si_platforms .nav-link.active {
+      background: var(--surface);
+      color: var(--brand-800);
+      box-shadow: var(--shadow-xs);
+    }
+    .si_page .si_tab_panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(18px, 3vw, 36px);
+      align-items: center;
+      padding: clamp(18px, 3vw, 28px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+    }
+    .si_page .si_tab_panel h3 { margin: 0 0 10px; color: var(--text-strong); font-size: var(--fs-lg); font-weight: 700; }
+    .si_page .si_tab_panel p { margin: 0 0 12px; color: var(--text-muted); font-size: var(--fs-base); line-height: 1.7; }
+    .si_page .si_checks { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .si_page .si_checks li { display: flex; align-items: flex-start; gap: 9px; color: var(--text); font-size: var(--fs-sm); }
+    .si_page .si_checks i { flex: 0 0 auto; margin-top: 3px; color: var(--brand-600); font-size: 11px; }
+    .si_page .si_tab_art {
+      display: grid;
+      place-items: center;
+      min-height: 220px;
+      padding: 18px;
+      border-radius: var(--radius);
+      background: var(--surface-sunken);
+      border: 1px solid var(--border);
+    }
+    .si_page .si_tab_art i { font-size: 64px; opacity: .16; color: var(--brand-800); }
+    .nightmode .si_page .si_platforms { background: var(--surface-inset); border-color: var(--border-strong); }
+    .nightmode .si_page .si_platforms .nav-link { color: var(--text-muted); }
+    .nightmode .si_page .si_platforms .nav-link.active { background: var(--surface-night-4); color: var(--brand-100); }
+    .nightmode .si_page .si_tab_panel { background: var(--surface-muted); border-color: var(--border-strong); }
+    .nightmode .si_page .si_tab_panel h3 { color: var(--text); }
+    .nightmode .si_page .si_tab_art { background: var(--surface-inset); border-color: var(--border-strong); }
+
+    /* ---- 6. faq ---------------------------------------------------------- */
+    .si_page .faqAcc { display: grid; gap: 10px; }
+    .si_page .faqAcc .accordion-item {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .si_page .faqAcc .accordion-button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 16px;
+      border: 0;
+      background: transparent;
+      color: var(--text-strong);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+    .si_page .faqAcc .accordion-button::after {
+      content: "\\f067";
+      font-family: "Font Awesome 5 Free";
+      font-weight: 900;
+      font-size: 11px;
+      color: var(--brand-700);
+      transition: transform var(--t-fast) var(--ease);
+    }
+    .si_page .faqAcc .accordion-button:not(.collapsed)::after { content: "\\f068"; }
+    .si_page .faqAcc .accordion-button:hover { background: var(--brand-50); }
+    .si_page .faqAcc .accordion-body {
+      padding: 0 16px 14px;
+      color: var(--text-muted);
+      font-size: var(--fs-sm);
+      line-height: 1.7;
+    }
+    .nightmode .si_page .faqAcc .accordion-item { background: var(--surface-muted); border-color: var(--border-strong); }
+    .nightmode .si_page .faqAcc .accordion-button { color: var(--text); }
+    .nightmode .si_page .faqAcc .accordion-button:hover { background: var(--surface-night-4); }
+
+    /* ---- 7. testimonials ------------------------------------------------ */
+    .si_page .testimonial { padding: clamp(20px, 3vw, 34px); }
+    .si_page .si_quotes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--s-3);
+    }
+    .si_page .si_quote {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-xs);
+    }
+    .si_page .si_quote .stars { color: #f5a524; font-size: 11px; letter-spacing: 2px; }
+    .si_page .si_quote p { margin: 0; color: var(--text); font-size: var(--fs-sm); line-height: 1.7; }
+    .si_page .si_quote .who { display: flex; align-items: center; gap: 9px; margin-top: auto; }
+    .si_page .si_quote .who .av {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--brand-gradient-fallback);
+      background: var(--brand-gradient);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .si_page .si_quote .who b { display: block; color: var(--text-strong); font-size: var(--fs-sm); }
+    .si_page .si_quote .who span { display: block; color: var(--text-muted); font-size: var(--fs-xs); }
+    .nightmode .si_page .si_quote { background: var(--surface-muted); border-color: var(--border-strong); }
+    .nightmode .si_page .si_quote p,
+    .nightmode .si_page .si_quote .who b { color: var(--text); }
+
+    /* ---- 8. payments ---------------------------------------------------- */
+    .si_page #payment { padding: clamp(32px, 5vw, 64px) 0; background: var(--surface); border-top: 1px solid var(--border); }
+    .si_page .si_pay_row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .si_page .si_pay {
+      display: grid;
+      place-items: center;
+      height: 64px;
+      padding: 10px;
+      background: var(--surface-sunken);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      letter-spacing: .03em;
+      text-align: center;
+    }
+    .si_page .si_pay i { margin-right: 6px; color: var(--brand-700); font-size: 14px; }
+    .nightmode .si_page #payment { background: var(--surface-muted); border-color: var(--border-strong); }
+    .nightmode .si_page .si_pay { background: var(--surface-inset); border-color: var(--border-strong); color: var(--text); }
+
+    /* ---- 9. cta band ---------------------------------------------------- */
+    .si_page .si_cta {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-4);
+      margin: clamp(24px, 4vw, 48px) 0;
+      padding: clamp(22px, 3vw, 34px);
+      border-radius: var(--radius-xl);
+      background: var(--brand-gradient-deep);
+      color: #fff;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .si_page .si_cta::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      top: -90px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(185, 251, 34, .34), transparent 66%);
+    }
+    .si_page .si_cta h2 { position: relative; margin: 0 0 4px; font-size: var(--fs-xl); font-weight: 700; letter-spacing: -.02em; }
+    .si_page .si_cta p { position: relative; margin: 0; color: rgba(255, 255, 255, .78); font-size: var(--fs-sm); }
+    .si_page .si_cta .si_cta_btns { position: relative; display: flex; flex-wrap: wrap; gap: 10px; }
+    .si_page .si_cta .btn_light {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: #fff;
+      color: var(--brand-900);
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .si_page .si_cta .btn_outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 22px;
+      border: 1px solid rgba(255, 255, 255, .40);
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, .10);
+      color: #fff;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* ---- 10. responsive ------------------------------------------------- */
+    @media (max-width: 1200px) {
+      .si_page .si_pay_row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 992px) {
+      .si_page .si_hero_inner { grid-template-columns: minmax(0, 1fr); }
+      .si_page .si_card { position: static; }
+      .si_page .si_counters_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .si_page .si_split { grid-template-columns: minmax(0, 1fr); }
+      .si_page .si_split .si_art { order: -1; }
+      .si_page .si_quotes { grid-template-columns: minmax(0, 1fr); }
+      .si_page .si_tab_panel { grid-template-columns: minmax(0, 1fr); }
+      .si_page .si_tab_art { min-height: 160px; }
+    }
+    @media (max-width: 768px) {
+      .si_page .si_card_body { padding: 16px 18px 20px; }
+      .si_page .si_card_head { padding: 16px 18px 0; }
+      .si_page .si_tabs { margin: 14px 18px 0; }
+      .si_page .box_wraper { grid-template-columns: minmax(0, 1fr); }
+      .si_page .si_pay_row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .si_page .si_cta { padding: 20px; }
+      .si_page .si_cta .si_cta_btns { width: 100%; }
+      .si_page .si_cta .si_cta_btns a { flex: 1 1 auto; justify-content: center; }
+    }
+    @media (max-width: 576px) {
+      .si_page .si_hero_stat { flex: 1 1 100%; }
+      .si_page .si_counters_grid { grid-template-columns: minmax(0, 1fr); }
+      .si_page .si_row { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .si_page .si_platforms { display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; }
+      .si_page .si_platforms .nav-link { white-space: nowrap; }
+      .si_page .si_pay_row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+
+  <div class="si_page">
+
+    <!-- ================================================================ -->
+    <!--  1. HERO + SIGN IN                                               -->
+    <!-- ================================================================ -->
+    <section class="si_hero" id="sex">
+      <div class="container">
+        <div class="si_hero_inner">
+
+          <!-- copy -->
+          <div class="si_hero_copy">
+            <span class="si_eyebrow"><span class="dot"></span> No. #1 SMM Panel since 2022</span>
+            <h1>
+              World's cheapest panel for
+              <span class="grad">real social growth.</span>
+            </h1>
+            <p class="si_lead">
+              <strong>[panel.name]</strong> is a self-serve SMM panel for creators, businesses and
+              resellers. Order followers, likes, views and engagement across every major platform —
+              then track each order from one dashboard.
+            </p>
+
+            <ul class="si_points">
+              <li><i class="fas fa-check"></i> Most orders begin within minutes — track every one live</li>
+              <li><i class="fas fa-check"></i> Transparent pricing from $0.0001 / 1K, $1 minimum</li>
+              <li><i class="fas fa-check"></i> Drip-feed, refill guarantees and 24/7 human support</li>
+            </ul>
+
+            <div class="si_hero_stats">
+              <div class="si_hero_stat"><b>[panel.last_order_id]</b><span>Orders completed</span></div>
+              <div class="si_hero_stat"><b>$0.0001</b><span>Starting price / 1K</span></div>
+              <div class="si_hero_stat"><b>24/7</b><span>Live support</span></div>
             </div>
-         </div>
-      </section>
-  <!-- Counter Sections -->
-  <section id="counter">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-3 col-md-6 col-6">
+          </div>
+
+          <!-- auth card -->
+          <div class="si_card">
+            <div class="si_card_head">
+              <span class="eyebrow"><span class="dot"></span> Account access</span>
+              <span class="live"><i class="fas fa-circle"></i> LIVE</span>
+            </div>
+
+            <div class="si_tabs">
+              <a href="#sex" class="is_active">Sign in</a>
+              <a href="/signup">Sign up</a>
+            </div>
+
+            <div class="si_card_body">
+              <h2>Welcome back</h2>
+              <p class="si_sub">Sign in to place and track your orders.</p>
+
+              <form method="post" action="">
+                [error_message]
+                [login.form.wrong_enter]
+
+                <div class="si_field">
+                  <label class="si_label" for="username">[login.form.username]</label>
+                  <div class="si_control">
+                    <span class="form_icon"><i class="fas fa-user"></i></span>
+                    <input name="username" class="form-control" id="username" type="text"
+                      placeholder="[login.form.username]" autocomplete="username" />
+                  </div>
+                </div>
+
+                <div class="si_field">
+                  <label class="si_label" for="password">[login.form.password]</label>
+                  <div class="si_control">
+                    <span class="form_icon"><i class="fas fa-lock"></i></span>
+                    <input name="password" class="form-control" id="password" type="password"
+                      placeholder="[login.form.password]" autocomplete="current-password" />
+                    <button type="button" class="si_peek" id="siPeek" aria-label="Show password">
+                      <i class="far fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="si_row">
+                  <label for="remembered">
+                    <input type="checkbox" id="remembered" value="1" name="remember_me" checked />
+                    [login.form.remember_me_text]
+                  </label>
+                  <a href="reset-password" class="forget-pass">[login.form.reset_password_button]</a>
+                </div>
+
+                [login.form.csrf_protection]
+
+                <button class="btn btn__home btn__fill w-100 btn_login" type="submit" name="login_btn">
+                  [login.form.submit_button] <i class="fas fa-arrow-right" style="font-size:11px"></i>
+                </button>
+              </form>
+
+              <div class="si_divider">or</div>
+
+              <a href="/tickets" class="si_support">
+                <i class="fas fa-headset"></i> Need help? Contact support
+              </a>
+
+              <p class="si_switch" id="olo">
+                [login.form.signup_text] <a href="signup" class="m-l">[login.form.signup_button]</a>
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!--  2. COUNTERS                                                     -->
+    <!-- ================================================================ -->
+    <section class="si_counters" id="counter">
+      <div class="container">
+        <div class="si_counters_grid">
           <div class="counter_item">
-            <div class="counter_icon">
-              <img
-                src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314096/user-12-29/user-12-29/lykarx7irsywnnxn_vjltow_kgv9r8_b3onxs.png"
-                class="item_cart img-fluid"
-                alt=""
-                />
-            </div>
+            <div class="counter_icon"><i class="fas fa-shopping-cart"></i></div>
             <div class="counter_count">
               <h4>[panel.last_order_id]</h4>
-              <h5>Total Orders</h5>
+              <h5>Total orders</h5>
             </div>
           </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-6">
           <div class="counter_item">
-            <div class="counter_icon">
-              <img
-                src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314093/user-12-29/user-12-29/b7p4tncmwtha2j2f_rvq7zn_vqi6ul_eb7osj.png"
-                class="item_money img-fluid"
-                alt=""
-                />
-            </div>
+            <div class="counter_icon"><i class="fas fa-tag"></i></div>
             <div class="counter_count">
-              <h4> $0.0001 /1K</h4>
-              <h5>Price Starting</h5>
+              <h4>$0.0001 / 1K</h4>
+              <h5>Price starting</h5>
             </div>
           </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-6">
           <div class="counter_item">
-            <div class="counter_icon">
-              <img
-                src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314092/user-12-29/user-12-29/4db1pl22tld9pdkp_j8fknb_glg6nz_kbrx9l.png"
-                class="item_txt img-fluid"
-                alt=""
-                />
-            </div>
+            <div class="counter_icon"><i class="fas fa-headset"></i></div>
             <div class="counter_count">
               <h4>24/7</h4>
-              <h5>Fastest Support</h5>
+              <h5>Fastest support</h5>
             </div>
           </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-6">
           <div class="counter_item">
-            <div class="counter_icon">
-              <img
-                src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314092/user-12-29/user-12-29/8t1s315exqf0cy5p_u9xzkk_tgwux8_nruvp4.png"
-                class="item_api img-fluid"
-                alt=""
-                />
-            </div>
+            <div class="counter_icon"><i class="fas fa-users"></i></div>
             <div class="counter_count">
               <h4>50k+</h4>
-              <h5>Total User</h5>
+              <h5>Total users</h5>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-  <!-- ### Counter Sections -->
-  <!-- Cheap and Best Section -->
-  <section id="cheapBest">
-    <div class="container">
-      <div class="row d-flex align-items-center justify-content-between">
-        <div class="col-md-6">
-          <div class="cheap_title">
+    </section>
+
+    <!-- ================================================================ -->
+    <!--  3. CHEAPEST / WHY US                                            -->
+    <!-- ================================================================ -->
+    <section class="si_section" id="cheapBest">
+      <div class="container">
+        <div class="si_split">
+          <div>
             <h2>
-             [panel.name]
-              <span class="text__primary">Fastest Growing Best & Cheapest SMM Panel
-since 2022</span>
-              <br />
+              <span class="text__primary">Fastest growing</span> best &amp; cheapest SMM panel since 2022
             </h2>
             <p>
-             Looking for the best SMM panel?[panel.name] stands out as a best smm panel, offering the cheapest SMM panel services without compromising on quality. As a leading SMM panel provider, we deliver quick and effective social media growth solutions. Join our trusted SMM reseller panel for unbeatable results at great prices!
+              Looking for the best SMM panel? <strong>[panel.name]</strong> stands out with the
+              cheapest services without compromising on quality. As a leading provider we deliver
+              quick and effective social media growth — join our trusted reseller panel for
+              unbeatable results at great prices.
             </p>
-          </div>
-          <div class="more_cheap">
-            <div class="more_item">
-              <div class="icon">
-                <i class="fas fa-shield-check"></i>
-              </div>
-              <h4>Best & High Quality Social Media Services.
 
-</h4>
-            </div>
-            <div class="more_item">
-              <div class="icon">
-                <i class="fas fa-shield-check"></i>
+            <div class="more_cheap">
+              <div class="more_item">
+                <div class="icon"><i class="fas fa-check"></i></div>
+                <h4>Best &amp; high quality social media services.</h4>
               </div>
-              <h4> 100% Money Back Guarantee.
-</h4>
-            </div>
-            <div class="more_item">
-              <div class="icon">
-                <i class="fas fa-shield-check"></i>
+              <div class="more_item">
+                <div class="icon"><i class="fas fa-check"></i></div>
+                <h4>100% money back guarantee.</h4>
               </div>
-              <h4> Lowest Reseller Price Guarantee.
-</h4>
-            </div>
-           
-             <div class="more_item">
-              <div class="icon">
-                <i class="fas fa-shield-check"></i>
+              <div class="more_item">
+                <div class="icon"><i class="fas fa-check"></i></div>
+                <h4>Lowest reseller price guarantee.</h4>
               </div>
-              <h4> 24/7 Live Costumer Support.
+              <div class="more_item">
+                <div class="icon"><i class="fas fa-check"></i></div>
+                <h4>24/7 live customer support.</h4>
+              </div>
+            </div>
 
-</h4>
+            <div class="banner_btn">
+              <a href="/services" class="btn btn__home btn__fill btn_bob">Our services</a>
+              <a href="/signup" class="btn btn__home btn__nofill btn_bob">Register now</a>
             </div>
           </div>
-          <div class="banner_btn">
-            <a href="/services" class="btn btn__home btn__fill btn_bob"
-              >Our Services</a>
-            <a href="/signup" class="btn btn__home btn__nofill btn_bob"
-              >Register Now</a>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="cheapBest_img">
-            <lottie-player src="https://res.cloudinary.com/sol-0123456789/raw/upload/v1672314096/user-12-29/user-12-29/lottipalyer1_ukmdbx_jnstzq.json" background="transparent" speed="1" loop autoplay></lottie-player>
+
+          <div class="si_art">
+            <div class="si_art_card">
+              <div class="row1">
+                <span class="chip"><i class="fas fa-bolt"></i> LIVE ORDER</span>
+                <span class="small">#10482</span>
+              </div>
+              <h3>+10,000 <span style="font-size:14px;font-weight:600">followers</span></h3>
+              <span class="small">Delivery started · 2 minutes ago</span>
+              <div class="si_bars">
+                <span style="height:38%"></span><span style="height:54%"></span>
+                <span style="height:46%"></span><span style="height:72%"></span>
+                <span style="height:64%"></span><span style="height:88%"></span>
+                <span style="height:100%"></span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-  
-  <!-- ## Cheap and Best Section -->
-  <!-- Why Choose Us -->
-  <section id="whyChooseUs">
-    <div class="container">
-      <div class="row d-flex align-items-center">
-        <div class="col-lg-6">
-          <div class="sec__title__wrap">
-            <h4 class="sec__title__small"></h4>
-            <h2 class="sec__title">
-              🌟 Why Choose <br />
-              <strong class="text__primary">Our</strong> SMM Panel<br />
-              [panel.name]
-            </h2>
-            <p class="sec__dsc">
-              At <strong>[panel.name]</strong>, we are committed to offering the 
-              <strong>best SMM Panel services</strong> to users worldwide. From managing social media campaigns to enhancing your online presence on platforms like Facebook, Instagram, Twitter, and LinkedIn — we do it all! 
-              <br />
-              💡 **Unmatched Pricing** — we guarantee to beat any price on the market! Customer happiness is at the core of what we do. Rest assured, every service request will be fulfilled on time with precision. 
-              <br />
-              🏆 Whether you're looking for instant likes, comments, followers, or subscriptions, <strong>[panel.name]</strong> has got your back!
+    </section>
+
+    <!-- ================================================================ -->
+    <!--  4. WHY CHOOSE US                                                -->
+    <!-- ================================================================ -->
+    <section class="si_section is_tinted" id="whyChooseUs">
+      <div class="container">
+        <div class="si_split">
+          <div>
+            <h2>Why choose our SMM panel <span class="text__primary">[panel.name]</span></h2>
+            <p>
+              We are committed to offering the best SMM panel services to users worldwide. From
+              managing social media campaigns to enhancing your presence on Facebook, Instagram,
+              Twitter and LinkedIn — we do it all.
+            </p>
+            <p>
+              <strong>Unmatched pricing</strong> — we guarantee to beat any price on the market.
+              Customer happiness is at the core of what we do, and every service request is
+              fulfilled on time with precision.
             </p>
           </div>
-        </div>
-        <div class="col-lg-6">
+
           <div class="box_wraper">
-            <div class="box_item_wrap box_1">
-              <div class="box_icon">
-                <i class="fas fa-sack-dollar"></i>
-              </div>
-              <div class="box_cont">
-                <h4>Affordable Pricing</h4>
-                <p>
-                  Get started for as low as $0.01! We offer unbeatable prices for premium services.
-                </p>
-              </div>
+            <div class="box_item_wrap">
+              <div class="box_icon"><i class="fas fa-sack-dollar"></i></div>
+              <h4>Affordable pricing</h4>
+              <p>Get started for as low as $0.01. Unbeatable prices for premium services.</p>
             </div>
-            <div class="box_item_wrap box_2">
-              <div class="box_icon">
-                <i class="far fa-alarm-clock"></i>
-              </div>
-              <div class="box_cont">
-                <h4>Real-Time Updates</h4>
-                <p>
-                  With [panel.name], stay ahead with accurate and up-to-date information.
-                </p>
-              </div>
+            <div class="box_item_wrap">
+              <div class="box_icon"><i class="far fa-clock"></i></div>
+              <h4>Real-time updates</h4>
+              <p>Stay ahead with accurate, up-to-date order tracking.</p>
             </div>
-            <div class="box_item_wrap box_3">
-              <div class="box_icon">
-                <i class="fas fa-users-class"></i>
-              </div>
-              <div class="box_cont">
-                <h4>User-Friendly Dashboard</h4>
-                <p>
-                  Navigate effortlessly with our simple and intuitive panel, updated daily for your convenience.
-                </p>
-              </div>
+            <div class="box_item_wrap">
+              <div class="box_icon"><i class="fas fa-users"></i></div>
+              <h4>User-friendly dashboard</h4>
+              <p>A simple, intuitive panel that is updated daily for your convenience.</p>
             </div>
-            <div class="box_item_wrap box_4">
-              <div class="box_icon">
-                <i class="fas fa-headset"></i>
-              </div>
-              <div class="box_cont">
-                <h4>24/7 Customer Support</h4>
-                <p>
-                  Our dedicated team is available around the clock to assist you with any queries or concerns.
-                </p>
-              </div>
+            <div class="box_item_wrap">
+              <div class="box_icon"><i class="fas fa-headset"></i></div>
+              <h4>24/7 customer support</h4>
+              <p>A dedicated team is available around the clock for any question.</p>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-  
-  <!-- ## Why Choose Us -->
-  <!-- Services Section -->
-  <section id="services_area">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-12">
-          <div class="top__title">
-            <h5>Social Media Panel</h5>
-            <h2>The Best and Cheapest Reseller Panel in India</h2>
-            <p>
-              We offer all kinds of Social Media Marketing Services at reseller prices for promoting your or your client's 
-              <strong>SMM Social Media Profiles</strong>, including Instagram, TikTok, Twitter, Facebook, YouTube, Soundcloud, and 
-              <strong>much more with just a click of a button.</strong>
-            </p>
-          </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!--  5. SERVICES (platform tabs)                                     -->
+    <!-- ================================================================ -->
+    <section class="si_section" id="services_area">
+      <div class="container">
+        <div class="si_sec_head">
+          <h5>Social media panel</h5>
+          <h2>The best and cheapest reseller panel</h2>
+          <p>
+            All kinds of social media marketing services at reseller prices — Instagram, TikTok,
+            Twitter, Facebook, YouTube, SoundCloud and much more, with just a click.
+          </p>
         </div>
-        <div class="col-lg-12">
-          <div id="services__wraper">
-            <ul class="nav nav-pills mb-3 justify-content-center" id="pills-tab" role="tablist">
-              <!-- Button for Facebook -->
-              <li class="nav-item active" role="presentation">
-                <button class="nav-link active" id="pills-home-tab" data-toggle="pill" data-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">
-                  <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314094/user-12-29/user-12-29/FACEBOOK_4_fh9juc_yqpzj6_n6xarj.png" class="img-fluid" alt="">
+
+        <div id="services__wraper">
+          <div class="si_platforms_wrap">
+            <ul class="nav si_platforms" id="pills-tab" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="pills-home-tab" data-toggle="pill" data-target="#pills-home"
+                  type="button" role="tab" aria-controls="pills-home" aria-selected="true">
+                  <i class="fab fa-facebook-f"></i> Facebook
                 </button>
               </li>
-              <!-- Button for Instagram -->
               <li class="nav-item" role="presentation">
-                <button class="nav-link" id="pills-profile-tab" data-toggle="pill" data-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">
-                  <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314095/user-12-29/user-12-29/INSTA_1_pyhboj_cqhwcc_mwyx4c.png" alt="" class="img-fluid">
+                <button class="nav-link" id="pills-profile-tab" data-toggle="pill" data-target="#pills-profile"
+                  type="button" role="tab" aria-controls="pills-profile" aria-selected="false">
+                  <i class="fab fa-instagram"></i> Instagram
                 </button>
               </li>
-              <!-- Button for Twitter -->
               <li class="nav-item" role="presentation">
-                <button class="nav-link" id="pills-contact-tab" data-toggle="pill" data-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">
-                  <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314097/user-12-29/user-12-29/TWITTER_3_kwe1au_tukfbd_li9ojw.png" alt="" class="img-fluid">
+                <button class="nav-link" id="pills-contact-tab" data-toggle="pill" data-target="#pills-contact"
+                  type="button" role="tab" aria-controls="pills-contact" aria-selected="false">
+                  <i class="fab fa-twitter"></i> Twitter
                 </button>
               </li>
-              <!-- Button for Youtube -->
               <li class="nav-item" role="presentation">
-                <button class="nav-link" id="pills-contact-tab" data-toggle="pill" data-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">
-                  <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314097/user-12-29/user-12-29/YOUTUBE_4_sfsmhr_bbmvkf_ytha5t.png" alt="" class="img-fluid">
+                <button class="nav-link" id="pills-youtube-tab" data-toggle="pill" data-target="#pills-youtube"
+                  type="button" role="tab" aria-controls="pills-youtube" aria-selected="false">
+                  <i class="fab fa-youtube"></i> YouTube
                 </button>
               </li>
-              <!-- Button for Tiktok -->
               <li class="nav-item" role="presentation">
-                <button class="nav-link" id="pills-tiktok-tab" data-toggle="pill" data-target="#pills-tiktok" type="button" role="tab" aria-controls="pills-tiktok" aria-selected="false">
-                  <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314097/user-12-29/user-12-29/TIKTOK_3_ivobcx_tdzls6_o4hmyj.png" alt="" class="img-fluid">
+                <button class="nav-link" id="pills-tiktok-tab" data-toggle="pill" data-target="#pills-tiktok"
+                  type="button" role="tab" aria-controls="pills-tiktok" aria-selected="false">
+                  <i class="fab fa-tiktok"></i> TikTok
                 </button>
               </li>
             </ul>
-            <div class="tab-content" id="pills-tabContent">
-              <!-- Facebook Content -->
-              <div class="tab-pane fade active show in" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
-                <div class="tab_content_wraper">
-                  <div class="row">
-                    <div class="col-lg-6">
-                      <div class="tab__img">
-                        <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314097/user-12-29/user-12-29/tab_2_nlqna8_x0ufjd_frfhmr.png" alt="" class="img-fluid">
-                      </div>
-                    </div>
-                    <div class="col-lg-6">
-                      <div class="tab__content">
-                        <h3>Boost Your Facebook Engagement!</h3>
-                        <p>
-                          Facebook is one of the largest social media platforms, offering numerous opportunities to grow your online presence. With our services, you can increase likes, comments, shares, and overall engagement, helping your brand reach a larger audience and build a community.
-                          <strong>Join thousands of businesses and influencers who trust our Facebook marketing services.</strong>
-                        </p>
-                        <p>
-                          ✅ Increase organic reach <br>
-                          ✅ Boost likes and comments on posts <br>
-                          ✅ Gain targeted followers <br>
-                          ✅ Grow your page's visibility <br>
-                          ✅ Track and analyze engagement stats <br>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!-- Instagram Content -->
-              <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">
-                <div class="tab_content_wraper">
-                  <div class="row">
-                    <div class="col-lg-6">
-                      <div class="tab__img">
-                        <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314097/user-12-29/user-12-29/tab_wcxcms_zu67ro_stlyzy.png" alt="" class="img-fluid">
-                      </div>
-                    </div>
-                    <div class="col-lg-6">
-                      <div class="tab__content">
-                        <h3>Maximize Your Instagram Reach!</h3>
-                        <p>
-                          Instagram is a visual platform, making it ideal for brands that want to showcase their products and services creatively. Our services are designed to help you increase followers, engagement, and brand awareness on Instagram.
-                          <strong>Let's help you build a loyal Instagram community!</strong>
-                        </p>
-                        <p>
-                          ✅ Increase followers organically <br>
-                          ✅ Grow your brand's visibility <br>
-                          ✅ Boost likes, comments, and shares <br>
-                          ✅ Collaborate with influencers <br>
-                          ✅ Analyze your engagement metrics <br>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!-- Twitter Content -->
-              <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab" tabindex="0">
-                <div class="tab_content_wraper">
-                  <div class="row">
-                    <div class="col-lg-6">
-                      <div class="tab__img">
-                        <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314097/user-12-29/user-12-29/tab_3_ofyl61_h79o3h_siibge.png" alt="" class="img-fluid">
-                      </div>
-                    </div>
-                    <div class="col-lg-6">
-                      <div class="tab__content">
-                        <h3>Grow Your Twitter Presence!</h3>
-                        <p>
-                          Twitter is perfect for quick updates, engagement, and building relationships with your followers. Our services will help you get more retweets, followers, and engagement, allowing you to boost your social influence.
-                          <strong>Make your Twitter account stand out with our services!</strong>
-                        </p>
-                        <p>
-                          ✅ Boost followers with targeted campaigns <br>
-                          ✅ Increase retweets and likes <br>
-                          ✅ Engage with relevant hashtags <br>
-                          ✅ Track your Twitter growth and performance <br>
-                          ✅ Gain more visibility in trending topics <br>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!-- Youtube Content -->
-              <div class="tab-pane fade" id="pills-youtube" role="tabpanel" aria-labelledby="pills-youtube-tab" tabindex="0">
-                <div class="tab_content_wraper">
-                  <div class="row">
-                    <div class="col-lg-6">
-                      <div class="tab__img">
-                        <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314097/user-12-29/user-12-29/tab_3_ofyl61_h79o3h_siibge.png" alt="" class="img-fluid">
-                      </div>
-                    </div>
-                    <div class="col-lg-6">
-                      <div class="tab__content">
-                        <h3>Boost Your YouTube Channel!</h3>
-                        <p>
-                          YouTube is the second largest search engine globally. Our services can help your videos gain more views, subscribers, and engagement. Build your brand with video content that gets noticed.
-                          <strong>Make your YouTube channel grow faster and smarter!</strong>
-                        </p>
-                        <p>
-                          ✅ Increase subscribers quickly <br>
-                          ✅ Improve video view counts <br>
-                          ✅ Engage your audience with comments <br>
-                          ✅ Optimize video SEO for better reach <br>
-                          ✅ Analyze YouTube channel performance <br>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!-- Tiktok Content -->
-              <div class="tab-pane fade" id="pills-tiktok" role="tabpanel" aria-labelledby="pills-tiktok-tab" tabindex="0">
-                <div class="tab_content_wraper">
-                  <div class="row">
-                    <div class="col-lg-6">
-                      <div class="tab__img">
-                        <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1672314097/user-12-29/user-12-29/tab_4_uc3fr8_qr0kcz_nk3ygm.png" alt="" class="img-fluid">
-                      </div>
-                    </div>
-                    <div class="col-lg-6">
-                      <div class="tab__content">
-                        <h3>Take Your TikTok to the Next Level!</h3>
-                        <p>
-                          TikTok is one of the fastest-growing platforms, and our services are here to help you gain followers, likes, and engagement through viral content. Make your TikTok content stand out and go viral.
-                          <strong>Elevate your TikTok presence today!</strong>
-                        </p>
-                        <p>
-                          ✅ Grow your followers with organic reach <br>
-                          ✅ Increase engagement with trendy content <br>
-                          ✅ Participate in viral challenges <br>
-                          ✅ Analyze your TikTok stats <br>
-                          ✅ Get more views on your videos <br>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
-          
-        </div>
-      </div>
-    </div>
-  </section>
-  
-  <!-- ##Services Section -->
-  <!-- Frequetly Asked Questions -->
-  <section id="faq">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-12">
-          <div class="top__title">
-            <h5>[panel.name] Asking Zone </h5>
-            <h2> Frequently Question About SMM Panel </h2>
-            <p>
-              Here, we've compiled answers to some of the most common questions we receive. Whether you're new to[panel.name] or a long-time user, this section will help you find the information you need quickly and easily.
-            </p>
-          </div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-lg-6">
-          <div class="faqAcc accordion accordion-flush" id="accordionFlushExample">
-            <!-- ITEM 1 -->
-            <div class="accordion-item">
-              <h2 class="accordion-header" id="flush-headingOne">
-                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
-                  What is an SMM Panel?
-                </button>
-              </h2>
-              <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
-                <div class="accordion-body">
-                  [panel.name] SMM panel is a platform that provides social media marketing services. These services can include likes, followers, views, comments, and more to help you grow your social media presence.
+
+          <div class="tab-content" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+              <div class="si_tab_panel">
+                <div>
+                  <h3>Boost your Facebook engagement</h3>
+                  <p>
+                    Facebook offers huge opportunities to grow your presence. Increase likes, comments,
+                    shares and overall engagement so your brand reaches a larger audience.
+                    <strong>Thousands of businesses trust our Facebook services.</strong>
+                  </p>
+                  <ul class="si_checks">
+                    <li><i class="fas fa-check"></i> Increase organic reach</li>
+                    <li><i class="fas fa-check"></i> Boost likes and comments on posts</li>
+                    <li><i class="fas fa-check"></i> Gain targeted followers</li>
+                    <li><i class="fas fa-check"></i> Grow your page visibility</li>
+                  </ul>
                 </div>
+                <div class="si_tab_art"><i class="fab fa-facebook"></i></div>
               </div>
             </div>
-            <!-- ITEM 2-->
-            <div class="accordion-item">
-              <h2 class="accordion-header" id="flush-headingTwo">
-                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
-                  All Payment Geteway Are Secure?
-                </button>
-              </h2>
-              <div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo" data-bs-parent="#accordionFlushExample">
-                <div class="accordion-body">
-                 Yes all gateway are secure and verified. We accept online payment services, credit cards, and debit cards for your convenience.
+
+            <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
+              <div class="si_tab_panel">
+                <div>
+                  <h3>Maximize your Instagram reach</h3>
+                  <p>
+                    Instagram is visual — ideal for brands that want to showcase products creatively.
+                    Our services grow followers, engagement and brand awareness.
+                    <strong>Build a loyal Instagram community.</strong>
+                  </p>
+                  <ul class="si_checks">
+                    <li><i class="fas fa-check"></i> Increase followers organically</li>
+                    <li><i class="fas fa-check"></i> Grow your brand visibility</li>
+                    <li><i class="fas fa-check"></i> Boost likes, comments and shares</li>
+                    <li><i class="fas fa-check"></i> Analyze engagement metrics</li>
+                  </ul>
                 </div>
+                <div class="si_tab_art"><i class="fab fa-instagram"></i></div>
               </div>
             </div>
-            <!-- ITEM 3 -->
-            <div class="accordion-item">
-              <h2 class="accordion-header" id="flush-headingThree">
-                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
-                  What is a Wholesale SMM Panel?
-                </button>
-              </h2>
-              <div id="flush-collapseThree" class="accordion-collapse collapse" aria-labelledby="flush-headingThree" data-bs-parent="#accordionFlushExample">
-                <div class="accordion-body">
-                  A wholesale SMM panel offers SMM services at a significantly lower price. Resellers often use wholesale media panels to buy services in bulk and then sell them at a profit.
+
+            <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab">
+              <div class="si_tab_panel">
+                <div>
+                  <h3>Grow your Twitter presence</h3>
+                  <p>
+                    Perfect for quick updates and building relationships. Get more retweets,
+                    followers and engagement to boost your social influence.
+                    <strong>Make your account stand out.</strong>
+                  </p>
+                  <ul class="si_checks">
+                    <li><i class="fas fa-check"></i> Targeted follower campaigns</li>
+                    <li><i class="fas fa-check"></i> Increase retweets and likes</li>
+                    <li><i class="fas fa-check"></i> Engage with relevant hashtags</li>
+                    <li><i class="fas fa-check"></i> More visibility in trending topics</li>
+                  </ul>
                 </div>
+                <div class="si_tab_art"><i class="fab fa-twitter"></i></div>
               </div>
             </div>
-            <!-- ITEM 4 -->
-            <div class="accordion-item">
-              <h2 class="accordion-header" id="flush-heading4">
-                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#flush-collapse4" aria-expanded="false" aria-controls="flush-collapse4">
-                  Is it Safe use[panel.name]?
-                </button>
-              </h2>
-              <div id="flush-collapse4" class="accordion-collapse collapse" aria-labelledby="flush-heading4" data-bs-parent="#accordionFlushExample">
-                <div class="accordion-body">
-                  <strong> Yes,[panel.name] uses advanced encryption to protect your data and payment information, ensuring safe use.
+
+            <div class="tab-pane fade" id="pills-youtube" role="tabpanel" aria-labelledby="pills-youtube-tab">
+              <div class="si_tab_panel">
+                <div>
+                  <h3>Boost your YouTube channel</h3>
+                  <p>
+                    YouTube is the second largest search engine. Our services help your videos gain
+                    views, subscribers and engagement so your content gets noticed.
+                    <strong>Grow faster and smarter.</strong>
+                  </p>
+                  <ul class="si_checks">
+                    <li><i class="fas fa-check"></i> Increase subscribers quickly</li>
+                    <li><i class="fas fa-check"></i> Improve video view counts</li>
+                    <li><i class="fas fa-check"></i> Engage your audience with comments</li>
+                    <li><i class="fas fa-check"></i> Analyze channel performance</li>
+                  </ul>
                 </div>
+                <div class="si_tab_art"><i class="fab fa-youtube"></i></div>
               </div>
             </div>
-            <!-- ITEM 5 -->
-            <div class="accordion-item">
-              <h2 class="accordion-header" id="flush-heading5">
-                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#flush-collapse5" aria-expanded="false" aria-controls="flush-collapse5">
-                  Which Are the Countries Using SMM Panel?
-                </button>
-              </h2>
-              <div id="flush-collapse5" class="accordion-collapse collapse" aria-labelledby="flush-heading5" data-bs-parent="#accordionFlushExample">
-                <div class="accordion-body">
-                  SMM panels are used globally.[panel.name] has clients from various countries like the United States, India, Bangladesh, Pakistan, the United Kingdom, Canada, and more.
+
+            <div class="tab-pane fade" id="pills-tiktok" role="tabpanel" aria-labelledby="pills-tiktok-tab">
+              <div class="si_tab_panel">
+                <div>
+                  <h3>Take your TikTok to the next level</h3>
+                  <p>
+                    TikTok is one of the fastest-growing platforms. Gain followers, likes and
+                    engagement through viral content that lands.
+                    <strong>Elevate your presence today.</strong>
+                  </p>
+                  <ul class="si_checks">
+                    <li><i class="fas fa-check"></i> Grow followers with organic reach</li>
+                    <li><i class="fas fa-check"></i> Increase engagement with trendy content</li>
+                    <li><i class="fas fa-check"></i> Get more views on your videos</li>
+                    <li><i class="fas fa-check"></i> Analyze your TikTok stats</li>
+                  </ul>
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-6">
-          <div class="faqAcc accordion accordion-flush" id="accordionFlushedExample">
-            <!-- ITEM 6 -->
-            <div class="accordion-item">
-              <h2 class="accordion-header" id="flush-heading6">
-                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#flush-collapse6" aria-expanded="false" aria-controls="flush-collapse6">
-                  If I am Not satisfied with your services,am I eligible for a refund?
-                </button>
-              </h2>
-              <div id="flush-collapse6" class="accordion-collapse collapse" aria-labelledby="flush-heading6" data-bs-parent="#accordionFlushedExample">
-                <div class="accordion-body">
-                  Yes, at[panel.name], customer satisfaction is our priority. We offer a 100% money-back guarantee if you are not satisfied with our services. To be eligible for a refund, please contact our customer support within a specified timeframe, typically within 24 hours of the service delivery, detailing your concerns.
-                </div>
-              </div>
-            </div>
-            <!-- ITEM 7 -->
-            <div class="accordion-item">
-              <h2 class="accordion-header" id="flush-heading7">
-                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#flush-collapse7" aria-expanded="false" aria-controls="flush-collapse7">
-                  API & Resellar For Any Disccount Available?
-                </button>
-              </h2>
-              <div id="flush-collapse7" class="accordion-collapse collapse" aria-labelledby="flush-heading7" data-bs-parent="#accordionFlushedExample">
-                <div class="accordion-body">
-                  Yes,[panel.name] always offers discounts to APIs and resellers. Please contact our support to get discount on our website.
-                </div>
-              </div>
-            </div>
-            <!-- ITEM 8 -->
-            <div class="accordion-item">
-              <h2 class="accordion-header" id="flush-heading8">
-                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#flush-collapse8" aria-expanded="false" aria-controls="flush-collapse8">
-                  Can I request to add any new services?
-                </button>
-              </h2>
-              <div id="flush-collapse8" class="accordion-collapse collapse" aria-labelledby="flush-heading8" data-bs-parent="#accordionFlushedExample">
-                <div class="accordion-body">
-                  Yes,[panel.name] always strives to provide excellent customer support. If you need any specific service, please feel free to contact our customer support team.
-                </div>
-              </div>
-            </div>
-            <!-- ITEM 9 -->
-            <div class="accordion-item">
-              <h2 class="accordion-header" id="flush-heading9">
-                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#flush-collapse9" aria-expanded="false" aria-controls="flush-collapse9">
-                  Does your panel have an affiliate system?
-                </button>
-              </h2>
-              <div id="flush-collapse9" class="accordion-collapse collapse" aria-labelledby="flush-heading9" data-bs-parent="#accordionFlushedExample">
-                <div class="accordion-body">
-                  Yes, our panel includes an affiliate system. You can join our affiliate program, use your referral link to bring in new customers, and earn a commission for each successful referral.
-                </div>
-              </div>
-            </div>
-            <!-- ITEM 10 -->
-            <div class="accordion-item">
-              <h2 class="accordion-header" id="flush-heading0">
-                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#flush-collapse0" aria-expanded="false" aria-controls="flush-collapse0">
-                  Customer Support available? 
-                </button>
-              </h2>
-              <div id="flush-collapse0" class="accordion-collapse collapse" aria-labelledby="flush-heading0" data-bs-parent="#accordionFlushedExample">
-                <div class="accordion-body">
-                  Yes,[panel.name] always strives to provide excellent customer support. Our customer support is available exclusively on WhatsApp. You can contact us for any issues or inquiries via WhatsApp. Support Hours: Our support hours are from 10:00 AM to 11:59 PM every day, except Fridays, when we are available from 8 PM to 2 AM (Bangladesh Standard Time). For assistance, please reach out to us on WhatsApp, and our support team will assist you promptly.
-                </div>
+                <div class="si_tab_art"><i class="fab fa-tiktok"></i></div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-  
-  <!-- ## Frequetly Asked Questions -->
-  <!-- Testimonials Slider Start -->
-  <section id="testimonialSection">
-    <!-- Testimonial -->
-    <div class="container">
-        <div class="row">
-          <div class="col-lg-12">
-            <div class="top__title">
-              <h5>Our Clients Speak</h5>
-              <h2 class="text-white">What Our Clients Say</h2>
-              <p class="text-white">
-                Ready to <strong>Boost Your Social Media Presence</strong>?
-              </p>
-            </div>
-            <div class="testimonial">
-              <div class="row">
-                <div class="col-lg-2"></div>
-                <div class="col-lg-8">
-                  <div
-                    class="testimonial__member swiper swiper-initialized swiper-horizontal swiper-pointer-events"
-                    id="testimonialMember"
-                  >
-                    <div
-                      class="swiper-wrapper"
-                      id="swiper-wrapper-6867a7303c9b7cfa"
-                      aria-live="off"
-                      style="transition-duration: 0ms; transform: translate3d(-588.8px, 0px, 0px);"
-                    >
-                      <div
-                        class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-prev"
-                        data-swiper-slide-index="0"
-                        role="group"
-                        aria-label="1 / 5"
-                        style="width: 147.2px"
-                      >
-                        <img
-                          src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669109072/honest_smPannel/1_7_bmbfoz_myiitv.png"
-                          alt="Member"
-                        />
-                      </div>
-                      <div
-                        class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-active"
-                        data-swiper-slide-index="1"
-                        role="group"
-                        aria-label="2 / 5"
-                        style="width: 147.2px"
-                      >
-                        <img
-                          src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669109097/honest_smPannel/5_hbvbkf_lr2uex.png"
-                          alt="Member"
-                        />
-                      </div>
-                      <div
-                        class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-next"
-                        data-swiper-slide-index="2"
-                        role="group"
-                        aria-label="3 / 5"
-                        style="width: 147.2px"
-                      >
-                        <img
-                          src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669109118/honest_smPannel/2_5_i4rhgu_vca11g.png"
-                          alt="Member"
-                        />
-                      </div>
-                      <div
-                        class="swiper-slide swiper-slide-duplicate"
-                        data-swiper-slide-index="3"
-                        role="group"
-                        aria-label="4 / 5"
-                        style="width: 147.2px"
-                      >
-                        <img
-                          src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669109139/honest_smPannel/3_3_t3hekk_1_fjuppf.png"
-                          alt="Member"
-                        />
-                      </div>
-                      <div
-                        class="swiper-slide swiper-slide-duplicate"
-                        data-swiper-slide-index="4"
-                        role="group"
-                        aria-label="5 / 5"
-                        style="width: 147.2px"
-                      >
-                        <img
-                          src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669109163/honest_smPannel/4_1_suebwf_sk7oza.png"
-                          alt="Member"
-                        />
-                      </div>
-                    </div>
-                    <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span>
-                  </div>
-                  <div
-                    class="testimonial__comments swiper swiper-initialized swiper-horizontal swiper-pointer-events swiper-autoheight"
-                    id="testimonialComments"
-                  >
-                    <div
-                      class="swiper-wrapper"
-                      id="swiper-wrapper-90f046eedefd2272"
-                      aria-live="polite"
-                      style="transition-duration: 0ms; transform: translate3d(-1492px, 0px, 0px); height: 180px;"
-                    >
-                      <div
-                        class="swiper-slide swiper-slide-prev"
-                        data-swiper-slide-index="0"
-                        role="group"
-                        aria-label="1 / 5"
-                        style="width: 736px; margin-right: 10px"
-                      >
-                        <div class="testimonial__item">
-                          <div class="testimonial__item-stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                          </div>
-                          <div class="testimonial__item-text">
-                            This site is amazing for gaining followers! Truly the most advanced platform in the world! ❤❤
-                          </div>
-                          <div class="testimonial__item-name">Christian Alonzo</div>
-                          <div class="testimonial__item-tag">Artist</div>
-                        </div>
-                      </div>
-                      <div
-                        class="swiper-slide swiper-slide-active"
-                        data-swiper-slide-index="1"
-                        role="group"
-                        aria-label="2 / 5"
-                        style="width: 736px; margin-right: 10px"
-                      >
-                        <div class="testimonial__item">
-                          <div class="testimonial__item-stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                          </div>
-                          <div class="testimonial__item-text">
-                            Super happy with my purchase! Bought the AirPods Max and the quality, packaging, and overall experience was top-notch. Highly recommend!
-                          </div>
-                          <div class="testimonial__item-name">Олег Волков</div>
-                          <div class="testimonial__item-tag">Content Creator</div>
-                        </div>
-                      </div>
-                      <div
-                        class="swiper-slide swiper-slide-next"
-                        data-swiper-slide-index="2"
-                        role="group"
-                        aria-label="3 / 5"
-                        style="width: 736px; margin-right: 10px"
-                      >
-                        <div class="testimonial__item">
-                          <div class="testimonial__item-stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                          </div>
-                          <div class="testimonial__item-text">
-                            Excellent service! I felt completely at ease with my first purchase. Reliable and affordable.
-                          </div>
-                          <div class="testimonial__item-name">Eddie Bateman</div>
-                          <div class="testimonial__item-tag">Movie Producer</div>
-                        </div>
-                      </div>
-                      <div
-                        class="swiper-slide"
-                        data-swiper-slide-index="3"
-                        role="group"
-                        aria-label="4 / 5"
-                        style="width: 736px; margin-right: 10px"
-                      >
-                        <div class="testimonial__item">
-                          <div class="testimonial__item-stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                          </div>
-                          <div class="testimonial__item-text">
-                            Absolutely amazing! I have tried other services from Pakistan and got 100% results for YouTube subscribers.
-                          </div>
-                          <div class="testimonial__item-name">Ziya Khan</div>
-                          <div class="testimonial__item-tag">Singer</div>
-                        </div>
-                      </div>
-                      <div
-                        class="swiper-slide"
-                        data-swiper-slide-index="4"
-                        role="group"
-                        aria-label="5 / 5"
-                        style="width: 736px; margin-right: 10px"
-                      >
-                        <div class="testimonial__item">
-                          <div class="testimonial__item-stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                          </div>
-                          <div class="testimonial__item-text">
-                            Had the chance to boost my Instagram visibility through [panel.name] and I couldn’t be happier with the results.
-                          </div>
-                          <div class="testimonial__item-name">Ray L.</div>
-                          <div class="testimonial__item-tag">Actor</div>
-                        </div>
-                      </div>
-                    </div>
-                    <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span>
-                  </div>
-                </div>
-                <div class="col-lg-2"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-  </section>
-  <!-- ## Testimonials Slider Start -->
-  <!-- Payment Gateway we accept -->
-  <section id="payment">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-12">
-          <div class="top__title">
-            <h5>Our Payment Partners</h5>
-            <h2>[panel.name]– Your Ultimate Choice for Affordable, Fast & Reliable SMM Reseller Services</h2>
-            <p>
-              Compared to most of our competitors, we offer a seamless payment experience. We accept a variety of payment methods including PayPal, PayTM, credit cards, Perfect Money, and cryptocurrency. Enjoy quick and easy one-click deposits, with no waiting time for funds to be available.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  
-    <div id="paymentSlider">
+    </section>
+
+    <!-- ================================================================ -->
+    <!--  6. FAQ                                                          -->
+    <!-- ================================================================ -->
+    <section class="si_section is_tinted" id="faq">
       <div class="container">
+        <div class="si_sec_head">
+          <h5>[panel.name] asking zone</h5>
+          <h2>Frequently asked questions about SMM panel</h2>
+          <p>Answers to the most common questions — whether you are new here or a long-time user.</p>
+        </div>
+
         <div class="row">
-          <div class="col-lg-12">
-            <div class="Slider_main_container">
-              <div class="swiper mySwiper">
-                <div class="swiper-wrapper">
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108002/honest_smPannel/bkash_zzpwwx_dlpesm.png" class="img-fluid" alt=""/>
+          <div class="col-lg-6">
+            <div class="faqAcc accordion accordion-flush" id="accordionFlushExample">
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-headingOne">
+                  <button class="accordion-button collapsed" type="button" data-toggle="collapse"
+                    data-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                    What is an SMM panel?
+                  </button>
+                </h2>
+                <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne"
+                  data-bs-parent="#accordionFlushExample">
+                  <div class="accordion-body">
+                    A panel that provides social media marketing services — likes, followers, views,
+                    comments and more — to help you grow your social media presence.
                   </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108030/honest_smPannel/nagad_smbg2w_davjtb.png" class="img-fluid" alt=""/>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-headingTwo">
+                  <button class="accordion-button collapsed" type="button" data-toggle="collapse"
+                    data-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+                    Are all payment gateways secure?
+                  </button>
+                </h2>
+                <div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo"
+                  data-bs-parent="#accordionFlushExample">
+                  <div class="accordion-body">
+                    Yes — all gateways are secure and verified. We accept online payment services,
+                    credit cards and debit cards for your convenience.
                   </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108054/honest_smPannel/cashmall_fahzu5_tirh7o.png" class="img-fluid" alt=""/>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-headingThree">
+                  <button class="accordion-button collapsed" type="button" data-toggle="collapse"
+                    data-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
+                    What is a wholesale SMM panel?
+                  </button>
+                </h2>
+                <div id="flush-collapseThree" class="accordion-collapse collapse" aria-labelledby="flush-headingThree"
+                  data-bs-parent="#accordionFlushExample">
+                  <div class="accordion-body">
+                    A wholesale panel offers services at a significantly lower price. Resellers buy in
+                    bulk and sell at a profit.
                   </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108077/honest_smPannel/payoneer_mvbmzp_etjrtr.png" class="img-fluid" alt=""/>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-heading4">
+                  <button class="accordion-button collapsed" type="button" data-toggle="collapse"
+                    data-target="#flush-collapse4" aria-expanded="false" aria-controls="flush-collapse4">
+                    Is it safe to use [panel.name]?
+                  </button>
+                </h2>
+                <div id="flush-collapse4" class="accordion-collapse collapse" aria-labelledby="flush-heading4"
+                  data-bs-parent="#accordionFlushExample">
+                  <div class="accordion-body">
+                    Yes. Advanced encryption protects your data and payment information, ensuring safe use.
                   </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108102/honest_smPannel/mastercard_jd68dy_dxi76p.png" class="img-fluid" alt=""/>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-heading5">
+                  <button class="accordion-button collapsed" type="button" data-toggle="collapse"
+                    data-target="#flush-collapse5" aria-expanded="false" aria-controls="flush-collapse5">
+                    Which countries use SMM panels?
+                  </button>
+                </h2>
+                <div id="flush-collapse5" class="accordion-collapse collapse" aria-labelledby="flush-heading5"
+                  data-bs-parent="#accordionFlushExample">
+                  <div class="accordion-body">
+                    SMM panels are used globally. We have clients in the United States, India,
+                    Bangladesh, Pakistan, the United Kingdom, Canada and more.
                   </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108125/honest_smPannel/skrill_nvocq6_jgip6z.png" class="img-fluid" alt=""/>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="faqAcc accordion accordion-flush" id="accordionFlushedExample">
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-heading6">
+                  <button class="accordion-button collapsed" type="button" data-toggle="collapse"
+                    data-target="#flush-collapse6" aria-expanded="false" aria-controls="flush-collapse6">
+                    If I am not satisfied, am I eligible for a refund?
+                  </button>
+                </h2>
+                <div id="flush-collapse6" class="accordion-collapse collapse" aria-labelledby="flush-heading6"
+                  data-bs-parent="#accordionFlushedExample">
+                  <div class="accordion-body">
+                    Yes — customer satisfaction is our priority. We offer a 100% money-back guarantee.
+                    Please contact support within 24 hours of delivery with the details.
                   </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108146/honest_smPannel/visa_jpbrql_bt03ta.png" class="img-fluid" alt=""/>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-heading7">
+                  <button class="accordion-button collapsed" type="button" data-toggle="collapse"
+                    data-target="#flush-collapse7" aria-expanded="false" aria-controls="flush-collapse7">
+                    Are API and reseller discounts available?
+                  </button>
+                </h2>
+                <div id="flush-collapse7" class="accordion-collapse collapse" aria-labelledby="flush-heading7"
+                  data-bs-parent="#accordionFlushedExample">
+                  <div class="accordion-body">
+                    Yes — we always offer discounts to API users and resellers. Contact support to get yours.
                   </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108167/honest_smPannel/perfectmoney_wgszxi_fdqamc.png" class="img-fluid" alt=""/>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-heading8">
+                  <button class="accordion-button collapsed" type="button" data-toggle="collapse"
+                    data-target="#flush-collapse8" aria-expanded="false" aria-controls="flush-collapse8">
+                    Can I request a new service?
+                  </button>
+                </h2>
+                <div id="flush-collapse8" class="accordion-collapse collapse" aria-labelledby="flush-heading8"
+                  data-bs-parent="#accordionFlushedExample">
+                  <div class="accordion-body">
+                    Yes — if you need a specific service, contact our support team and we will look into it.
                   </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108192/honest_smPannel/payeer_ygcgcj_h6oiaz.png" class="img-fluid" alt=""/>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-heading9">
+                  <button class="accordion-button collapsed" type="button" data-toggle="collapse"
+                    data-target="#flush-collapse9" aria-expanded="false" aria-controls="flush-collapse9">
+                    Does the panel have an affiliate system?
+                  </button>
+                </h2>
+                <div id="flush-collapse9" class="accordion-collapse collapse" aria-labelledby="flush-heading9"
+                  data-bs-parent="#accordionFlushedExample">
+                  <div class="accordion-body">
+                    Yes — join the affiliate program, share your referral link and earn a commission on
+                    every successful referral.
                   </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108212/honest_smPannel/paytm_napdxw_eeslxa.png" class="img-fluid" alt=""/>
-                  </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108235/honest_smPannel/crypto_bbhtl2_md2iqa.png" class="img-fluid" alt=""/>
-                  </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108258/honest_smPannel/coinbase_bcpppn_qsibiu.png" class="img-fluid" alt=""/>
-                  </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108002/honest_smPannel/bkash_zzpwwx_dlpesm.png" class="img-fluid" alt=""/>
-                  </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108030/honest_smPannel/nagad_smbg2w_davjtb.png" class="img-fluid" alt=""/>
-                  </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108054/honest_smPannel/cashmall_fahzu5_tirh7o.png" class="img-fluid" alt=""/>
-                  </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108077/honest_smPannel/payoneer_mvbmzp_etjrtr.png" class="img-fluid" alt=""/>
-                  </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108102/honest_smPannel/mastercard_jd68dy_dxi76p.png" class="img-fluid" alt=""/>
-                  </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108125/honest_smPannel/skrill_nvocq6_jgip6z.png" class="img-fluid" alt=""/>
-                  </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108146/honest_smPannel/visa_jpbrql_bt03ta.png" class="img-fluid" alt=""/>
-                  </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108167/honest_smPannel/perfectmoney_wgszxi_fdqamc.png" class="img-fluid" alt=""/>
-                  </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108192/honest_smPannel/payeer_ygcgcj_h6oiaz.png" class="img-fluid" alt=""/>
-                  </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108212/honest_smPannel/paytm_napdxw_eeslxa.png" class="img-fluid" alt=""/>
-                  </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108235/honest_smPannel/crypto_bbhtl2_md2iqa.png" class="img-fluid" alt=""/>
-                  </div>
-                  <div class="swiper-slide">
-                    <img src="https://res.cloudinary.com/sol-0123456789/image/upload/v1669108258/honest_smPannel/coinbase_bcpppn_qsibiu.png" class="img-fluid" alt=""/>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-heading0">
+                  <button class="accordion-button collapsed" type="button" data-toggle="collapse"
+                    data-target="#flush-collapse0" aria-expanded="false" aria-controls="flush-collapse0">
+                    Is customer support available?
+                  </button>
+                </h2>
+                <div id="flush-collapse0" class="accordion-collapse collapse" aria-labelledby="flush-heading0"
+                  data-bs-parent="#accordionFlushedExample">
+                  <div class="accordion-body">
+                    Yes — support is available on WhatsApp and through tickets, every day from
+                    10:00 AM to 11:59 PM (BD time). On Fridays: 8 PM to 2 AM.
                   </div>
                 </div>
               </div>
@@ -951,13 +1371,114 @@ since 2022</span>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-  
-  
+    </section>
+
+    <!-- ================================================================ -->
+    <!--  7. TESTIMONIALS                                                 -->
+    <!-- ================================================================ -->
+    <section class="si_section" id="testimonialSection">
+      <div class="container">
+        <div class="si_sec_head">
+          <h5>Our clients speak</h5>
+          <h2>What our clients say</h2>
+          <p>Ready to boost your social media presence? Here is what people who already did say.</p>
+        </div>
+
+        <div class="testimonial">
+          <div class="si_quotes">
+            <div class="si_quote">
+              <div class="stars">★★★★★</div>
+              <p>“Ordered 10K Instagram followers and delivery started in under two minutes. The panel is fast and the dashboard is clean.”</p>
+              <div class="who"><span class="av">RH</span><div><b>Rakib H.</b><span>Reseller · Dhaka</span></div></div>
+            </div>
+            <div class="si_quote">
+              <div class="stars">★★★★★</div>
+              <p>“Best prices I found after comparing five panels. Support answered on WhatsApp within a minute.”</p>
+              <div class="who"><span class="av">SM</span><div><b>Sadia M.</b><span>Agency owner</span></div></div>
+            </div>
+            <div class="si_quote">
+              <div class="stars">★★★★★</div>
+              <p>“The API is stable and the drip-feed option is perfect for client campaigns. Been using it for a year.”</p>
+              <div class="who"><span class="av">AK</span><div><b>Arif K.</b><span>API user</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!--  8. PAYMENT PARTNERS                                             -->
+    <!-- ================================================================ -->
+    <section id="payment">
+      <div class="container">
+        <div class="si_sec_head">
+          <h5>Our payment partners</h5>
+          <h2>Affordable, fast &amp; reliable SMM reseller services</h2>
+          <p>
+            A seamless payment experience — PayPal, bKash, Nagad, cards, Perfect Money and crypto.
+            One-click deposits with no waiting time.
+          </p>
+        </div>
+
+        <div id="paymentSlider">
+          <div class="si_pay_row">
+            <div class="si_pay"><span><i class="fas fa-mobile-alt"></i>bKash</span></div>
+            <div class="si_pay"><span><i class="fas fa-mobile-alt"></i>Nagad</span></div>
+            <div class="si_pay"><span><i class="fas fa-credit-card"></i>Visa</span></div>
+            <div class="si_pay"><span><i class="fas fa-credit-card"></i>Mastercard</span></div>
+            <div class="si_pay"><span><i class="fab fa-paypal"></i>PayPal</span></div>
+            <div class="si_pay"><span><i class="fab fa-bitcoin"></i>Crypto</span></div>
+            <div class="si_pay"><span><i class="fas fa-money-check"></i>Payoneer</span></div>
+            <div class="si_pay"><span><i class="fas fa-wallet"></i>Perfect Money</span></div>
+            <div class="si_pay"><span><i class="fas fa-university"></i>Paytm</span></div>
+            <div class="si_pay"><span><i class="fas fa-coins"></i>Skrill</span></div>
+            <div class="si_pay"><span><i class="fab fa-cc-paypal"></i>Payeer</span></div>
+            <div class="si_pay"><span><i class="fab fa-btc"></i>Coinbase</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!--  9. CTA + panel content                                          -->
+    <!-- ================================================================ -->
+    <div class="container">
+      <div class="si_cta">
+        <div>
+          <h2>Start growing in the next five minutes</h2>
+          <p>Create a free account, add funds from $1 and place your first order.</p>
+        </div>
+        <div class="si_cta_btns">
+          <a href="/signup" class="btn_light">Create account <i class="fas fa-arrow-right" style="font-size:11px"></i></a>
+          <a href="/services" class="btn_outline">Browse services</a>
+        </div>
+      </div>
+
       [content_login_2]
-          
-          [content_login_1]
-          
-          [content_footer]
-  
+      [content_login_1]
+    </div>
+
+  </div>
+
+  <!-- ================================================================== -->
+  <!--  SCRIPTS                                                           -->
+  <!-- ================================================================== -->
+  <script>
+    /* password peek */
+    (function () {
+      var peek = document.getElementById("siPeek");
+      var input = document.getElementById("password");
+      if (!peek || !input) return;
+
+      peek.addEventListener("click", function () {
+        var show = input.type === "password";
+        input.type = show ? "text" : "password";
+        var icon = peek.querySelector("i");
+        if (icon) { icon.className = show ? "far fa-eye-slash" : "far fa-eye"; }
+      });
+    })();
+  </script>
+
+</section>
+
+[content_footer]

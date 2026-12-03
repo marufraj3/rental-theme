@@ -1,27 +1,73 @@
-<nav
-class="navbar navbar-expand-lg navbar-light bg-light bodyscrolled"
-id="navbars"
->
-<div class="container">
-  <a class="navbar-brand" href="/">
-   
-    [panel.panel_icon]
-  </a>
-  <button
-    class="navbar-toggler"
-    type="button"
-    data-toggle="collapse"
-    data-target="#navbarSupportedContent"
-    aria-controls="navbarSupportedContent"
-    aria-expanded="false"
-    aria-label="Toggle navigation"
-  >
-    <span class="navbar-toggler-icon"></span>
-  </button>
-  <div class="collapse navbar-collapse" id="navbarSupportedContent">
-    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-     [panel.main_nav_drop_down]
-    </ul>
+<nav class="navbar navbar-expand-lg rp_navbar" id="navbars">
+  <div class="container rp_navbar_inner">
+    <a class="navbar-brand rp_brand" href="/">
+      [panel.panel_icon]
+      <span class="rp_brand_name">[panel.name]</span>
+    </a>
+
+    <div class="rp_nav_actions">
+      <a href="/signin" class="btn rp_nav_signin">Sign in</a>
+      <a href="/signup" class="btn rp_nav_signup">Sign up</a>
+
+      <button
+        class="rp_nav_toggle"
+        type="button"
+        aria-controls="navbarSupportedContent"
+        aria-expanded="false"
+        aria-label="Open menu"
+        onclick="rpNavToggle(this)"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="rp_nav_sheet" id="navbarSupportedContent">
+      <div class="rp_nav_sheet_head">
+        <a class="rp_brand" href="/">
+          [panel.panel_icon]
+          <span class="rp_brand_name">[panel.name]</span>
+        </a>
+        <button type="button" class="rp_nav_close" aria-label="Close menu" onclick="rpNavClose()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <ul class="navbar-nav rp_nav_menu" id="rpNavMenu">
+        [panel.main_nav_drop_down]
+      </ul>
+
+      <div class="rp_nav_sheet_foot">
+        <a href="/signin" class="btn rp_nav_signin w-100">Sign in</a>
+        <a href="/signup" class="btn rp_nav_signup w-100">Create account</a>
+      </div>
+    </div>
   </div>
-</div>
 </nav>
+
+<script>
+  /* public navbar: slide-down sheet on small screens */
+  function rpNavToggle(btn) {
+    var nav = document.getElementById("navbars");
+    if (!nav) return;
+    var open = nav.classList.toggle("is_open");
+    if (btn) { btn.setAttribute("aria-expanded", open ? "true" : "false"); }
+    document.body.classList.toggle("rp_nav_locked", open);
+  }
+
+  function rpNavClose() {
+    var nav = document.getElementById("navbars");
+    if (!nav) return;
+    nav.classList.remove("is_open");
+    document.body.classList.remove("rp_nav_locked");
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { rpNavClose(); }
+  });
+
+  /* close after tapping a menu link (the sheet stays open otherwise) */
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest("#rpNavMenu a");
+    if (link) { rpNavClose(); }
+  });
+</script>
