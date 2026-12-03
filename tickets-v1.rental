@@ -1,306 +1,475 @@
 <div class="main_container" id="main_container">
-	<div class="content_area">
-	  <div class="content">
-          <div class="row">
-               <div class="col-md-12">
-                 <div class="card card_v2 mb-5">
-                   <div class="card-body">
-                    [tickets.content.top]
-                   </div>
-                 </div>
-               </div>
-             </div>
-             
-	    <!-- page and other top info -->
-	    <div class="page_top_info" id="page_top_info"></div>
-   
-	    <section id="tickets_page">
-		 <div class="container-fluid">
-		   <div class="row">
-			<div class="col-md-12">
-			  <div class="card card_v2 mb-4">
-			    <div class="card-body">
-				 <div class="row mb-3">
-				   <div class="tickets_flex" style="">
-				   <div class="col-md-6">
-					<div id="newOrderTabsWrap">
-					   [error_message]
-					  <ul
-					    class="nav nav-pills tab_btn_wrap mb-3"
-					    id="pills-tab"
-					    role="tablist"
-					  >
-					    <li class="nav-item" role="presentation">
-						 <button
-						   class="nav-link active"
-						   id="pills-favorite-tab"
-						   data-toggle="pill"
-						   href="#pills-favorite"
-						   type="button"
-						   role="tab"
-						   aria-controls="pills-favorite"
-						   aria-selected="false"
-						 >
-						   <i class="fas fa-history"></i> [tickets.tab.history]
-						 </button>
-					    </li>
-					    <li class="nav-item" role="presentation">
-						 <button
-						   class="nav-link"
-						   id="pills-favorite-tab"
-						   data-toggle="modal"
-						   data-target="#exampleModal"
-						 >
-						   <i class="fas fa-ticket-alt"></i>
-						   [tickets.tab.add_new]
-						 </button>
-					    </li>
-					  </ul>
-					</div>
-				   </div>
-				 
-				   <div class="col-md-6">
-					   <form action="" method="get" id="history-search">
-						   <div class="input-group">
-							 <input type="text" class="form-control" value="[tickets.form.search.value]" name="search" placeholder="Search tickets">
-							 <span class="input-group-btn">
-							    <button type="submit" class="btn btn-default"><i class="fas fa-search" aria-hidden="true"></i></button>
-							 </span>
-						   </div>
-						 </form>
-				   </div>
-				 </div>
-			    </div>
-				 <div class="row">
-				   <div class="col-md-12">
-				   <div class="tab">
-					   <div class="tabe" style="overflow: auto;">
-						   <table class="table">
-							   <thead>
-								   <tr>
-									   <th width="5%">ID</th>
-									   <th>[tickets.table.subject]</th>
-									   <th width="13%">[tickets.table.status]</th>
-									   <th width="30%">[tickets.table.last_update]</th>
-								   </tr>
-							   </thead>
-							   <tbody>
-								   [template.tickets.table.items]
-							   </tbody>
-						   </table>
-							<ul id="yw0" class="pagination m-b-0">
-												   [template.pages.pagination.items]
-											   </ul>
-						<div id="main-page" class="well well-float table-responsive">
-										   [tickets.content.bottom]
-									   </div>
-					   </div>
-				   </div>
-				   </div>
-				 </div>
-			    </div>
-			  </div>
-			</div>
-		   </div>
-		 </div>
-		 <!-- Modal -->
-		 <div
-		   class="modal fade"
-		   id="exampleModal"
-		   data-backdrop="static"
-		   data-keyboard="false"
-		   tabindex="-1"
-		   aria-labelledby="staticBackdropLabel"
-		   aria-hidden="true"
-		 >
-		   <div class="modal-dialog">
-			<div class="modal-content">
-			  <div class="modal-header">
-			    <h5 class="modal-title" id="exampleModalLabel">[tickets.tab.add_new]</h5>
-			    <div class="text-capitalize">
-				   <!-- [error_message] -->
-			    </div>
-			    <button
-				 type="button"
-				 class="close"
-				 data-dismiss="modal"
-				 aria-label="Close"
-			    >
-				 <span aria-hidden="true">&times;</span>
-			    </button>
-			  </div>
-			  <div class="modal-body">
-			   <div id="main-page" class="well well-float table-responsive">
-			<form method="post" action="" id="ticketsend" onSubmit="form_submit()">
-							
-											<div class="form-group">
-												<label for="subject" class="control-label">[tickets.form.subject]</label>
-												<input type="hidden" name="add_ticket" value="add_ticket" />
-												<input class="form-control" name="subject" id="subjet" type="text">
-											</div>
-											<div class="form-group">
-												<label for="message" class="control-label">[tickets.form.message]</label>
-												<textarea id="text" name="message" rows="5" class="form-control"></textarea>
-											</div>
-											<div class="form-group">
-												
-												<input id="inp" class="form-control" type="file"    >
-												<p id="upload_status"></p>
-												<br><br>
-											</div>
-											[panel.csrf_protection]
-											<input type="hidden" name="add_ticket" value="add_ticket" />
-											<button type="submit" class="btn btn-primary">[tickets.form.submit_button]</button>
-										</form>
-		   </div>
-			  </div>
-		  
-			</div>
-		   </div>
-		 </div>
-	    </section>
+  <div class="content_area">
+    <div class="content tickets_v1_page">
 
-         <div class="row">
-          <div class="col-md-12">
-            <div class="card card_v2 mb-5">
-              <div class="card-body">
-               [tickets.content.bottom]
+      <!-- ===================================================================
+           TICKETS v1 · page styles
+           Global shell / forms / cards / tables come from layout.rental.
+           Everything below is scoped to .tickets_v1_page.
+           ==================================================================== -->
+      <style>
+        /* ---- 1. page head --------------------------------------------------- */
+        .tickets_v1_page .tv_head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--s-3);
+          margin-bottom: var(--s-4);
+        }
+        .tickets_v1_page .tv_head_title {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          min-width: 0;
+        }
+        .tickets_v1_page .tv_head_title .tv_icon {
+          display: grid;
+          place-items: center;
+          flex: 0 0 auto;
+          width: 42px;
+          height: 42px;
+          border-radius: var(--radius-sm);
+          background: var(--brand-gradient-fallback);
+          background: var(--brand-gradient);
+          color: #fff;
+          font-size: 16px;
+        }
+        .tickets_v1_page .tv_head_title h1 {
+          margin: 0;
+          font-size: var(--fs-xl);
+          font-weight: 700;
+          color: var(--text-strong);
+          line-height: 1.2;
+        }
+        .tickets_v1_page .tv_head_title p {
+          margin: 2px 0 0;
+          color: var(--text-muted);
+          font-size: var(--fs-sm);
+        }
+        .tickets_v1_page .tv_head .btn {
+          flex: 0 0 auto;
+          padding: 10px 18px;
+        }
+        .nightmode .tickets_v1_page .tv_head_title h1 { color: var(--text); }
+
+        /* ---- 2. card -------------------------------------------------------- */
+        .tickets_v1_page .tv_card {
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          box-shadow: var(--shadow-xs);
+          overflow: hidden;
+        }
+        .tickets_v1_page .tv_card_body { padding: 16px 18px; }
+        .nightmode .tickets_v1_page .tv_card { background: var(--surface-muted); border-color: var(--border-strong); }
+
+        /* ---- 3. toolbar (tabs + search) ------------------------------------- */
+        .tickets_v1_page .tv_toolbar {
+          display: grid;
+          grid-template-columns: auto minmax(0, 1fr);
+          gap: var(--s-3);
+          align-items: center;
+          padding-bottom: 16px;
+          border-bottom: 1px solid var(--border);
+        }
+        .tickets_v1_page .tv_tabs {
+          display: inline-flex;
+          gap: 6px;
+          padding: 4px;
+          background: var(--surface-muted);
+          border: 1px solid var(--border);
+          border-radius: var(--radius);
+        }
+        .tickets_v1_page .tv_tabs .nav-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
+          padding: 8px 15px;
+          border: 0;
+          border-radius: var(--radius-sm);
+          background: transparent;
+          color: var(--text-muted);
+          font-size: var(--fs-sm);
+          font-weight: 600;
+          white-space: nowrap;
+          cursor: pointer;
+        }
+        .tickets_v1_page .tv_tabs .nav-link:hover { background: var(--brand-50); color: var(--brand-800); }
+        .tickets_v1_page .tv_tabs .nav-link.active {
+          background: var(--surface);
+          color: var(--brand-800);
+          box-shadow: var(--shadow-xs);
+        }
+        .tickets_v1_page .tv_search { justify-self: end; width: 100%; max-width: 340px; }
+        .tickets_v1_page .tv_search .input-group { height: 42px; }
+        .tickets_v1_page .tv_search .form-control { height: 42px; }
+        .tickets_v1_page .tv_search .input-group-btn > .btn { height: 42px; padding: 0 16px; background: var(--brand-700); color: #fff; }
+        .nightmode .tickets_v1_page .tv_tabs { background: var(--surface-inset); border-color: var(--border-strong); }
+        .nightmode .tickets_v1_page .tv_tabs .nav-link { color: var(--text-muted); }
+        .nightmode .tickets_v1_page .tv_tabs .nav-link.active { background: var(--surface-night-4); color: var(--brand-100); }
+
+        /* ---- 4. table ------------------------------------------------------- */
+        .tickets_v1_page .tv_table_wrap { padding-top: 6px; }
+        .tickets_v1_page .tv_table_wrap .table { margin: 0; }
+        .tickets_v1_page .tv_table_wrap .table > thead > tr > th {
+          padding: 11px 12px;
+          background: var(--surface-sunken);
+          border-bottom: 1px solid var(--border);
+          color: var(--text-muted);
+          font-size: var(--fs-xs);
+          font-weight: 700;
+          letter-spacing: .05em;
+          text-transform: uppercase;
+          white-space: nowrap;
+        }
+        .tickets_v1_page .tv_table_wrap .table > tbody > tr > td {
+          padding: 12px;
+          border-bottom: 1px solid var(--border);
+          color: var(--text);
+          font-size: var(--fs-sm);
+          vertical-align: middle;
+        }
+        .tickets_v1_page .tv_table_wrap .table > tbody > tr:last-child > td { border-bottom: 0; }
+        .tickets_v1_page .tv_table_wrap .table > tbody > tr:hover > td { background: var(--surface-sunken); }
+        .tickets_v1_page .tv_table_wrap .table > tbody > tr > td:first-child {
+          color: var(--text-muted);
+          font-weight: 600;
+          font-size: var(--fs-xs);
+          white-space: nowrap;
+        }
+        .tickets_v1_page .tv_table_wrap .table > tbody > tr > td:nth-child(2) a {
+          color: var(--brand-800);
+          font-weight: 600;
+        }
+        .tickets_v1_page .tv_table_wrap .table > tbody > tr > td:nth-child(2) a:hover { color: var(--brand-600); }
+        /* the panel marks unread tickets on the subject cell */
+        .tickets_v1_page .tv_table_wrap .table > tbody > tr > td.font-weight-bold a,
+        .tickets_v1_page .tv_table_wrap .table > tbody > tr > td.bold a { font-weight: 800; }
+        .nightmode .tickets_v1_page .tv_table_wrap .table > thead > tr > th { background: var(--surface-night-4); border-color: var(--border-strong); }
+        .nightmode .tickets_v1_page .tv_table_wrap .table > tbody > tr > td { border-color: var(--border-strong); color: var(--text); }
+        .nightmode .tickets_v1_page .tv_table_wrap .table > tbody > tr:hover > td { background: var(--surface-inset); }
+        .nightmode .tickets_v1_page .tv_table_wrap .table > tbody > tr > td:nth-child(2) a { color: var(--brand-100); }
+
+        /* pagination */
+        .tickets_v1_page .tv_table_wrap .pagination {
+          margin: var(--s-4) 0 0;
+          padding: 0;
+          list-style: none;
+        }
+
+        /* ---- 5. modal ------------------------------------------------------- */
+        .tickets_v1_page .tv_modal_note {
+          margin-bottom: var(--s-3);
+          padding: 10px 12px;
+          background: var(--brand-50);
+          border: 1px solid var(--brand-200);
+          border-radius: var(--radius-sm);
+          color: var(--brand-900);
+          font-size: var(--fs-xs);
+          line-height: 1.5;
+        }
+        .tickets_v1_page .tv_modal_note i { color: var(--brand-600); margin-right: 6px; }
+        .tickets_v1_page #ticketsend .form-group:last-of-type { margin-bottom: var(--s-3); }
+        .tickets_v1_page #ticketsend input[type="file"] { padding: 8px 12px; }
+        .tickets_v1_page #upload_status {
+          margin: 8px 0 0;
+          color: var(--text-muted);
+          font-size: var(--fs-xs);
+          font-weight: 600;
+        }
+        .tickets_v1_page #upload_status.is_ok { color: var(--ok); }
+        .tickets_v1_page #upload_status.is_error { color: var(--danger); }
+        .tickets_v1_page #upload_status .af_spin { margin-right: 6px; }
+        .nightmode .tickets_v1_page .tv_modal_note {
+          background: var(--surface-inset);
+          border-color: var(--border-strong);
+          color: var(--brand-100);
+        }
+
+        /* ---- 6. responsive -------------------------------------------------- */
+        @media (max-width: 768px) {
+          .tickets_v1_page .tv_toolbar { grid-template-columns: minmax(0, 1fr); }
+          .tickets_v1_page .tv_search { justify-self: stretch; max-width: none; }
+          .tickets_v1_page .tv_tabs { width: 100%; overflow-x: auto; }
+          .tickets_v1_page .tv_head_title h1 { font-size: var(--fs-lg); }
+        }
+        @media (max-width: 576px) {
+          .tickets_v1_page .tv_card_body { padding: 12px; }
+          .tickets_v1_page .tv_head { flex-direction: column; align-items: stretch; }
+          .tickets_v1_page .tv_head .btn { width: 100%; }
+        }
+      </style>
+
+      <!-- ================================================================== -->
+      <!--  1. PAGE HEAD                                                      -->
+      <!-- ================================================================== -->
+      <div class="tv_head">
+        <div class="tv_head_title">
+          <div class="tv_icon"><i class="fas fa-headset"></i></div>
+          <div>
+            <h1>Tickets</h1>
+            <p>Open a ticket for any order, payment or account question.</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+          <i class="fas fa-plus"></i> New ticket
+        </button>
+      </div>
+
+      <!-- panel's own top content stays untouched -->
+      <div class="card card_v2 mb-4">
+        <div class="card-body">[tickets.content.top]</div>
+      </div>
+
+      <div class="page_top_info" id="page_top_info"></div>
+
+      <section id="tickets_page">
+        <div class="tv_card">
+          <div class="tv_card_body">
+
+            <!-- ---------------- toolbar ---------------- -->
+            <div class="tv_toolbar">
+              <div id="newOrderTabsWrap">
+                [error_message]
+                <ul class="nav tv_tabs" id="pills-tab" role="tablist">
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="pills-favorite-tab" data-toggle="pill" data-target="#pills-favorite"
+                      type="button" role="tab" aria-controls="pills-favorite" aria-selected="true">
+                      <i class="fas fa-history"></i> [tickets.tab.history]
+                    </button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link" type="button" data-toggle="modal" data-target="#exampleModal">
+                      <i class="fas fa-ticket-alt"></i> [tickets.tab.add_new]
+                    </button>
+                  </li>
+                </ul>
+              </div>
+
+              <form action="" method="get" id="history-search" class="tv_search">
+                <div class="input-group">
+                  <input type="text" class="form-control" value="[tickets.form.search.value]" name="search"
+                    placeholder="Search tickets" />
+                  <span class="input-group-btn">
+                    <button type="submit" class="btn btn-default" aria-label="Search">
+                      <i class="fas fa-search"></i>
+                    </button>
+                  </span>
+                </div>
+              </form>
+            </div>
+
+            <!-- ---------------- list ---------------- -->
+            <div class="tab">
+              <div class="tabe tv_table_wrap">
+                <div class="table-responsive">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th width="5%">ID</th>
+                        <th>[tickets.table.subject]</th>
+                        <th width="13%">[tickets.table.status]</th>
+                        <th width="30%">[tickets.table.last_update]</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      [template.tickets.table.items]
+                    </tbody>
+                  </table>
+                </div>
+
+                <ul id="yw0" class="pagination">
+                  [template.pages.pagination.items]
+                </ul>
+
+                <div id="main-page" class="well well-float">
+                  [tickets.content.bottom]
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ---------------- new ticket modal ---------------- -->
+        <div class="modal fade" id="exampleModal" data-backdrop="static" data-keyboard="false" tabindex="-1"
+          aria-labelledby="staticBackdropLabel" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                  <i class="fas fa-ticket-alt"></i> [tickets.tab.add_new]
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+
+              <div class="modal-body">
+                <p class="tv_modal_note">
+                  <i class="fas fa-info-circle"></i>
+                  Describe the issue clearly and include the order ID — it gets answered much faster.
+                </p>
+
+                <div id="main-page" class="well well-float">
+                  <form method="post" action="" id="ticketsend" onsubmit="form_submit()">
+                    <div class="form-group">
+                      <label for="subjet" class="control-label">[tickets.form.subject]</label>
+                      <input type="hidden" name="add_ticket" value="add_ticket" />
+                      <input class="form-control" name="subject" id="subjet" type="text" />
+                    </div>
+
+                    <div class="form-group">
+                      <label for="text" class="control-label">[tickets.form.message]</label>
+                      <textarea id="text" name="message" rows="5" class="form-control"></textarea>
+                      <!-- the page JS writes the composed message here -->
+                      <input type="hidden" name="hmessage" id="hmessage" />
+                    </div>
+
+                    <div class="form-group">
+                      <label for="inp" class="control-label">Attachment</label>
+                      <input id="inp" class="form-control" type="file" accept="image/*" />
+                      <p id="upload_status"></p>
+                    </div>
+
+                    [panel.csrf_protection]
+                    <input type="hidden" name="add_ticket" value="add_ticket" />
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                      <i class="fas fa-paper-plane"></i> [tickets.form.submit_button]
+                    </button>
+                  </form>
+                </div>
               </div>
             </div>
           </div>
         </div>
-        
-	  </div>
-	</div>
-   </div>
-   <script>
-	   document.getElementById("payment-group").style.display = "none";
-	 
-	   function handleOrderType(selectObject) {
-		var element = document.getElementById("order-group");
-		var element2 = document.getElementById("payment-group");
-		var optional = document.getElementById("optional");
-	 
-		if (selectObject.value == "Order" || selectObject.value == "VIP-Order") {
-		  element.style.display = "block";
-		  element2.style.display = "none";
-		  optional.style.display = "block";
-		} else if (
-		  selectObject.value == "Payment" ||
-		  selectObject.value == "VIP-Payment"
-		) {
-		  element.style.display = "none";
-		  element2.style.display = "block";
-		  optional.style.display = "none";
-		} else if (
-		  selectObject.value == "Other" ||
-		  selectObject.value == "VIP-Other"
-		) {
-		  element.style.display = "none";
-		  element2.style.display = "none";
-		  optional.style.display = "none";
-		} else {
-		  element.style.display = "none";
-		  element2.style.display = "none";
-		  optional.style.display = "none";
-		}
-	   }
-	 
-	   function createTicket(e) {
-		if (e.preventDefault) e.preventDefault();
-	 
-		var subject = document.getElementById("subject").value;
-		var message = "";
-		if (subject == "Order" || subject == "VIP-Order") {
-		  message =
-		    "Order ID: " +
-		    document.getElementById("orderid").value +
-		    " " +
-		    "Request: " +
-		    document.getElementById("want").value +
-		    " " +
-		    document.getElementById("message").value;
-		} else if (subject == "Payment" || subject == "VIP-Payment") {
-		  message =
-		    "Payment : " +
-		    document.getElementById("payment").value +
-		    " " +
-		    "Transaction ID : " +
-		    document.getElementById("PaymentID").value +
-		    " " +
-		    "Payment Email ID : " +
-		    document.getElementById("emailID").value +
-		    " " +
-		    "Amount : " +
-		    document.getElementById("addamount").value +
-		    " " +
-		    document.getElementById("message").value;
-		} else {
-		  message = document.getElementById("message").value;
-		}
-	 
-		document.getElementById("hmessage").value = message;
-	 
-		return true;
-	   }
-	 
-	   function form_submit() {
-		var form = document.getElementById("ticketsend");
-		createTicket(form);
-		form.submit();
-	   }
-	 </script>
-	 	<script>
-			function readFile() {
-			
-			  if (!this.files || !this.files[0]) return;
-			  
-				document.getElementById("upload_status").innerHTML = 'Please wait! We are uploading your image.';
-					  
-			  const FR = new FileReader();
-			   
-			  FR.addEventListener("load", function(evt) {
-					var message_old_value = document.getElementsByName("message")[0].value;
-					console.log(evt.target.result);
-					var post_data = "key=[user.username]&image="+encodeURIComponent(evt.target.result);
-					var xhttp = new XMLHttpRequest();
-					xhttp.onreadystatechange = function() 
-					{
-						if (this.readyState == 4 && this.status == 200) 
-						{
-							var response_back = JSON.parse(this.responseText);
-							
-							if (typeof response_back.image !== 'undefined') {
-								document.getElementsByName("message")[0].value = message_old_value + ' '+ response_back.image; 
-			
-								
-								
-								var elementExists = document.getElementById("message");
-								if( elementExists ){
-									document.getElementById("message").value = document.getElementById("message").value + " "+ response_back.image;
-								}
-								
-								document.getElementById("upload_status").innerHTML = 'Image is uploaded. You can create ticket';
-							}else{
-								document.getElementById("upload_status").innerHTML = 'Image uploading failed. Try again after refreshing page';
-							
-							}
-							
-							
-							
-						}
-					};
-					xhttp.open("POST", "https://panelupdates.com/uploader/api", true);
-					xhttp.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
-					xhttp.send( post_data );
-				
-			  }); 
-			    
-			  FR.readAsDataURL(this.files[0]);
-			  
-			}
-			
-			var input = document.getElementById('inp');
-			input.addEventListener("change", readFile);
-					
-					</script>
+      </section>
+
+      <!-- panel content -->
+      <div class="card card_v2 mt-4">
+        <div class="card-body">[tickets.content.bottom]</div>
+      </div>
+
+      <!-- ================================================================== -->
+      <!--  SCRIPTS                                                           -->
+      <!-- ================================================================== -->
+      <script>
+        /* The original page called getElementById("payment-group").style on a
+           node that does not exist here and threw immediately, which killed
+           every script below it. Both handlers are now null-safe. */
+        (function () {
+          function setDisplay(id, value) {
+            var el = document.getElementById(id);
+            if (el) { el.style.display = value; }
+          }
+
+          window.handleOrderType = function (selectObject) {
+            if (!selectObject) return;
+
+            var isOrder = selectObject.value === "Order" || selectObject.value === "VIP-Order";
+            var isPayment = selectObject.value === "Payment" || selectObject.value === "VIP-Payment";
+
+            setDisplay("order-group", isOrder ? "block" : "none");
+            setDisplay("payment-group", isPayment ? "block" : "none");
+            setDisplay("optional", isOrder ? "block" : "none");
+          };
+
+          function valueOf(id) {
+            var el = document.getElementById(id);
+            return el ? el.value : "";
+          }
+
+          /* composes the message from the conditional fields, when they exist */
+          window.createTicket = function (e) {
+            if (e && e.preventDefault) e.preventDefault();
+
+            var subject = valueOf("subject") || valueOf("subjet");
+            var message = "";
+
+            if (subject === "Order" || subject === "VIP-Order") {
+              message = "Order ID: " + valueOf("orderid") +
+                        " Request: " + valueOf("want") +
+                        " " + valueOf("message");
+            } else if (subject === "Payment" || subject === "VIP-Payment") {
+              message = "Payment : " + valueOf("payment") +
+                        " Transaction ID : " + valueOf("PaymentID") +
+                        " Payment Email ID : " + valueOf("emailID") +
+                        " Amount : " + valueOf("addamount") +
+                        " " + valueOf("message");
+            } else {
+              message = valueOf("message");
+            }
+
+            var hidden = document.getElementById("hmessage");
+            if (hidden) { hidden.value = message; }
+
+            return true;
+          };
+
+          window.form_submit = function () {
+            var form = document.getElementById("ticketsend");
+            if (!form) return true;
+            window.createTicket(form);
+            return true;
+          };
+        })();
+      </script>
+
+      <script>
+        /* image attachment → uploads and appends the returned URL to the
+           message field. Status text is coloured through CSS classes now. */
+        (function () {
+          var input = document.getElementById("inp");
+          var status = document.getElementById("upload_status");
+          var textarea = document.getElementById("text");
+
+          if (!input) return;
+
+          function setStatus(text, kind) {
+            if (!status) return;
+            status.className = kind ? "is_" + kind : "";
+            status.innerHTML = kind === "wait"
+              ? '<i class="fas fa-spinner fa-spin af_spin"></i> ' + text
+              : text;
+          }
+
+          input.addEventListener("change", function () {
+            if (!this.files || !this.files[0]) return;
+
+            setStatus("Uploading your image…", "wait");
+
+            var FR = new FileReader();
+
+            FR.addEventListener("load", function (evt) {
+              var post_data = "key=[user.username]&image=" + encodeURIComponent(evt.target.result);
+              var xhttp = new XMLHttpRequest();
+
+              xhttp.onreadystatechange = function () {
+                if (this.readyState !== 4 || this.status !== 200) return;
+
+                var res;
+                try { res = JSON.parse(this.responseText); } catch (err) { res = {}; }
+
+                if (typeof res.image !== "undefined" && res.image) {
+                  if (textarea) { textarea.value = (textarea.value ? textarea.value + " " : "") + res.image; }
+                  setStatus("Image uploaded — you can create the ticket.", "ok");
+                } else {
+                  setStatus("Upload failed. Refresh the page and try again.", "error");
+                }
+              };
+
+              xhttp.open("POST", "https://panelupdates.com/uploader/api", true);
+              xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+              xhttp.send(post_data);
+            });
+
+            FR.readAsDataURL(this.files[0]);
+          });
+        })();
+      </script>
+
+    </div>
+  </div>
+</div>
