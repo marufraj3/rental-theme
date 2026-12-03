@@ -1,4 +1,3 @@
-<div class="main_container header_toggling" id="main_container">
     <div class="sidebar" id="rpSidebar">
       <button class="btn_nav_close" onclick="toggleSidebar()">
         <i class="far fa-times-circle"></i>
@@ -180,6 +179,11 @@
       })();
     </script>
     <script>
+      /* the bottom bar markup is printed on every authorized page; this just
+         flags the body so the page can reserve space for it. */
+      document.body.classList.add("rp_has_mnav");
+    </script>
+    <script>
       function toggleSidebar() {
         var containers = document.querySelectorAll(".main_container");
 
@@ -343,6 +347,4 @@
           if (mode === "disabled") disableDarkMode();
         });
       })();
-    </script>
-  </div>
-  
+    </script>  

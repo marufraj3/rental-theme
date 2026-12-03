@@ -525,6 +525,31 @@ strong, b { font-weight: 600; }
   padding-inline: var(--s-4);
 }
 
+/* ---- page wrapper inside #main_container -------------------------------
+   Every page file opens its own <div class="main_container"> wrapper (it
+   doubles as the layout hook while a page is built). Inside the layout's
+   shell — which already owns that id — the nested copy has to be inert, or
+   the sidebar offset is applied twice. */
+.rp_shell .rp_yield > .main_container {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.rp_shell .rp_yield > .main_container > .content_area,
+.rp_shell .rp_yield > .main_container > .content_area > .content {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
 /* ---- public navbar (template.panel.nav.without-login) --------------------
    Desktop: slim centred bar — brand, inline links, ghost + filled buttons.
    ≤991px: links move into a full-screen sheet toggled by .fc_burger. */
@@ -1608,28 +1633,30 @@ a.balance {
 #main_container.toogle_sidebar .content_area .content { border-radius: 0; }
 
 /* ---- mobile bottom navigation (phones only) ------------------------------
-   Glass bar pinned to the bottom with an elevated "+" button in the middle.
-   Items stay 48px tall so they clear the home indicator on modern phones. */
+   Floating glass bar: five slots, icon above label, an elevated "+" in the
+   middle. Always shown on phones when the bar markup exists — it must not
+   depend on the body class the panel happens to print. */
 .rp_mobile_nav { display: none; }
 
 @media (max-width: 768px) {
-  .authorized .rp_mobile_nav {
+  .rp_mobile_nav {
     position: fixed;
-    left: 8px;
-    right: 8px;
+    left: 10px;
+    right: 10px;
     bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     z-index: 1045;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: end;
-    gap: 2px;
-    padding: 8px 6px;
-    background: rgba(255, 255, 255, .86);
-    border: 1px solid var(--border);
+    gap: 0;
+    margin: 0;
+    padding: 9px 6px 7px;
+    background: rgba(255, 255, 255, .84);
+    border: 1px solid rgba(216, 232, 219, .95);
     border-radius: 22px;
-    box-shadow: 0 10px 30px rgba(3, 45, 20, .16);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+    box-shadow: 0 14px 38px rgba(3, 45, 20, .16), 0 2px 6px rgba(3, 45, 20, .05);
+    -webkit-backdrop-filter: saturate(170%) blur(18px);
+    backdrop-filter: saturate(170%) blur(18px);
   }
 
   .rp_mobile_nav .rp_mnav_item {
@@ -1637,76 +1664,101 @@ a.balance {
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-    gap: 4px;
-    min-height: 48px;
-    padding: 6px 2px;
-    border-radius: 14px;
-    color: var(--text-muted);
-    font-size: 11px;
+    gap: 5px;
+    min-width: 0;
+    min-height: 50px;
+    padding: 6px 2px 4px;
+    border-radius: 16px;
+    color: #6b7f72;
+    font-size: 10.5px;
     font-weight: 600;
-    line-height: 1.15;
+    letter-spacing: -.01em;
+    line-height: 1.1;
     text-align: center;
     text-decoration: none;
-    transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease),
+      transform var(--t-fast) var(--ease);
   }
-  .rp_mobile_nav .rp_mnav_item i { font-size: 17px; line-height: 1; }
-  .rp_mobile_nav .rp_mnav_item span { display: block; }
-  .rp_mobile_nav .rp_mnav_item:active { background: var(--surface-muted); }
+  .rp_mobile_nav .rp_mnav_item i {
+    font-size: 21px;
+    line-height: 1;
+    color: #22a04a;
+    transition: color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+  }
+  .rp_mobile_nav .rp_mnav_item span {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .rp_mobile_nav .rp_mnav_item:active { background: var(--surface-muted); transform: scale(.97); }
   .rp_mobile_nav .rp_mnav_item.is_active { color: var(--brand-700); }
   .rp_mobile_nav .rp_mnav_item.is_active i { color: var(--brand-700); }
+  .rp_mobile_nav .rp_mnav_item.is_active span { font-weight: 700; }
 
-  /* elevated primary button */
+  /* elevated middle button */
   .rp_mobile_nav .rp_mnav_primary {
-    margin-top: -18px;
+    margin-top: -24px;
     padding-top: 0;
-    color: var(--brand-800);
+    color: var(--brand-700);
     font-weight: 700;
   }
   .rp_mobile_nav .rp_mnav_primary .rp_mnav_plus {
     display: grid;
     place-items: center;
-    width: 52px;
-    height: 52px;
-    margin: 0 auto 2px;
-    border-radius: 18px;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 3px;
+    border-radius: 19px;
     background: var(--brand-gradient-fallback);
     background: var(--brand-gradient);
     color: #fff;
-    font-size: 20px;
-    box-shadow: 0 8px 18px rgba(4, 90, 40, .38);
-    transition: transform var(--t-fast) var(--ease);
+    font-size: 23px;
+    box-shadow: 0 10px 22px rgba(4, 90, 40, .34), 0 2px 4px rgba(4, 90, 40, .18);
+    transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
   }
+  .rp_mobile_nav .rp_mnav_primary .rp_mnav_plus i { font-size: 23px; color: #fff; }
   .rp_mobile_nav .rp_mnav_primary:active .rp_mnav_plus { transform: scale(.94); }
   .rp_mobile_nav .rp_mnav_primary.is_active { color: var(--brand-700); }
 
-  /* keep content + drawer clear of the bar */
-  .authorized #main_container .content_area .content {
-    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  /* keep page content and the drawer clear of the bar */
+  .rp_has_mnav #main_container .content_area .content {
+    padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
   }
-  .authorized #main_container .sidebar {
-    padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  .rp_has_mnav #main_container .sidebar {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
 
   /* dark mode */
-  .authorized.nightmode .rp_mobile_nav,
-  .nightmode .authorized .rp_mobile_nav {
+  .nightmode .rp_mobile_nav,
+  .authorized.nightmode .rp_mobile_nav {
     background: rgba(11, 31, 20, .86);
-    border-color: var(--border-strong);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+    border-color: rgba(41, 82, 56, .9);
+    box-shadow: 0 14px 38px rgba(0, 0, 0, .5);
   }
-  .authorized.nightmode .rp_mobile_nav .rp_mnav_item,
-  .nightmode .authorized .rp_mobile_nav .rp_mnav_item { color: var(--text-muted); }
-  .authorized.nightmode .rp_mobile_nav .rp_mnav_item.is_active,
-  .nightmode .authorized .rp_mobile_nav .rp_mnav_item.is_active { color: var(--brand-100); }
-  .authorized.nightmode .rp_mobile_nav .rp_mnav_item.is_active i,
-  .nightmode .authorized .rp_mobile_nav .rp_mnav_item.is_active i { color: var(--brand-100); }
+  .nightmode .rp_mobile_nav .rp_mnav_item,
+  .authorized.nightmode .rp_mobile_nav .rp_mnav_item { color: var(--on-dark-muted); }
+  .nightmode .rp_mobile_nav .rp_mnav_item i,
+  .authorized.nightmode .rp_mobile_nav .rp_mnav_item i { color: #8ce99a; }
+  .nightmode .rp_mobile_nav .rp_mnav_item.is_active,
+  .nightmode .rp_mobile_nav .rp_mnav_item.is_active i { color: var(--night-accent); }
+  .nightmode .rp_mobile_nav .rp_mnav_primary,
+  .nightmode .rp_mobile_nav .rp_mnav_primary.is_active { color: var(--night-accent); }
 }
 
-/* very small phones: label shrinks, plus button a touch smaller */
+/* very small phones: keep five labels readable */
 @media (max-width: 380px) {
-  .authorized .rp_mobile_nav .rp_mnav_item { font-size: 10px; }
-  .authorized .rp_mobile_nav .rp_mnav_item i { font-size: 16px; }
-  .authorized .rp_mobile_nav .rp_mnav_primary .rp_mnav_plus { width: 48px; height: 48px; border-radius: 16px; }
+  .rp_mobile_nav {
+    left: 6px;
+    right: 6px;
+    padding: 8px 3px 6px;
+  }
+  .rp_mobile_nav .rp_mnav_item { font-size: 9.5px; gap: 4px; }
+  .rp_mobile_nav .rp_mnav_item i { font-size: 19px; }
+  .rp_mobile_nav .rp_mnav_primary .rp_mnav_plus { width: 50px; height: 50px; border-radius: 17px; }
+  .rp_mobile_nav .rp_mnav_primary .rp_mnav_plus i { font-size: 20px; }
 }
 
 /* printing never needs the bar */
@@ -3845,9 +3897,10 @@ button.btn.btn-default.btn-big-secondary.clear-datetime { background: var(--bran
 </style>
   </head>
   <body id="[panel.module_key]" class="[panel.page.class]">
+   <div class="main_container rp_shell" id="main_container">
     [template.panel.nav.without-login] [template.panel.nav.with-login]
    
-    <main>[yield]
+    <main class="rp_yield">[yield]</main>
 
       <footer>
         <div class="container">
@@ -3917,7 +3970,7 @@ button.btn.btn-default.btn-big-secondary.clear-datetime { background: var(--bran
           </div>
         </div>
       </footer>
-</main>
+
     
     <div class="" id="navbars"></div>
 
@@ -4212,5 +4265,6 @@ $("#message").on('keyup', function() {
 </script>
 
   [panel.javascript-assets] [panel.custom-javascript]
+   </div>
   </body>
 </html>

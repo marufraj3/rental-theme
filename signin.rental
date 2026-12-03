@@ -1184,6 +1184,48 @@
       .fc_page .fc_ptabs { overflow-x: auto; flex-wrap: nowrap; border-radius: var(--radius); }
       .fc_page .fc_ptabs button { flex: 0 0 auto; }
     }
+    @media (max-width: 575.98px) {
+      .fc_page .fc_hero { padding: 22px 0 34px; }
+      .fc_page .fc_hero_grid { gap: 22px; }
+      .fc_page .fc_hero h1 { font-size: 27px; letter-spacing: -.025em; }
+      .fc_page .fc_lead { font-size: var(--fs-sm); line-height: 1.66; }
+      .fc_page .fc_eyebrow { padding: 6px 12px 6px 7px; font-size: 10.5px; }
+      .fc_page .fc_checks { margin-top: 18px; gap: 9px; }
+      .fc_page .fc_checks li { font-size: var(--fs-sm); }
+      .fc_page .fc_stats { margin-top: 22px; padding-top: 18px; gap: 8px 18px; }
+      .fc_page .fc_stats b { font-size: 20px; }
+      .fc_page .fc_toast { margin-top: 16px; font-size: 10px; padding: 7px 11px 7px 7px; width: 100%; }
+      .fc_page .fc_auth { border-radius: var(--radius); box-shadow: 0 12px 30px rgba(0, 101, 40, .12); }
+      .fc_page .fc_auth_head { padding: 10px 14px; font-size: 11px; }
+      .fc_page .fc_tabs { margin: 12px 14px 0; }
+      .fc_page .fc_tabs > * { height: 34px; font-size: 12px; }
+      .fc_page .fc_auth_body { padding: 16px 14px 2px; }
+      .fc_page .fc_auth_body h2 { font-size: var(--fs-lg); }
+      .fc_page .fc_field { margin-top: 14px; }
+      .fc_page .fc_input { height: 46px; padding: 0 12px; }
+      .fc_page .fc_submit { height: 46px; font-size: var(--fs-base); margin-top: 16px; }
+      .fc_page .fc_auth_stats { grid-template-columns: 1fr 1fr; }
+      .fc_page .fc_auth_stats div:nth-child(2) { border-right: 0; }
+      .fc_page .fc_auth_stats div:nth-child(1),
+      .fc_page .fc_auth_stats div:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .fc_page .fc_auth_feats { grid-template-columns: 1fr 1fr; padding: 12px 12px 14px; }
+      .fc_page .fc_sec { padding: 36px 0; }
+      .fc_page .fc_sec_head { margin-bottom: 22px; }
+      .fc_page .fc_sec_head h2 { font-size: 22px; }
+      .fc_page .fc_sec_head p { font-size: var(--fs-sm); }
+      .fc_page .fc_mock { padding: 14px; }
+      .fc_page .fc_mock_big b { font-size: 25px; }
+      .fc_page .fc_bars { height: 78px; }
+      .fc_page .fc_stepcard { padding: 18px 16px; }
+      .fc_page .fc_why li { padding: 18px 16px; }
+      .fc_page .fc_quote { padding: 18px 16px; }
+      .fc_page .fc_band { border-radius: var(--radius-lg); }
+      .fc_page .fc_faq_q { padding: 16px 0; font-size: var(--fs-base); }
+      .fc_page .fc_faq_a { font-size: var(--fs-xs); padding-bottom: 16px; }
+      .fc_page .fc_pay { min-height: 66px; }
+      .fc_page .fc_cta_box { padding: 26px 16px; border-radius: var(--radius-lg); }
+      .fc_page .fc_btn { height: 44px; padding: 0 18px; font-size: var(--fs-sm); }
+    }
     @media (max-width: 420px) {
       .fc_page .fc_container, .fc_page .container { padding-inline: 15px; }
       .fc_page .fc_grid8 { grid-template-columns: 1fr; }
