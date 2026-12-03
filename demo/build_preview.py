@@ -8,7 +8,11 @@ placeholders are filled with stand-in data:
   [panel.panel_icon]        -> <img> logo (the layout styles a.navbar-brand img)
   [panel.main_nav_drop_down]-> menu items generated from the real
                                protected_area/template.main_nav.wrapper
-                               (+ template.main_nav.menu_item.icon)
+
+Placeholder stripping is NAMESPACED on purpose: only tokens that start with
+a known panel namespace (panel., login., user., menu., ...) are removed.
+A greedy "any [word]" pattern would also eat JavaScript indexing such as
+events[idx] or tbtns[i] and silently break the page scripts.
 
 Usage:  python3 demo/build_preview.py
 Output: demo/index.html  (served as the demo site root)
@@ -63,15 +67,9 @@ def build_menu() -> str:
 
 MENU = build_menu()
 
-# ---- preview-only fix: the public navbar has no layout rule that keeps the
-# wrapper template's .menu_icon / .menu_name divs on one line (that rule only
-# exists for .sidebar_menu). Scoped here so the preview matches reality.
-PREVIEW_CSS = """
-.navbar .menu_item { display: inline-flex; align-items: center; gap: 8px; }
-.navbar .menu_item .menu_icon { display: flex; align-items: center; font-size: 14px; }
-.navbar .menu_item .menu_icon:empty { display: none; }
-.navbar .menu_item .menu_name { line-height: 1.2; }
-"""
+# ---- only NAMESPACE-prefixed tokens are stripped (never JS indexing) ----
+NAMESPACES = r"panel|login|signup|user|menu|main_nav|template|content|error|currency"
+TOKEN_RE = re.compile(r"\[(?:" + NAMESPACES + r")[a-zA-Z0-9_.\-]*\]")
 
 SAMPLES = {
     "[panel.name]": "GreenCube",
@@ -96,28 +94,31 @@ SAMPLES = {
     "[content_login_2]": "",
     "[content_login_1]": "",
     "[content_footer]": "",
+    # layout-level tokens (not needed for the demo, blanked cleanly)
+    "[panel.javascript-assets]": "",
+    "[panel.custom-javascript]": "",
+    "[user.username]": "demoUser",
 }
 
 
-def fill(text: str) -> str:
+def fill(text: str, label: str) -> str:
     for token, value in SAMPLES.items():
         text = text.replace(token, value)
-    # strip any leftover placeholder tokens so nothing raw leaks into the preview
-    text = re.sub(r"\[[a-zA-Z0-9_.\-\[\]]+\]", "", text)
+    leftover = TOKEN_RE.findall(text)
+    if leftover:
+        print(f"WARNING {label}: unhandled placeholders left, blanked: {sorted(set(leftover))[:8]}")
+        text = TOKEN_RE.sub("", text)
     return text
 
 
-page = fill(PAGE)
-nav = fill(NAV)
+page = fill(PAGE, "signin.rental")
+nav = fill(NAV, "nav template")
 
 html = LAYOUT
 html = html.replace("[template.panel.nav.with-login]", "")
 html = html.replace("[template.panel.nav.without-login]", nav)
 html = html.replace("[yield]", page)
-html = fill(html)
-
-# inject the preview-only navbar CSS just before </head>
-html = html.replace("</head>", "<style>" + PREVIEW_CSS + "</style>\n</head>", 1)
+html = fill(html, "layout.rental")
 
 OUT.write_text(html, encoding="utf-8")
 print(f"wrote {OUT} ({len(html):,} bytes)")

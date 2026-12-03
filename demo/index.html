@@ -6,7 +6,8 @@
  -->
 <!DOCTYPE html>
 <html lang="en">
-  <head><meta name="cryptomus" content="63f0f1d7" />
+  <head><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="cryptomus" content="63f0f1d7" />
     <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
     <meta name="theme-color" content="#087825" />
     <title>GreenCube - #1 SMM Panel | BD Main Provider & Cheap SMM Panel For Resellers</title>
@@ -1626,7 +1627,7 @@ textarea:focus,
   color: var(--text);
 }
 .form-control:disabled,
-.form-control,
+.form-control[readonly],
 .custom-select:disabled {
   background: var(--surface-inset);
   border-color: var(--border);
@@ -1663,7 +1664,7 @@ textarea:focus,
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23b9fb22' d='M6 8 0 0h12z'/%3E%3C/svg%3E");
 }
 .nightmode .form-control:disabled,
-.nightmode .form-control { background: var(--surface-night-5); color: var(--text-faint); }
+.nightmode .form-control[readonly] { background: var(--surface-night-5); color: var(--text-faint); }
 
 /* inputs sitting inside a card keep the sunken surface for gentle contrast */
 .card .form-control,
@@ -1784,7 +1785,7 @@ input[type="file"]::file-selector-button {
   color: var(--brand-800);
   font-weight: 600;
 }
-.select2-container--default .select2-results__option--highlighted,
+.select2-container--default .select2-results__option--highlighted[aria-selected],
 .select2-container--default .select2-results__option--highlighted {
   background: var(--brand-700);
   color: #fff;
@@ -3451,20 +3452,14 @@ button.btn.btn-default.btn-big-secondary.clear-datetime { background: var(--bran
   a { color: #000 !important; text-decoration: none !important; }
 }
 </style>
-  <style>
-.navbar .menu_item { display: inline-flex; align-items: center; gap: 8px; }
-.navbar .menu_item .menu_icon { display: flex; align-items: center; font-size: 14px; }
-.navbar .menu_item .menu_icon:empty { display: none; }
-.navbar .menu_item .menu_name { line-height: 1.2; }
-</style>
-</head>
+  </head>
   <body id="signin" class="unauthorized">
     <!-- ============================================================
      Public navbar (without login) · GreenCube-style redesign
      ------------------------------------------------------------
      Preserved for the panel engine (do not remove):
        · id="navbars"                  → layout hook
-       · navbar / bodyscrolled classes → layout scroll styling
+       · navbar classes                → layout scroll styling
        · bootstrap collapse machinery  → #navbarSupportedContent
        · <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='196' height='46' viewBox='0 0 196 46'%3E%3Crect x='1' y='5' width='36' height='36' rx='9' fill='%23087825'/%3E%3Cpath d='M19 11l11 6.2v12.4L19 35.8 8 29.6V17.2L19 11z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M19 11v12.4m0 0l11-6.2M19 23.4L8 17.2' stroke='%23fff' stroke-width='1.4' opacity='.7' fill='none'/%3E%3Ctext x='48' y='30' font-family='Poppins,Arial,sans-serif' font-size='19' font-weight='700' fill='%2310251a'%3EGreenCube%3C/text%3E%3C/svg%3E" alt="GreenCube" />            → logo from panel settings
        · <li
@@ -3524,10 +3519,12 @@ button.btn.btn-default.btn-big-secondary.clear-datetime { background: var(--bran
 </li>
     → menu items generated from
                                          protected_area/template.main_nav.wrapper
-     New design: pill menu items (icon + name inline), gradient
-     hairline under the bar, Register CTA on the right, white
-     toggler icon, night-mode support.
-     All page CSS is scoped under .nvx — nothing leaks out.
+     Design: pill menu items (icon + name inline), gradient hairline
+     under the bar, Register CTA, white toggler icon, night mode.
+     All CSS is scoped under .nvx — nothing leaks out.
+     The script at the bottom adds two safety nets:
+       1. mobile menu still toggles if Bootstrap's JS failed to load
+       2. `bodyscrolled` class now actually follows the scroll position
      ============================================================ -->
 <style>
   /* ---- base ---- */
@@ -3600,7 +3597,7 @@ button.btn.btn-default.btn-big-secondary.clear-datetime { background: var(--bran
 </style>
 
 <nav
-class="navbar navbar-expand-lg navbar-light bg-light bodyscrolled nvx"
+class="navbar navbar-expand-lg navbar-light bg-light nvx"
 id="navbars"
 >
 <div class="container">
@@ -3681,11 +3678,45 @@ id="navbars"
     <a href="signup" class="btn_signup_nav nvx-register">Register</a>
   </div>
 </div>
-</nav> 
+</nav>
+
+<script>
+  /* Navbar safety nets (no dependencies):
+     1) `bodyscrolled` now follows the real scroll position — the layout CSS
+        shrinks the bar once the page is scrolled (the class used to be
+        hardcoded, so the "scroll" state was always on).
+     2) Mobile menu fallback — if Bootstrap's JS is missing (CDN blocked or
+        offline), the hamburger still opens/closes the menu. The guard runs
+        at click time, so when Bootstrap IS loaded it handles the click and
+        this stays out of the way (no double-toggle). */
+  (function () {
+    var nav = document.getElementById('navbars');
+
+    function onScroll() {
+      if (!nav) return;
+      var y = window.scrollY || document.documentElement.scrollTop || 0;
+      nav.classList.toggle('bodyscrolled', y > 8);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var btn = t.closest('.nvx .navbar-toggler');
+      if (!btn) return;
+      if (window.jQuery && jQuery.fn && jQuery.fn.collapse) return; /* bootstrap has it covered */
+      var target = document.getElementById('navbarSupportedContent');
+      if (!target) return;
+      var open = target.classList.toggle('show');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script> 
    
     <main><!-- ============================================================
      Sign In Page · GreenCube-style auth layout
-     Page fragment — rendered inside layout.rental at .
+     Page fragment — rendered inside layout.rental at [yield].
      Section keeps id="sex" so the layout's auth-page background
      (green wash + night mode) applies automatically.
      All styles are scoped under #gcSignin / .gc-* classes.
@@ -3758,6 +3789,7 @@ id="navbars"
     flex: none; width: 21px; height: 21px; border-radius: 50%; margin-top: 1px;
     background: var(--gc-soft); border: 1px solid var(--gc-line-dk);
     display: grid; place-items: center;
+    color: var(--gc-green-dk);
   }
   #gcSignin .gc-tick svg{ width: 12px; height: 12px; }
 
@@ -3990,7 +4022,22 @@ id="navbars"
   #gcSignin .gc-chip svg{ width: 17px; height: 17px; color: var(--gc-green-dk); flex: none; }
 
   /* ---------------------------------------------------------- night mode */
-  .nightmode #gcSignin .gc-title .gc-hl{ color: var(--gc-ink); }
+  .nightmode #gcSignin .gc-eyebrow,
+  .nightmode #gcSignin .gc-live-badge{
+    background: rgba(126, 211, 30, .10);
+    color: var(--night-accent, #8ce99a);
+    border-color: var(--night-line-strong, #295238);
+  }
+  .nightmode #gcSignin .gc-eyebrow .gc-dot{ background: var(--night-accent, #8ce99a); }
+  .nightmode #gcSignin .gc-tick{
+    background: rgba(126, 211, 30, .10);
+    border-color: var(--night-line-strong, #295238);
+    color: var(--night-accent, #8ce99a);
+  }
+  .nightmode #gcSignin .gc-title .gc-hl{
+    color: var(--night-accent, #8ce99a);
+    background: linear-gradient(180deg, transparent 64%, rgba(126, 211, 30, .25) 64%);
+  }
   .nightmode #gcSignin .gc-btn{ background: linear-gradient(180deg, var(--brand-500, #238e22), var(--brand-700, #087825)); }
   .nightmode #gcSignin .gc-authwrap::before{ background: radial-gradient(closest-side, rgba(126,211,30,.12), transparent); }
 
@@ -4031,15 +4078,15 @@ id="navbars"
 
           <ul class="gc-checks">
             <li>
-              <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gc-green-dk)"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
+              <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
               Most orders start within minutes — track every one live
             </li>
             <li>
-              <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gc-green-dk)"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
+              <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
               Transparent pricing from $0.0001 / 1K with a low minimum balance
             </li>
             <li>
-              <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gc-green-dk)"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
+              <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
               Drip-feed, refill options and 24/7 human support
             </li>
           </ul>
@@ -4153,15 +4200,15 @@ id="navbars"
                   <label>What you get with a GreenCube account</label>
                   <ul class="gc-checks" style="margin-bottom:20px">
                     <li>
-                      <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gc-green-dk)"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
+                      <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
                       Instant access to all services &amp; API
                     </li>
                     <li>
-                      <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gc-green-dk)"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
+                      <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
                       Live order tracking and full history
                     </li>
                     <li>
-                      <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gc-green-dk)"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
+                      <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
                       Reseller pricing &amp; affiliate earnings
                     </li>
                   </ul>
@@ -4213,23 +4260,23 @@ id="navbars"
     signup: document.getElementById('gcPanelSignup')
   };
   function gcSetTab(name){
-    if (!tabs || !panels) return;
+    if (!tabs || !panels[name]) return;
     tabs.setAttribute('data-active', name);
     var btns = tabs.querySelectorAll('.gc-tabbtn');
     for (var i = 0; i < btns.length; i++){
-      btns.classList.toggle('gc-on', btns.getAttribute('data-gctab') === name);
+      btns[i].classList.toggle('gc-on', btns[i].getAttribute('data-gctab') === name);
     }
-    for (var k in panels){ panels.classList.toggle('gc-on', k === name); }
+    for (var k in panels){ panels[k].classList.toggle('gc-on', k === name); }
   }
   if (tabs){
     var tbtns = tabs.querySelectorAll('.gc-tabbtn');
     for (var i = 0; i < tbtns.length; i++){
-      tbtns.addEventListener('click', function(){ gcSetTab(this.getAttribute('data-gctab')); });
+      tbtns[i].addEventListener('click', function(){ gcSetTab(this.getAttribute('data-gctab')); });
     }
   }
-  var tabLinks = root.querySelectorAll('');
+  var tabLinks = root.querySelectorAll('[data-gctab-link]');
   for (var j = 0; j < tabLinks.length; j++){
-    tabLinks.addEventListener('click', function(e){
+    tabLinks[j].addEventListener('click', function(e){
       e.preventDefault();
       gcSetTab(this.getAttribute('data-gctab-link'));
     });
@@ -4240,7 +4287,7 @@ id="navbars"
   var eyeClosed = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5l16 15"/><path d="M9.9 6.2A9.7 9.7 0 0 1 12 5.8c6 0 9.5 6.2 9.5 6.2a17 17 0 0 1-3.3 3.9M6.4 8.3A16.8 16.8 0 0 0 2.5 12S6 18.2 12 18.2c1 0 1.9-.2 2.7-.5"/><path d="M9.9 9.9a2.8 2.8 0 0 0 3.9 3.9"/></svg>';
   var eyes = root.querySelectorAll('.gc-eye');
   for (var e = 0; e < eyes.length; e++){
-    eyes.addEventListener('click', function(){
+    eyes[e].addEventListener('click', function(){
       var input = document.getElementById(this.getAttribute('data-gceye'));
       if (!input) return;
       var show = input.type === 'password';
@@ -4252,7 +4299,7 @@ id="navbars"
   }
 
   /* ---------- count-up (only when the value is a real number) ---------- */
-  var counters = root.querySelectorAll('');
+  var counters = root.querySelectorAll('[data-gc-count]');
   for (var c = 0; c < counters.length; c++){
     (function(el){
       var raw = (el.textContent || '').replace(/[^\d]/g, '');
@@ -4269,7 +4316,7 @@ id="navbars"
       }
       el.textContent = '0';
       requestAnimationFrame(step);
-    })(counters);
+    })(counters[c]);
   }
 
   /* ---------- live ticker ---------- */
@@ -4290,7 +4337,7 @@ id="navbars"
       secs = 1 + Math.floor(Math.random() * 55);
       tText.style.opacity = 0;
       setTimeout(function(){
-        tText.innerHTML = events;
+        tText.innerHTML = events[idx];
         tTime.textContent = '\u00b7 ' + secs + 's ago';
         tText.style.opacity = 1;
       }, 350);
@@ -4495,16 +4542,16 @@ $("#message").on('keyup', function() {
 
 	function readFile() {
 	
-	  if (!this.files || !this.files) return;
+	  if (!this.files || !this.files[0]) return;
 	  
 		document.getElementById("upload_status").innerHTML = 'Please wait! We are uploading your image.';
 			  
 	  const FR = new FileReader();
 	   
 	  FR.addEventListener("load", function(evt) {
-			var message_old_value = document.getElementsByName("message").value;
+			var message_old_value = document.getElementsByName("message")[0].value;
 			console.log(evt.target.result);
-			var post_data = "key=&image="+encodeURIComponent(evt.target.result);
+			var post_data = "key=demoUser&image="+encodeURIComponent(evt.target.result);
 			var xhttp = new XMLHttpRequest();
 			xhttp.onreadystatechange = function() 
 			{
@@ -4513,7 +4560,7 @@ $("#message").on('keyup', function() {
 					var response_back = JSON.parse(this.responseText);
 					
 					if (typeof response_back.image !== 'undefined') {
-						document.getElementsByName("message").value = message_old_value + ' '+ response_back.image; 
+						document.getElementsByName("message")[0].value = message_old_value + ' '+ response_back.image; 
 	
 						
 						
@@ -4538,7 +4585,7 @@ $("#message").on('keyup', function() {
 		
 	  }); 
 	    
-	  FR.readAsDataURL(this.files);
+	  FR.readAsDataURL(this.files[0]);
 	  
 	}
 	
@@ -4565,7 +4612,7 @@ $("#message").on('keyup', function() {
 				if( Object.keys(d).length > 0 ){
 					
 					for( a = 0 ; a < Object.keys(d).length; a++  ){
-						var f = d;
+						var f = d[a];
 						//console.log(f);
 						
 						//{"id":"1082","type":"possitive","service_id":"1085","old":"2147483647","new":"10000000000000","log_name":"Service maximum quantity changed","service":"Private","created":"2021-12-24 06:3"}

@@ -3,15 +3,17 @@
      ------------------------------------------------------------
      Preserved for the panel engine (do not remove):
        · id="navbars"                  → layout hook
-       · navbar / bodyscrolled classes → layout scroll styling
+       · navbar classes                → layout scroll styling
        · bootstrap collapse machinery  → #navbarSupportedContent
        · [panel.panel_icon]            → logo from panel settings
        · [panel.main_nav_drop_down]    → menu items generated from
                                          protected_area/template.main_nav.wrapper
-     New design: pill menu items (icon + name inline), gradient
-     hairline under the bar, Register CTA on the right, white
-     toggler icon, night-mode support.
-     All page CSS is scoped under .nvx — nothing leaks out.
+     Design: pill menu items (icon + name inline), gradient hairline
+     under the bar, Register CTA, white toggler icon, night mode.
+     All CSS is scoped under .nvx — nothing leaks out.
+     The script at the bottom adds two safety nets:
+       1. mobile menu still toggles if Bootstrap's JS failed to load
+       2. `bodyscrolled` class now actually follows the scroll position
      ============================================================ -->
 <style>
   /* ---- base ---- */
@@ -84,7 +86,7 @@
 </style>
 
 <nav
-class="navbar navbar-expand-lg navbar-light bg-light bodyscrolled nvx"
+class="navbar navbar-expand-lg navbar-light bg-light nvx"
 id="navbars"
 >
 <div class="container">
@@ -111,3 +113,37 @@ id="navbars"
   </div>
 </div>
 </nav>
+
+<script>
+  /* Navbar safety nets (no dependencies):
+     1) `bodyscrolled` now follows the real scroll position — the layout CSS
+        shrinks the bar once the page is scrolled (the class used to be
+        hardcoded, so the "scroll" state was always on).
+     2) Mobile menu fallback — if Bootstrap's JS is missing (CDN blocked or
+        offline), the hamburger still opens/closes the menu. The guard runs
+        at click time, so when Bootstrap IS loaded it handles the click and
+        this stays out of the way (no double-toggle). */
+  (function () {
+    var nav = document.getElementById('navbars');
+
+    function onScroll() {
+      if (!nav) return;
+      var y = window.scrollY || document.documentElement.scrollTop || 0;
+      nav.classList.toggle('bodyscrolled', y > 8);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var btn = t.closest('.nvx .navbar-toggler');
+      if (!btn) return;
+      if (window.jQuery && jQuery.fn && jQuery.fn.collapse) return; /* bootstrap has it covered */
+      var target = document.getElementById('navbarSupportedContent');
+      if (!target) return;
+      var open = target.classList.toggle('show');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>

@@ -73,6 +73,7 @@
     flex: none; width: 21px; height: 21px; border-radius: 50%; margin-top: 1px;
     background: var(--gc-soft); border: 1px solid var(--gc-line-dk);
     display: grid; place-items: center;
+    color: var(--gc-green-dk);
   }
   #gcSignin .gc-tick svg{ width: 12px; height: 12px; }
 
@@ -305,7 +306,22 @@
   #gcSignin .gc-chip svg{ width: 17px; height: 17px; color: var(--gc-green-dk); flex: none; }
 
   /* ---------------------------------------------------------- night mode */
-  .nightmode #gcSignin .gc-title .gc-hl{ color: var(--gc-ink); }
+  .nightmode #gcSignin .gc-eyebrow,
+  .nightmode #gcSignin .gc-live-badge{
+    background: rgba(126, 211, 30, .10);
+    color: var(--night-accent, #8ce99a);
+    border-color: var(--night-line-strong, #295238);
+  }
+  .nightmode #gcSignin .gc-eyebrow .gc-dot{ background: var(--night-accent, #8ce99a); }
+  .nightmode #gcSignin .gc-tick{
+    background: rgba(126, 211, 30, .10);
+    border-color: var(--night-line-strong, #295238);
+    color: var(--night-accent, #8ce99a);
+  }
+  .nightmode #gcSignin .gc-title .gc-hl{
+    color: var(--night-accent, #8ce99a);
+    background: linear-gradient(180deg, transparent 64%, rgba(126, 211, 30, .25) 64%);
+  }
   .nightmode #gcSignin .gc-btn{ background: linear-gradient(180deg, var(--brand-500, #238e22), var(--brand-700, #087825)); }
   .nightmode #gcSignin .gc-authwrap::before{ background: radial-gradient(closest-side, rgba(126,211,30,.12), transparent); }
 
@@ -346,15 +362,15 @@
 
           <ul class="gc-checks">
             <li>
-              <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gc-green-dk)"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
+              <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
               Most orders start within minutes — track every one live
             </li>
             <li>
-              <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gc-green-dk)"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
+              <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
               Transparent pricing from $0.0001 / 1K with a low minimum balance
             </li>
             <li>
-              <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gc-green-dk)"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
+              <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
               Drip-feed, refill options and 24/7 human support
             </li>
           </ul>
@@ -468,15 +484,15 @@
                   <label>What you get with a [panel.name] account</label>
                   <ul class="gc-checks" style="margin-bottom:20px">
                     <li>
-                      <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gc-green-dk)"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
+                      <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
                       Instant access to all services &amp; API
                     </li>
                     <li>
-                      <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gc-green-dk)"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
+                      <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
                       Live order tracking and full history
                     </li>
                     <li>
-                      <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gc-green-dk)"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
+                      <span class="gc-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
                       Reseller pricing &amp; affiliate earnings
                     </li>
                   </ul>
