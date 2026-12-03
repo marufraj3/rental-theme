@@ -89,16 +89,22 @@
   }
   .fc_nav .fc_brand i { font-size: 22px; color: var(--nv-brand); }
 
-  /* the sheet wrapper: transparent on desktop */
-  .fc_nav .fc_nav_sheet { display: contents; }
-
+  /* menu */
   /* menu (inline on desktop) */
   .fc_nav .fc_nav_menu {
     display: flex;
     align-items: center;
     gap: 2px;
-    margin-left: auto;
   }
+  .fc_nav .fc_menu_inline {
+    margin-left: auto;
+    margin-right: 6px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  /* the sheet copy only exists on phones */
+  .fc_nav .fc_menu_sheet,
+  .fc_nav .fc_nav_sheet { display: none; }
   .fc_nav .fc_nav_menu > li { position: relative; }
   .fc_nav .fc_nav_menu .nav-link,
   .fc_nav .fc_nav_menu .menu_item {
@@ -218,13 +224,31 @@
     .fc_nav { --nv-bar-h: 62px; }
     body.fc_nav_locked { overflow: hidden; }
 
-    .fc_nav .fc_nav_bar { padding: 0 14px; gap: 10px; }
+    /* the bar keeps the glass; the shell drops its own so the fixed sheet is
+       positioned against the viewport, not against the navbar box */
+    .fc_nav {
+      background: transparent;
+      border-bottom: 0;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .fc_nav .fc_nav_bar {
+      padding: 0 14px;
+      gap: 10px;
+      background: var(--nv-glass);
+      border-bottom: 1px solid var(--nv-line);
+      box-shadow: 0 1px 2px rgba(0, 101, 40, .05);
+      -webkit-backdrop-filter: saturate(170%) blur(16px);
+      backdrop-filter: saturate(170%) blur(16px);
+    }
     .fc_nav .fc_brand { font-size: 16px; }
     .fc_nav .fc_brand img { max-height: 30px; }
     .fc_nav .fc_btn_ghost,
     .fc_nav .fc_btn_fill { display: none; }
     .fc_nav .fc_burger { display: flex; margin-left: auto; }
 
+    .fc_nav .fc_menu_inline { display: none; }
     .fc_nav .fc_nav_sheet {
       display: flex;
       flex-direction: column;
@@ -282,17 +306,17 @@
     }
     .fc_nav .fc_sheet_close span:last-child { transform: translate(-50%, -50%) rotate(-45deg); }
 
-    .fc_nav .fc_nav_menu {
+    .fc_nav .fc_nav_sheet .fc_nav_menu {
       display: block;
       margin: 6px 0 0;
       max-height: 62vh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
-    .fc_nav .fc_nav_menu > li { border-bottom: 1px solid var(--nv-line); }
-    .fc_nav .fc_nav_menu > li:last-child { border-bottom: 0; }
-    .fc_nav .fc_nav_menu .nav-link,
-    .fc_nav .fc_nav_menu .menu_item {
+    .fc_nav .fc_nav_sheet .fc_nav_menu > li { border-bottom: 1px solid var(--nv-line); }
+    .fc_nav .fc_nav_sheet .fc_nav_menu > li:last-child { border-bottom: 0; }
+    .fc_nav .fc_nav_sheet .fc_nav_menu .nav-link,
+    .fc_nav .fc_nav_sheet .fc_nav_menu .menu_item {
       display: flex;
       align-items: center;
       gap: 12px;
@@ -303,9 +327,9 @@
       font-size: 17px;
       font-weight: 600;
     }
-    .fc_nav .fc_nav_menu .nav-link:hover,
-    .fc_nav .fc_nav_menu .menu_item:hover { background: transparent; color: var(--nv-brand); }
-    .fc_nav .fc_nav_menu .menu_icon { font-size: 15px; color: var(--nv-brand); min-width: 18px; }
+    .fc_nav .fc_nav_sheet .fc_nav_menu .nav-link:hover,
+    .fc_nav .fc_nav_sheet .fc_nav_menu .menu_item:hover { background: transparent; color: var(--nv-brand); }
+    .fc_nav .fc_nav_sheet .fc_nav_menu .menu_icon { font-size: 15px; color: var(--nv-brand); min-width: 18px; }
 
     .fc_nav .fc_sheet_foot {
       display: grid;
@@ -319,8 +343,8 @@
   @media (max-width: 420px) {
     .fc_nav .fc_nav_bar { padding: 0 12px; }
     .fc_nav .fc_brand_name { max-width: 130px; font-size: 15px; }
-    .fc_nav .fc_nav_menu .nav-link,
-    .fc_nav .fc_nav_menu .menu_item { font-size: 16px; }
+    .fc_nav .fc_nav_sheet .fc_nav_menu .nav-link,
+    .fc_nav .fc_nav_sheet .fc_nav_menu .menu_item { font-size: 16px; }
   }
 
   /* ---------- dark mode (theme class from the panel) ---------- */
@@ -351,7 +375,7 @@
   .nightmode .fc_nav .fc_burger span { background: var(--nv-night-ink); }
   .nightmode .fc_nav .fc_nav_sheet { background: var(--nv-night-surface); }
   .nightmode .fc_nav .fc_sheet_top,
-  .nightmode .fc_nav .fc_nav_menu > li { border-color: var(--nv-night-line); }
+  .nightmode .fc_nav .fc_nav_sheet .fc_nav_menu > li { border-color: var(--nv-night-line); }
   .nightmode .fc_nav .fc_sheet_close { background: #10271b; border-color: #295238; }
   .nightmode .fc_nav .fc_sheet_close span { background: var(--nv-night-ink); }
 
@@ -368,34 +392,43 @@
       <span class="fc_brand_name">[panel.name]</span>
     </a>
 
-    <div class="fc_nav_sheet" id="fcNavSheet">
-      <div class="fc_sheet_top">
-        <span class="fc_sheet_label">Menu</span>
-        <button class="fc_sheet_close" type="button" aria-label="Close menu" onclick="fcNavClose()">
-          <span></span><span></span>
-        </button>
-      </div>
-
-      <ul class="fc_nav_menu" id="fcNavMenu">
-        [panel.main_nav_drop_down]
-      </ul>
-
-      <div class="fc_sheet_foot">
-        <a href="signin" class="fc_btn fc_btn_ghost">Sign in</a>
-        <a href="signup" class="fc_btn fc_btn_fill">Create account</a>
-      </div>
-    </div>
+    <!-- inline row: menu + buttons (desktop / tablet) -->
+    <ul class="fc_nav_menu fc_menu_inline">
+      [panel.main_nav_drop_down]
+    </ul>
 
     <div class="fc_nav_cta">
       <a href="signin" class="fc_btn fc_btn_ghost">Sign in</a>
       <a href="signup" class="fc_btn fc_btn_fill">Sign up</a>
 
-      <button class="fc_burger" type="button" aria-label="Open menu" aria-expanded="false"
+      <button class="fc_burger" type="button" id="fcBurger" aria-label="Open menu" aria-expanded="false"
         aria-controls="fcNavSheet" onclick="fcNavToggle(this)">
         <span></span><span></span><span></span>
       </button>
     </div>
 
+  </div>
+
+  <!-- sheet: the same menu for phones (own list, own markup) -->
+  <div class="fc_nav_sheet" id="fcNavSheet" aria-hidden="true">
+    <div class="fc_sheet_top">
+      <span class="fc_sheet_label">Menu</span>
+      <button class="fc_sheet_close" type="button" aria-label="Close menu" onclick="fcNavClose()">
+        <span></span><span></span>
+      </button>
+    </div>
+
+    <ul class="fc_nav_menu fc_menu_sheet" id="fcSheetMenu">
+      <li class="fc_sheet_links">
+        <a href="signin">Sign in</a>
+        <a href="signup">Create account</a>
+      </li>
+    </ul>
+
+    <div class="fc_sheet_foot">
+      <a href="signin" class="fc_btn fc_btn_ghost">Sign in</a>
+      <a href="signup" class="fc_btn fc_btn_fill">Create account</a>
+    </div>
   </div>
 </nav>
 
@@ -404,49 +437,85 @@
     var nav = document.getElementById("fcNav");
     if (!nav) return;
 
-    /* open / close */
-    window.fcNavToggle = function (btn) {
-      var open = nav.classList.toggle("is_open");
-      if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
-      document.body.classList.toggle("fc_nav_locked", open);
-    };
-    window.fcNavClose = function () {
-      nav.classList.remove("is_open");
-      var btn = nav.querySelector(".fc_burger");
-      if (btn) btn.setAttribute("aria-expanded", "false");
-      document.body.classList.remove("fc_nav_locked");
-    };
-
-    /* escape closes */
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") window.fcNavClose();
-    });
-
-    /* tapping any sheet link closes the sheet */
+    /* Click handling is delegated and uses inline styles as well as the
+       .is_open class: if a theme/panel stylesheet ever wins the class battle
+       for the overlay's display, the sheet still opens. */
     var sheet = document.getElementById("fcNavSheet");
-    if (sheet) {
-      sheet.addEventListener("click", function (e) {
-        if (e.target.closest && e.target.closest("a")) window.fcNavClose();
-      });
+
+    function isOpen() { return nav.classList.contains("is_open"); }
+
+    function openSheet(btn) {
+      nav.classList.add("is_open");
+      document.body.classList.add("fc_nav_locked");
+      if (sheet) {
+        sheet.style.visibility = "visible";
+        sheet.style.opacity = "1";
+        sheet.style.transform = "translateY(0)";
+        sheet.style.pointerEvents = "auto";
+        sheet.setAttribute("aria-hidden", "false");
+      }
+      if (btn) btn.setAttribute("aria-expanded", "true");
     }
 
-    /* going back to desktop width resets the sheet */
-    window.addEventListener("resize", function () {
-      if (window.innerWidth > 991 && nav.classList.contains("is_open")) window.fcNavClose();
+    function closeSheet() {
+      nav.classList.remove("is_open");
+      document.body.classList.remove("fc_nav_locked");
+      if (sheet) {
+        sheet.style.visibility = "";
+        sheet.style.opacity = "";
+        sheet.style.transform = "";
+        sheet.style.pointerEvents = "";
+        sheet.setAttribute("aria-hidden", "true");
+      }
+      var b = nav.querySelector(".fc_burger");
+      if (b) b.setAttribute("aria-expanded", "false");
+    }
+
+    window.fcNavToggle = function (btn) {
+      if (isOpen()) closeSheet(); else openSheet(btn);
+    };
+    window.fcNavClose = closeSheet;
+
+    /* the hamburger and the close button carry onclick="…" themselves; this
+       listener only closes the sheet when a link inside it is tapped. */
+    nav.addEventListener("click", function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest("#fcNavSheet") && t.closest("a") && !t.closest(".fc_sheet_close")) closeSheet();
     });
 
-    /* highlight the current page. The panel already prints .active from
-       [menu.menu_item.active_class]; this only covers menus where it is not
-       set. It walks <li> nodes so a dropdown's child link can never confuse it. */
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" || e.keyCode === 27) closeSheet();
+    });
+
+    /* the sheet reuses the inline menu: clone it so [panel.main_nav_drop_down]
+       only has to be printed once (a second print can come out empty). */
+    var inlineMenu = nav.querySelector(".fc_menu_inline");
+    var sheetMenu = document.getElementById("fcSheetMenu");
+    if (inlineMenu && sheetMenu) {
+      sheetMenu.innerHTML = inlineMenu.innerHTML;
+    }
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 991 && isOpen()) closeSheet();
+    });
+
+    /* current page highlight — the panel already prints .active from
+       [menu.menu_item.active_class]; this only fills the gaps. Walks <li>
+       nodes so a dropdown's child link never confuses it. */
     var path = (window.location.pathname || "/").replace(/\/+$/, "") || "/";
-    var lis = nav.querySelectorAll("#fcNavMenu > li");
-    for (var i = 0; i < lis.length; i++) {
-      var a = lis[i].querySelector("a");
-      if (!a) continue;
-      var href = (a.getAttribute("href") || "").replace(/\/+$/, "") || "/";
-      var isActive = lis[i].className.indexOf("active") > -1;
-      if (!isActive && (href === path || (path !== "/" && href !== "/" && path.indexOf(href) === 0))) {
-        a.className += " is_active";
+    var lists = nav.querySelectorAll(".fc_nav_menu");
+    for (var l = 0; l < lists.length; l++) {
+      var lis = lists[l].children;
+      for (var i = 0; i < lis.length; i++) {
+        if (!lis[i].classList || lis[i].tagName !== "LI") continue;
+        var a = lis[i].querySelector("a");
+        if (!a) continue;
+        var href = (a.getAttribute("href") || "").replace(/\/+$/, "") || "/";
+        var marked = lis[i].className.indexOf("active") > -1;
+        if (!marked && (href === path || (path !== "/" && href !== "/" && path.indexOf(href) === 0))) {
+          a.classList.add("is_active");
+        }
       }
     }
   })();
