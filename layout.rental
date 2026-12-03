@@ -847,14 +847,40 @@ a.balance {
   transition: background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
 }
 .sidebar_menu .menu_item .menu_icon {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  flex: 0 0 20px;
+  width: 22px;
+  flex: 0 0 22px;
   font-size: 15px;
   color: inherit;
 }
+/* [menu.menu_item.icon] is empty on many panels → the slot collapses and the
+   label hugs the edge. Keep the width and show a small dot instead, whether
+   the panel emits nothing at all or an empty `<i class="">`. */
+.sidebar_menu .menu_item .menu_icon i:empty {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .38;
+  font-size: 0;
+  line-height: 0;
+}
+.sidebar_menu .menu_item .menu_icon:empty::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .38;
+}
+.sidebar_menu .menu_item .menu_icon i:empty,
+.sidebar_menu .menu_item.active .menu_icon i:empty,
+.sidebar_menu .nav-item.active .menu_item .menu_icon i:empty { opacity: .55; }
+.sidebar_menu .menu_item.active .menu_icon:empty::after,
+.sidebar_menu .nav-item.active .menu_item .menu_icon:empty::after { opacity: .9; }
 .sidebar_menu .menu_item .menu_icon i,
 .sidebar_menu .menu_item .menu_icon svg {
   font-size: inherit;
@@ -894,22 +920,28 @@ a.balance {
 .sidebar_menu .menu_item.active,
 .sidebar_menu .nav-item.active .menu_item,
 .sidebar_menu .nav-item .menu_item.active {
-  background: #fff;
-  border-color: var(--brand-400);
-  color: var(--brand-800);
-  font-weight: 700;
-  box-shadow: 0 6px 16px rgba(0, 40, 17, .30);
+  background: var(--brand-gradient-fallback);
+  background: var(--brand-gradient);
+  border-color: rgba(255, 255, 255, .30);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(3, 45, 20, .28);
 }
+/* icon + label must stay legible on the light end of the gradient */
 .sidebar_menu .menu_item.active .menu_icon i,
-.sidebar_menu .nav-item.active .menu_item .menu_icon i { color: var(--brand-700); }
+.sidebar_menu .menu_item.active .menu_name,
+.sidebar_menu .nav-item.active .menu_item .menu_icon i,
+.sidebar_menu .nav-item.active .menu_item .menu_name { color: #fff; }
+.sidebar_menu .menu_item.active .menu_icon img,
+.sidebar_menu .nav-item.active .menu_item .menu_icon img { filter: brightness(0) invert(1); }
 .nightmode .sidebar_menu .menu_item { color: var(--text-on-brand-dim); }
 .nightmode .sidebar_menu .menu_item:hover { background: rgba(185, 251, 34, .13); color: #fff; }
 .nightmode .sidebar_menu .menu_item.active,
 .nightmode .sidebar_menu .nav-item.active .menu_item {
-  background: var(--brand-500);
+  background: var(--brand-600);
   border-color: var(--brand-300);
   color: #fff;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, .35);
+  box-shadow: none;
 }
 .nightmode .sidebar_menu .menu_item.active .menu_icon i { color: #fff; }
 .sidebar_menu .menu_item.logout { color: var(--footer-logout); }
@@ -1167,10 +1199,14 @@ a.balance {
 .dropdown-toggle.btn_profiles img,
 .btn_profiles img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
 
+#main_container .top_head_wrap .user_settings,
+#main_container .top_head_wrap .dropdown.user_profiles_drop { position: static; }
 #userProMenu {
   position: absolute;
   top: calc(100% + 10px);
-  right: 0;
+  right: 16px;
+  left: auto;
+  max-width: calc(100vw - 32px);
   text-align: left;
   min-width: 248px;
   margin: 0;
@@ -1217,6 +1253,8 @@ a.balance {
 }
 #userProMenu .linesperator { height: 1px; margin: 6px 8px; background: var(--border); }
 #userProMenu li { list-style: none; }
+#userProMenu li,
+#userProMenu li a.user_menu { white-space: normal; }
 #userProMenu li a.user_menu {
   display: flex;
   align-items: center;
@@ -3313,6 +3351,7 @@ button.btn.btn-default.btn-big-secondary.clear-datetime { background: var(--bran
     z-index: 3;
   }
   #main_container .sidebar .sidebar_top { padding-top: 40px; }
+  #userProMenu { right: 8px; min-width: 0; width: calc(100vw - 16px); max-width: 320px; }
   .dropdown.dropdown-currencies > a { padding: 0 10px; font-size: 12px; }
   .currency-name-span { max-width: 46px; overflow: hidden; text-overflow: ellipsis; }
 
