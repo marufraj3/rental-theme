@@ -3986,6 +3986,79 @@ $("#message").on('keyup', function() {
 	
 </script>
 
+
+  <script>
+    /* ------------------------------------------------------------------
+       Navbar behaviour (lives in the layout so it survives template
+       rendering; template <script> tags are often stripped by the panel).
+
+       Public navbar: the phone sheet is opened by a checkbox in CSS, so the
+       menu works with no script at all. This only adds the extras:
+         · body scroll lock          · close on Escape
+         · close after tapping a link· current page highlight
+       Logged-in navbar: same idea for the mobile drawer.
+       ------------------------------------------------------------------ */
+    (function () {
+      var nav = document.getElementById("fcNav");
+      var toggle = document.getElementById("fcToggle");
+
+      function lockBody(on) {
+        document.body.classList.toggle("fc_nav_locked", !!on);
+        document.body.style.overflow = on ? "hidden" : "";
+      }
+
+      if (nav && toggle) {
+        var sync = function () {
+          lockBody(toggle.checked);
+          nav.classList.toggle("is_open", toggle.checked);
+        };
+        toggle.addEventListener("change", sync);
+
+        document.addEventListener("keydown", function (e) {
+          if ((e.key === "Escape" || e.keyCode === 27) && toggle.checked) {
+            toggle.checked = false;
+            sync();
+          }
+        });
+
+        var sheet = document.getElementById("fcNavSheet");
+        if (sheet) {
+          sheet.addEventListener("click", function (e) {
+            if (e.target.closest && e.target.closest("a") && toggle.checked) {
+              toggle.checked = false;
+              sync();
+            }
+          });
+        }
+
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 991 && toggle.checked) {
+            toggle.checked = false;
+            sync();
+          }
+        });
+
+        /* subtle: keep the toggle in sync if something else closes the sheet */
+        window.fcNavClose = function () { toggle.checked = false; sync(); };
+      }
+
+      /* current page highlight for every navbar variant (panel .active wins) */
+      var path = (window.location.pathname || "/").replace(/\/+$/, "") || "/";
+      var lists = document.querySelectorAll("#fcNavMenu, .fc_menu_inline, .fc_menu_sheet");
+      for (var l = 0; l < lists.length; l++) {
+        var items = lists[l].querySelectorAll(":scope > li");
+        for (var i = 0; i < items.length; i++) {
+          var a = items[i].querySelector("a");
+          if (!a) continue;
+          if (items[i].className.indexOf("active") > -1) continue;
+          var href = (a.getAttribute("href") || "").replace(/\/+$/, "") || "/";
+          if (href === path || (path !== "/" && href !== "/" && path.indexOf(href) === 0)) {
+            a.classList.add("is_active");
+          }
+        }
+      }
+    })();
+  </script>
   [panel.javascript-assets] [panel.custom-javascript]
    </div>
   </body>
