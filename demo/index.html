@@ -3451,7 +3451,13 @@ button.btn.btn-default.btn-big-secondary.clear-datetime { background: var(--bran
   a { color: #000 !important; text-decoration: none !important; }
 }
 </style>
-  </head>
+  <style>
+.navbar .menu_item { display: inline-flex; align-items: center; gap: 8px; }
+.navbar .menu_item .menu_icon { display: flex; align-items: center; font-size: 14px; }
+.navbar .menu_item .menu_icon:empty { display: none; }
+.navbar .menu_item .menu_name { line-height: 1.2; }
+</style>
+</head>
   <body id="signin" class="unauthorized">
     <nav
 class="navbar navbar-expand-lg navbar-light bg-light bodyscrolled"
@@ -3460,7 +3466,7 @@ id="navbars"
 <div class="container">
   <a class="navbar-brand" href="/">
    
-    <span style="display:inline-flex;align-items:center;gap:8px;font-weight:700;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#087825"/><path d="M12 4.5l6.5 3.7v7.6L12 19.5l-6.5-3.7V8.2L12 4.5z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 4.5V12m0 0l6.5-3.8M12 12l-6.5-3.8" stroke="#fff" stroke-width="1.2" opacity=".75"/></svg>GreenCube</span>
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='196' height='46' viewBox='0 0 196 46'%3E%3Crect x='1' y='5' width='36' height='36' rx='9' fill='%23087825'/%3E%3Cpath d='M19 11l11 6.2v12.4L19 35.8 8 29.6V17.2L19 11z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M19 11v12.4m0 0l11-6.2M19 23.4L8 17.2' stroke='%23fff' stroke-width='1.4' opacity='.7' fill='none'/%3E%3Ctext x='48' y='30' font-family='Poppins,Arial,sans-serif' font-size='19' font-weight='700' fill='%2310251a'%3EGreenCube%3C/text%3E%3C/svg%3E" alt="GreenCube" />
   </a>
   <button
     class="navbar-toggler"
@@ -3475,13 +3481,63 @@ id="navbars"
   </button>
   <div class="collapse navbar-collapse" id="navbarSupportedContent">
     <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-     
-<li class="nav-item"><a class="nav-link menu_item" href="#">Home</a></li>
-<li class="nav-item"><a class="nav-link menu_item" href="#">Services</a></li>
-<li class="nav-item"><a class="nav-link menu_item" href="#">Api</a></li>
-<li class="nav-item"><a class="nav-link menu_item" href="#">Blog</a></li>
-<li class="nav-item"><a class="nav-link menu_item" href="#">Register</a></li>
+     <li
+  class="nav-item active menu_item_1"
+  id="menu_item_1"
+>
+  <a class="nav-link menu_item" href="/">
+	<div class="menu_icon">
+	     <i class="fas fa-home"></i>
+	</div>
+	<div class="menu_name">
+		Home
+	</div> 
+  </a>
+</li>
 
+<li
+  class="nav-item  menu_item_2"
+  id="menu_item_2"
+>
+  <a class="nav-link menu_item" href="/services">
+	<div class="menu_icon">
+	     <i class="fas fa-th-list"></i>
+	</div>
+	<div class="menu_name">
+		Services
+	</div> 
+  </a>
+</li>
+
+<li
+  class="nav-item  menu_item_3"
+  id="menu_item_3"
+>
+  <a class="nav-link menu_item" href="/api_docs">
+	<div class="menu_icon">
+	     <i class="fas fa-code"></i>
+	</div>
+	<div class="menu_name">
+		API
+	</div> 
+  </a>
+</li>
+
+<li
+  class="nav-item  menu_item_4"
+  id="menu_item_4"
+>
+  <a class="nav-link menu_item" href="/blog">
+	<div class="menu_icon">
+	     <i class="fas fa-pen-nib"></i>
+	</div>
+	<div class="menu_name">
+		Blog
+	</div> 
+  </a>
+</li>
+
+<li class="nav-item" id="menu_item_signup"><a class="nav-link menu_item btn_signup_nav" href="signup">Register</a></li>
     </ul>
   </div>
 </div>
@@ -4120,7 +4176,7 @@ id="navbars"
             <div class="col-lg-3">
               <div class="footer__manger">
                 <div class="logo" style="color: #fff;">
-                 <span style="display:inline-flex;align-items:center;gap:8px;font-weight:700;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#087825"/><path d="M12 4.5l6.5 3.7v7.6L12 19.5l-6.5-3.7V8.2L12 4.5z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 4.5V12m0 0l6.5-3.8M12 12l-6.5-3.8" stroke="#fff" stroke-width="1.2" opacity=".75"/></svg>GreenCube</span>
+                 <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='196' height='46' viewBox='0 0 196 46'%3E%3Crect x='1' y='5' width='36' height='36' rx='9' fill='%23087825'/%3E%3Cpath d='M19 11l11 6.2v12.4L19 35.8 8 29.6V17.2L19 11z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M19 11v12.4m0 0l11-6.2M19 23.4L8 17.2' stroke='%23fff' stroke-width='1.4' opacity='.7' fill='none'/%3E%3Ctext x='48' y='30' font-family='Poppins,Arial,sans-serif' font-size='19' font-weight='700' fill='%2310251a'%3EGreenCube%3C/text%3E%3C/svg%3E" alt="GreenCube" />
                 </div>
                 <hr class="hr_primary" />
                 <div class="footer_info">

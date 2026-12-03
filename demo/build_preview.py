@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """Build a static preview of signin.rental rendered inside layout.rental.
 
-Replaces the panel's [placeholder] tokens with sample values so the page can
-be viewed in a normal browser (demo only — the real panel does this itself).
+The navbar is embedded BYTE-IDENTICAL from
+protected_area/template.panel.nav.without-login — only its two DB-driven
+placeholders are filled with stand-in data:
+
+  [panel.panel_icon]        -> <img> logo (the layout styles a.navbar-brand img)
+  [panel.main_nav_drop_down]-> menu items generated from the real
+                               protected_area/template.main_nav.wrapper
+                               (+ template.main_nav.menu_item.icon)
 
 Usage:  python3 demo/build_preview.py
 Output: demo/index.html  (served as the demo site root)
 """
-import re
 import pathlib
+import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "demo" / "index.html"
@@ -16,22 +22,58 @@ OUT = ROOT / "demo" / "index.html"
 LAYOUT = (ROOT / "layout.rental").read_text(encoding="utf-8")
 PAGE = (ROOT / "signin.rental").read_text(encoding="utf-8")
 NAV = (ROOT / "protected_area" / "template.panel.nav.without-login").read_text(encoding="utf-8")
+MENU_WRAPPER = (ROOT / "protected_area" / "template.main_nav.wrapper").read_text(encoding="utf-8")
 
-LOGO = (
-    '<span style="display:inline-flex;align-items:center;gap:8px;font-weight:700;">'
-    '<svg width="22" height="22" viewBox="0 0 24 24" fill="none">'
-    '<rect width="24" height="24" rx="6" fill="#087825"/>'
-    '<path d="M12 4.5l6.5 3.7v7.6L12 19.5l-6.5-3.7V8.2L12 4.5z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>'
-    '<path d="M12 4.5V12m0 0l6.5-3.8M12 12l-6.5-3.8" stroke="#fff" stroke-width="1.2" opacity=".75"/></svg>'
-    'GreenCube</span>'
+# ---- stand-in panel logo (rendered exactly like the real <img> brand) ----
+LOGO_SVG = (
+    "<svg xmlns='http://www.w3.org/2000/svg' width='196' height='46' viewBox='0 0 196 46'>"
+    "<rect x='1' y='5' width='36' height='36' rx='9' fill='#087825'/>"
+    "<path d='M19 11l11 6.2v12.4L19 35.8 8 29.6V17.2L19 11z' fill='none' stroke='#fff' stroke-width='2' stroke-linejoin='round'/>"
+    "<path d='M19 11v12.4m0 0l11-6.2M19 23.4L8 17.2' stroke='#fff' stroke-width='1.4' opacity='.7' fill='none'/>"
+    "<text x='48' y='30' font-family='Poppins,Arial,sans-serif' font-size='19' font-weight='700' fill='#10251a'>GreenCube</text>"
+    "</svg>"
 )
+LOGO = "<img src=\"data:image/svg+xml," + LOGO_SVG.replace("#", "%23").replace("<", "%3C").replace(">", "%3E") + "\" alt=\"GreenCube\" />"
 
-MENU = """
-<li class="nav-item"><a class="nav-link menu_item" href="#">Home</a></li>
-<li class="nav-item"><a class="nav-link menu_item" href="#">Services</a></li>
-<li class="nav-item"><a class="nav-link menu_item" href="#">Api</a></li>
-<li class="nav-item"><a class="nav-link menu_item" href="#">Blog</a></li>
-<li class="nav-item"><a class="nav-link menu_item" href="#">Register</a></li>
+# ---- sample menu, generated from the REAL wrapper template ----
+MENU_ITEMS = [
+    # (id, active_class, url, icon_class, name)
+    (1, "active",           "/",          "fas fa-home",       "Home"),
+    (2, "",                 "/services",  "fas fa-th-list",    "Services"),
+    (3, "",                 "/api_docs",  "fas fa-code",       "API"),
+    (4, "",                 "/blog",      "fas fa-pen-nib",    "Blog"),
+]
+
+
+def build_menu() -> str:
+    items = []
+    for item_id, active, url, icon_class, name in MENU_ITEMS:
+        li = MENU_WRAPPER
+        li = li.replace("[menu.menu_item.active_class]", active)
+        li = li.replace("[menu.menu_item.id]", str(item_id))
+        li = li.replace("[menu.menu_item.url]", url)
+        li = li.replace("[menu.menu_item.icon]", '<i class="%s"></i>' % icon_class)
+        li = li.replace("[menu.menu_item.name]", name)
+        li = li.replace("[menu.menu_item.counter]", "")
+        items.append(li)
+    # Register button — the layout ships .btn_signup_nav / .signup_btn_nav styles for it
+    items.append(
+        '<li class="nav-item" id="menu_item_signup">'
+        '<a class="nav-link menu_item btn_signup_nav" href="signup">Register</a></li>'
+    )
+    return "\n".join(items)
+
+
+MENU = build_menu()
+
+# ---- preview-only fix: the public navbar has no layout rule that keeps the
+# wrapper template's .menu_icon / .menu_name divs on one line (that rule only
+# exists for .sidebar_menu). Scoped here so the preview matches reality.
+PREVIEW_CSS = """
+.navbar .menu_item { display: inline-flex; align-items: center; gap: 8px; }
+.navbar .menu_item .menu_icon { display: flex; align-items: center; font-size: 14px; }
+.navbar .menu_item .menu_icon:empty { display: none; }
+.navbar .menu_item .menu_name { line-height: 1.2; }
 """
 
 SAMPLES = {
@@ -76,6 +118,9 @@ html = html.replace("[template.panel.nav.with-login]", "")
 html = html.replace("[template.panel.nav.without-login]", nav)
 html = html.replace("[yield]", page)
 html = fill(html)
+
+# inject the preview-only navbar CSS just before </head>
+html = html.replace("</head>", "<style>" + PREVIEW_CSS + "</style>\n</head>", 1)
 
 OUT.write_text(html, encoding="utf-8")
 print(f"wrote {OUT} ({len(html):,} bytes)")
