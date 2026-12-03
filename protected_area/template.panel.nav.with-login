@@ -141,27 +141,42 @@
       }
     </script>
     <script>
-      /* Default sidebar icons.
-         [menu.menu_item.icon] is empty on most panels, so the menu rail had no
-         glyphs at all. Fill any empty .menu_icon with a sensible Font Awesome
-         icon chosen from the link URL — the panel's own icon always wins. */
+      /* Sidebar icons.
+         The admin panel stores the icon as a Font Awesome class string, e.g.
+         "fas fa-cart-plus". Two things used to break it:
+           1. class strings that point at a Pro-only icon render nothing;
+           2. a Font Awesome <i> has no child nodes, so "empty" checks treated
+              every real icon as missing.
+         So: only fill slots that hold no icon at all, and rescue Pro / renamed
+         classes with an equivalent Free icon. */
       document.addEventListener("DOMContentLoaded", function () {
-        var map = [
+        /* Pro-only or renamed FA5/FA6 names → the Free glyph that exists */
+        var aliases = {
+          "fa-sign-out-alt": "fa-sign-out",
+          "fa-cart-shopping": "fa-shopping-cart",
+          "fa-headset": "fa-headphones",
+          "fa-concierge-bell": "fa-bell",
+          "fa-code": "fa-code",
+          "fa-user-friends": "fa-users",
+          "fa-list-ul": "fa-list"
+        };
+
+        var byUrl = [
           [/new.?order|massorder/i, "fa-cart-plus"],
-          [/\/orders|order-history|dripfeed/i, "fa-list-ul"],
-          [/\/services|pricing/i, "fa-concierge-bell"],
+          [/\/orders|order-history|dripfeed/i, "fa-list"],
+          [/\/services|pricing/i, "fa-bell"],
           [/addfunds|payment|transaction/i, "fa-wallet"],
-          [/tickets?|support/i, "fa-headset"],
+          [/tickets?|support/i, "fa-headphones"],
           [/\/api/i, "fa-code"],
-          [/affiliate|referral/i, "fa-user-friends"],
+          [/affiliate|referral/i, "fa-users"],
           [/statistic|analytic/i, "fa-chart-line"],
           [/subscription/i, "fa-sync-alt"],
-          [/refill|refund/i, "fa-redo-alt"],
+          [/refill|refund/i, "fa-redo"],
           [/child.?panel/i, "fa-sitemap"],
           [/update|news/i, "fa-bullhorn"],
           [/account|settings|profile/i, "fa-user-circle"],
-          [/logout|signout/i, "fa-sign-out-alt"],
-          [/terms|policy/i, "fa-file-contract"],
+          [/logout|signout/i, "fa-sign-out"],
+          [/terms|policy/i, "fa-file-alt"],
           [/blog|faq|help/i, "fa-question-circle"],
           [/^\/?$|dashboard|home/i, "fa-th-large"]
         ];
@@ -173,15 +188,39 @@
           var holder = link.querySelector(".menu_icon");
           if (!holder) continue;
 
-          /* an icon already provided by the panel is never touched */
-          if (holder.querySelector("img, svg") ||
-              holder.querySelector("i:not(:empty)")) continue;
+          /* the panel's icon is kept as-is, even if it is a custom image */
+          if (holder.querySelector("img, svg")) continue;
+
+          var glyph = holder.querySelector("i");
+          var classes = glyph ? (glyph.getAttribute("class") || "") : "";
+
+          /* find the icon-name token, skipping style / size classes */
+          var style = {
+            "fa": 1, "fa-solid": 1, "fa-regular": 1, "fa-light": 1, "fa-thin": 1,
+            "fa-duotone": 1, "fa-brands": 1, "fas": 1, "far": 1, "fal": 1,
+            "fab": 1, "fad": 1, "fat": 1
+          };
+          var tokens = classes.split(/\s+/);
+          var name = null;
+
+          for (var t = 0; t < tokens.length; t++) {
+            if (!tokens[t] || tokens[t].indexOf("fa-") !== 0 || style[tokens[t]]) continue;
+            if (/^fa-(xs|sm|lg|[0-9]x|fw|ul|li|spin|pulse|border|pull-)/.test(tokens[t])) continue;
+            name = tokens[t];
+            break;
+          }
+
+          if (name) {
+            var mapped = aliases[name];
+            if (mapped) glyph.className = classes.replace(name, mapped);
+            continue;
+          }
 
           var href = link.getAttribute("href") || "";
           var icon = "fa-circle";
 
-          for (var m = 0; m < map.length; m++) {
-            if (map[m][0].test(href)) { icon = map[m][1]; break; }
+          for (var m = 0; m < byUrl.length; m++) {
+            if (byUrl[m][0].test(href)) { icon = byUrl[m][1]; break; }
           }
 
           holder.innerHTML = '<i class="fas ' + icon + '"></i>';

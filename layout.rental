@@ -856,10 +856,12 @@ a.balance {
   font-size: 15px;
   color: inherit;
 }
-/* [menu.menu_item.icon] is empty on many panels → the slot collapses and the
-   label hugs the edge. Keep the width and show a small dot instead, whether
-   the panel emits nothing at all or an empty `<i class="">`. */
-.sidebar_menu .menu_item .menu_icon i:empty {
+/* When the panel has no icon at all the slot would collapse and the label
+   would hug the rail edge, so keep the width and draw a small dot.
+   IMPORTANT: a Font Awesome <i> has no children (the glyph comes from
+   ::before), so `:empty` matches it too. Only dot the ones WITHOUT an fa
+   class, otherwise every real icon is hidden. */
+.sidebar_menu .menu_item .menu_icon i:not([class*="fa-"]) {
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -876,9 +878,6 @@ a.balance {
   background: currentColor;
   opacity: .38;
 }
-.sidebar_menu .menu_item .menu_icon i:empty,
-.sidebar_menu .menu_item.active .menu_icon i:empty,
-.sidebar_menu .nav-item.active .menu_item .menu_icon i:empty { opacity: .55; }
 .sidebar_menu .menu_item.active .menu_icon:empty::after,
 .sidebar_menu .nav-item.active .menu_item .menu_icon:empty::after { opacity: .9; }
 .sidebar_menu .menu_item .menu_icon i,
@@ -886,7 +885,12 @@ a.balance {
   font-size: inherit;
   color: inherit;
   line-height: 1;
+  width: auto;
+  min-width: 16px;
+  opacity: 1;
 }
+/* an fa icon must never be mistaken for an empty slot */
+.sidebar_menu .menu_item .menu_icon i[class*="fa-"] { font-size: 15px; }
 .sidebar_menu .menu_item .menu_icon img,
 .sidebar_menu .menu_item .menu_icon svg {
   width: 18px;
