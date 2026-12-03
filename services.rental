@@ -1,278 +1,563 @@
 <div class="main_container" id="main_container">
-     <div class="content_area ">
-          <div class="content">
-               <!-- page and other top info -->
-               <div class="page_top_info" id="page_top_info">
-     
-               </div>
-   <main id="notLogin">
-     
-        
-     <section class="service-section">
-       <div id="top_services">
-         <div class="container-fluid">
-           <div class="row">
-             
-             <div class="col-md-12">
-              
-               <div class="card card_v2">
-                 <div class="mon">
-                  [services.top-content]
-                 </div>
-                 <div class="card-body">
-                   <div class="row">
-                     <div class="col-md-12">
-                       <div class="service_button_filter">
-                         <button
-                           class="btn_ser_filter btn_all"
-                           onclick="filterCatService('All')"
-                         >
-                           All
-                         </button>
-                         <button
-                           class="btn_ser_filter btn_fb"
-                           onclick="btnFltr('facebook')"
-                           data-value="facebook"
-                         >
-                           <span class="icon">
-                             <i class="fab fa-facebook"></i>
-                           </span>
-                         </button>
-                         <button
-                           class="btn_ser_filter btn_tw"
-                           onclick="btnFltr('twitter')"
-                           data-value="twitter"
-                         >
-                           <span class="icon">
-                             <i class="fab fa-twitter"></i>
-                           </span>
-                         </button>
-                         <button
-                           class="btn_ser_filter btn_ig"
-                           onclick="btnFltr('instagram')"
-                           data-value="instagram"
-                         >
-                           <span class="icon">
-                             <i class="fab fa-instagram"></i>
-                           </span>
-                         </button>
-                         <button
-                           class="btn_ser_filter btn_in"
-                           onclick="btnFltr('linkedin')"
-                           data-value="linkedin"
-                         >
-                           <span class="icon">
-                             <i class="fab fa-linkedin"></i>
-                           </span>
-                         </button>
-                         <button
-                           class="btn_ser_filter btn_yt"
-                           onclick="btnFltr('youtube')"
-                           data-value="youtube"
-                         >
-                           <span class="icon">
-                             <i class="fab fa-youtube"></i>
-                           </span>
-                         </button>
-                         <button
-                           class="btn_ser_filter btn_sp"
-                           onclick="btnFltr('spotify')"
-                           data-value="spotify"
-                         >
-                           <span class="icon">
-                             <i class="fab fa-spotify"></i>
-                           </span>
-                         </button>
-                         <button
-                           class="btn_ser_filter btn_tik"
-                           onclick="btnFltr('tiktok')"
-                           data-value="tiktok"
-                         >
-                           <span class="icon">
-                             <i class="fab fa-tiktok"></i>
-                           </span>
-                         </button>
-                         <button
-                           class="btn_ser_filter btn_dis"
-                           onclick="btnFltr('discord')"
-                           data-value="discord"
-                         >
-                           <span class="icon">
-                             <i class="fab fa-discord"></i>
-                           </span>
-                         </button>
-                         <button
-                           class="btn_ser_filter btn_traffic"
-                           onclick="btnFltr('traffic')"
-                           data-value="traffic"
-                         >
-                           <span class="icon">
-                             <i class="fas fa-globe"></i>
-                           </span>
-                         </button>
-                       </div>
-                     </div>
-                   </div>
-                   <div class="row">
-                     <div class="col-md-4">
-                       <div class="row">
-                         <div class="col-md-12">
-                           <div class="drop_dwon_menu" id="cat_filter">
-                             <div class="text_filter">
-                                 <div class="dropdown">
-                                      <a
-                                        class="btn filter-primary w-sm-auto w-100 dropdown-toggle"
-                                        href="#"
-                                        role="button"
-                                        id="dropdownMenuLink"
-                                        data-toggle="dropdown"
-                                        aria-haspopup="true"
-                                        aria-expanded="false"
-                                      >
-                                        <span class="far fa-filter"></span>
-                                        <span
-                                          class="services-filter__active-category"
-                                          data-filter-active-category="true"
-                                        ></span>
-                                      </a>
-                                      <div
-                                        class="dropdown-menu"
-                                        aria-labelledby="dropdownMenuLink"
-                                        id="filter_cat_div"
-                                      >
-                                        <a
-                                          class="dropdown-item"
-                                          href="#"
-                                          data-filter-category-id="All"
-                                          >All</a
-                                        >
-                                      </div>
-                                    </div>
-                             </div>
-                             <div
-                               class="all_btn_cat_wrap"
-                               id="filter_cat_div"
-                             >
-                        
-                            
-                            </div>
-                           </div>
-                         </div>
-   
-                   
-                       </div>
-                     </div>
-                     <div class="col-md-8">
-                       <div class="input-group">
-                         <input
-                           type="text"
-                           class="form-control"
-                           placeholder="Search"
-                           id="searchService"
-                         />
-                         <span class="input-group-btn">
-                           <button
-                             type="button"
-                             class="btn btn-default"
-                             data-filter-serch-btn="true"
-                           >
-                             <i class="fa fa-search" aria-hidden="true"></i>
-                           </button>
-                         </span>
-                       </div>
-                     </div>
-                   </div>
-                 </div>
-               </div>
-             </div>
-           </div>
-         </div>
-       </div>
-       <!-- table part -->
-       <section id="table" class="services_page">
-         <div class="container-fluid">
-           <div class="row">
-             <div class="col-md-12">
-               <div class="responsive-table def_table">
-                 <div class="table-responsive">
-                   <table class="table" id="service-table">
-                     [services.get-services-list]
-                   </table>
-                 </div>
-               </div>
-             </div>
-           </div>
-         </div>
-       </section>
-     </section>
-     <div class="row">
-          <div class="col-md-12">
-            <div class="card card_v2 mb-5">
-              <div class="card-body">
-                  [services.bottom-content]
-              </div>
-            </div>
+  <div class="content_area">
+    <div class="content services_rental_page">
+
+      <!-- ===================================================================
+           SERVICES · page styles
+           Global shell / buttons / tables / forms come from layout.rental.
+           Everything below is scoped to .services_rental_page.
+           ==================================================================== -->
+      <style>
+        /* ---- 1. page head --------------------------------------------------- */
+        .services_rental_page .sr_head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--s-3);
+          margin-bottom: var(--s-4);
+        }
+        .services_rental_page .sr_head_title {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          min-width: 0;
+        }
+        .services_rental_page .sr_head_title .sr_icon {
+          display: grid;
+          place-items: center;
+          flex: 0 0 auto;
+          width: 42px;
+          height: 42px;
+          border-radius: var(--radius-sm);
+          background: var(--brand-gradient-fallback);
+          background: var(--brand-gradient);
+          color: #fff;
+          font-size: 16px;
+        }
+        .services_rental_page .sr_head_title h1 {
+          margin: 0;
+          font-size: var(--fs-xl);
+          font-weight: 700;
+          color: var(--text-strong);
+          line-height: 1.2;
+        }
+        .services_rental_page .sr_head_title p {
+          margin: 2px 0 0;
+          color: var(--text-muted);
+          font-size: var(--fs-sm);
+        }
+        .services_rental_page .sr_count {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-pill);
+          color: var(--text-muted);
+          font-size: var(--fs-xs);
+          font-weight: 600;
+          white-space: nowrap;
+        }
+        .services_rental_page .sr_count b { color: var(--brand-700); font-size: var(--fs-sm); }
+        .nightmode .services_rental_page .sr_head_title h1 { color: var(--text); }
+        .nightmode .services_rental_page .sr_count { background: var(--surface-muted); border-color: var(--border-strong); }
+        .nightmode .services_rental_page .sr_count b { color: var(--brand-100); }
+
+        /* ---- 2. filter panel ------------------------------------------------ */
+        .services_rental_page .sr_panel {
+          margin-bottom: var(--s-4);
+          padding: 16px;
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          box-shadow: var(--shadow-xs);
+        }
+        .services_rental_page .sr_networks {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin-bottom: var(--s-4);
+          padding-bottom: 16px;
+          border-bottom: 1px solid var(--border);
+        }
+        .services_rental_page .sr_networks .btn_ser_filter {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-width: 42px;
+          height: 38px;
+          padding: 0 14px;
+          background: var(--surface-muted);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-sm);
+          color: var(--text-muted);
+          font-size: var(--fs-sm);
+          font-weight: 600;
+          line-height: 1;
+          cursor: pointer;
+          transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease),
+                      border-color var(--t-fast) var(--ease);
+        }
+        .services_rental_page .sr_networks .btn_ser_filter i { font-size: 15px; }
+        .services_rental_page .sr_networks .btn_ser_filter:hover {
+          background: var(--brand-50);
+          border-color: var(--brand-300);
+          color: var(--brand-800);
+        }
+        .services_rental_page .sr_networks .btn_ser_filter.is_active {
+          background: var(--brand-gradient-fallback);
+          background: var(--brand-gradient);
+          border-color: transparent;
+          color: #fff;
+        }
+        .services_rental_page .sr_networks .btn_ser_filter.btn_all { padding: 0 18px; }
+        .nightmode .services_rental_page .sr_networks .btn_ser_filter {
+          background: var(--surface-inset);
+          border-color: var(--border-strong);
+          color: var(--text);
+        }
+        .nightmode .services_rental_page .sr_networks .btn_ser_filter:hover { color: var(--brand-100); background: var(--surface-night-4); }
+
+        /* search + category dropdown */
+        .services_rental_page .sr_tools {
+          display: grid;
+          grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+          gap: var(--s-3);
+          align-items: start;
+        }
+        .services_rental_page .sr_tools .dropdown { position: relative; }
+        .services_rental_page .sr_tools .filter-primary {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          width: 100%;
+          height: 44px;
+          padding: 0 14px;
+          background: var(--surface-sunken);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-sm);
+          color: var(--text);
+          font-size: var(--fs-sm);
+          font-weight: 600;
+          text-align: left;
+        }
+        .services_rental_page .sr_tools .filter-primary:hover { border-color: var(--brand-300); }
+        .services_rental_page .sr_tools .filter-primary .services-filter__active-category {
+          flex: 1 1 auto;
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .services_rental_page .sr_tools #filter_cat_div {
+          position: absolute;
+          top: calc(100% + 6px);
+          left: 0;
+          right: 0;
+          max-height: 280px;
+          overflow-y: auto;
+          margin: 0;
+          padding: 6px;
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-sm);
+          box-shadow: var(--shadow-lg);
+          z-index: 1040;
+        }
+        .services_rental_page .sr_tools #filter_cat_div .dropdown-item {
+          display: block;
+          padding: 8px 10px;
+          border-radius: var(--radius-xs);
+          color: var(--text);
+          font-size: var(--fs-sm);
+          text-decoration: none;
+        }
+        .services_rental_page .sr_tools #filter_cat_div .dropdown-item:hover {
+          background: var(--surface-muted);
+          color: var(--brand-800);
+        }
+        .services_rental_page .sr_tools .input-group { height: 44px; }
+        .services_rental_page .sr_tools .input-group .form-control { height: 44px; }
+        .services_rental_page .sr_tools .input-group-btn > .btn {
+          height: 44px;
+          padding: 0 18px;
+          background: var(--brand-700);
+          color: #fff;
+        }
+        .nightmode .services_rental_page .sr_tools .filter-primary,
+        .nightmode .services_rental_page .sr_tools #filter_cat_div .dropdown-item { background: var(--surface-inset); border-color: var(--border-strong); color: var(--text); }
+        .nightmode .services_rental_page .sr_tools #filter_cat_div { background: var(--surface-muted); }
+
+        /* ---- 3. table card -------------------------------------------------- */
+        .services_rental_page .sr_table_card {
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          box-shadow: var(--shadow-xs);
+          overflow: hidden;
+        }
+        .services_rental_page #service-table {
+          margin: 0;
+          border-collapse: separate;
+          border-spacing: 0;
+        }
+        .services_rental_page #service-table > thead > tr > th {
+          padding: 12px 14px;
+          background: var(--surface-sunken);
+          border-bottom: 1px solid var(--border);
+          color: var(--text-muted);
+          font-size: var(--fs-xs);
+          font-weight: 700;
+          letter-spacing: .05em;
+          text-transform: uppercase;
+          white-space: nowrap;
+        }
+        .services_rental_page #service-table > tbody > tr > td {
+          padding: 12px 14px;
+          border-bottom: 1px solid var(--border);
+          color: var(--text);
+          font-size: var(--fs-sm);
+          vertical-align: middle;
+        }
+        .services_rental_page #service-table > tbody > tr:last-child > td { border-bottom: 0; }
+        .services_rental_page #service-table > tbody > tr:hover > td { background: var(--surface-sunken); }
+        /* service id is a copy button */
+        .services_rental_page #service-table td:first-child a {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 3px 9px;
+          background: var(--brand-50);
+          border-radius: var(--radius-pill);
+          color: var(--brand-800);
+          font-size: var(--fs-xs);
+          font-weight: 700;
+          cursor: pointer;
+        }
+        .services_rental_page #service-table td:first-child a i { font-size: 10px; opacity: .7; }
+        .services_rental_page #service-table .services-price_column {
+          color: var(--brand-700);
+          font-weight: 700;
+          white-space: nowrap;
+        }
+        .services_rental_page #service-table .service-description .btn {
+          padding: 6px 12px;
+          font-size: var(--fs-xs);
+          white-space: nowrap;
+        }
+        /* category header rows injected by the panel */
+        .services_rental_page #service-table .service_cat_header td,
+        .services_rental_page #service-table .catetitle td {
+          background: var(--brand-50) !important;
+          color: var(--brand-900) !important;
+          font-size: var(--fs-xs);
+          font-weight: 700;
+          letter-spacing: .05em;
+          text-transform: uppercase;
+          padding: 10px 14px;
+        }
+        .nightmode .services_rental_page #service-table .service_cat_header td,
+        .nightmode .services_rental_page #service-table .catetitle td {
+          background: var(--surface-night-4) !important;
+          color: var(--brand-100) !important;
+        }
+        .nightmode .services_rental_page .sr_table_card { background: var(--surface-muted); border-color: var(--border-strong); }
+        .nightmode .services_rental_page #service-table > thead > tr > th { background: var(--surface-night-4); border-color: var(--border-strong); }
+        .nightmode .services_rental_page #service-table > tbody > tr > td { border-color: var(--border-strong); color: var(--text); }
+        .nightmode .services_rental_page #service-table > tbody > tr:hover > td { background: var(--surface-inset); }
+        .nightmode .services_rental_page #service-table td:first-child a { background: var(--surface-inset); color: var(--brand-100); }
+        .nightmode .services_rental_page #service-table .services-price_column { color: var(--brand-100); }
+
+        /* ---- 4. empty state ------------------------------------------------- */
+        .services_rental_page .sr_empty {
+          display: none;
+          padding: 36px 20px;
+          text-align: center;
+          color: var(--text-muted);
+        }
+        .services_rental_page .sr_empty.is_visible { display: block; }
+        .services_rental_page .sr_empty i { font-size: 26px; color: var(--brand-400); margin-bottom: 8px; display: block; }
+        .services_rental_page .sr_empty p { margin: 0; font-size: var(--fs-sm); }
+
+        /* ---- 5. responsive -------------------------------------------------- */
+        @media (max-width: 992px) {
+          .services_rental_page .sr_tools { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 768px) {
+          .services_rental_page .sr_panel { padding: 12px; }
+          .services_rental_page .sr_networks { gap: 6px; }
+          .services_rental_page .sr_networks .btn_ser_filter { min-width: 38px; height: 36px; padding: 0 11px; }
+          .services_rental_page .sr_head_title h1 { font-size: var(--fs-lg); }
+        }
+        @media (max-width: 576px) {
+          .services_rental_page .sr_networks {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding-bottom: 10px;
+          }
+          .services_rental_page .sr_networks .btn_ser_filter { flex: 0 0 auto; }
+          .services_rental_page .sr_head { flex-direction: column; align-items: flex-start; }
+        }
+      </style>
+
+      <!-- ================================================================== -->
+      <!--  1. PAGE HEAD                                                      -->
+      <!-- ================================================================== -->
+      <div class="sr_head">
+        <div class="sr_head_title">
+          <div class="sr_icon"><i class="fas fa-layer-group"></i></div>
+          <div>
+            <h1>Services</h1>
+            <p>Pick a service, check the description, then place your order.</p>
           </div>
         </div>
-        
-   </main>
-   </div>
-   </div>
-   </div>
-   <script>
-     function btnFltr(item) {
-      
-       document.getElementById("searchService").value =
-         item;
-   
-         let trItem=$(".service-row");
-       
-         document.getElementById("searchService").value = item;
-         for(let i=0;i<trItem.length;i++){
-           let valuesText=trItem[i].getAttribute("data-category");
-       
-           if(valuesText.toLowerCase().includes(item.toLowerCase())  || item === 'all'){
-             trItem[i].style.display = '';
-           } else {
-               trItem[i].style.display = 'none';
-           }
-         }
-     }
-   
-   
-   </script>
-   <script>
-               
+        <span class="sr_count"><i class="fas fa-database"></i> <b id="srServiceCount">0</b> services</span>
+      </div>
+
+      <!-- panel's own top content (banners, notices) sits unchanged here -->
+      <div class="mon">[services.top-content]</div>
+
+      <!-- ================================================================== -->
+      <!--  2. FILTER PANEL                                                   -->
+      <!--     onclick values and data attributes stay exactly as before       -->
+      <!-- ================================================================== -->
+      <div class="sr_panel">
+        <div class="sr_networks" id="serviceNetworkFilter">
+          <button class="btn_ser_filter btn_all is_active" onclick="filterCatService('All')">All</button>
+          <button class="btn_ser_filter btn_fb" onclick="btnFltr('facebook')" data-value="facebook" title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </button>
+          <button class="btn_ser_filter btn_tw" onclick="btnFltr('twitter')" data-value="twitter" title="Twitter">
+            <i class="fab fa-twitter"></i>
+          </button>
+          <button class="btn_ser_filter btn_ig" onclick="btnFltr('instagram')" data-value="instagram" title="Instagram">
+            <i class="fab fa-instagram"></i>
+          </button>
+          <button class="btn_ser_filter btn_in" onclick="btnFltr('linkedin')" data-value="linkedin" title="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </button>
+          <button class="btn_ser_filter btn_yt" onclick="btnFltr('youtube')" data-value="youtube" title="YouTube">
+            <i class="fab fa-youtube"></i>
+          </button>
+          <button class="btn_ser_filter btn_sp" onclick="btnFltr('spotify')" data-value="spotify" title="Spotify">
+            <i class="fab fa-spotify"></i>
+          </button>
+          <button class="btn_ser_filter btn_tik" onclick="btnFltr('tiktok')" data-value="tiktok" title="TikTok">
+            <i class="fab fa-tiktok"></i>
+          </button>
+          <button class="btn_ser_filter btn_dis" onclick="btnFltr('discord')" data-value="discord" title="Discord">
+            <i class="fab fa-discord"></i>
+          </button>
+          <button class="btn_ser_filter btn_traffic" onclick="btnFltr('traffic')" data-value="traffic" title="Website traffic">
+            <i class="fas fa-globe"></i>
+          </button>
+        </div>
+
+        <div class="sr_tools">
+          <!-- category dropdown (panel fills #filter_cat_div) -->
+          <div class="drop_dwon_menu" id="cat_filter">
+            <div class="text_filter">
+              <div class="dropdown">
+                <a class="btn filter-primary dropdown-toggle" href="#" role="button" id="dropdownMenuLink"
+                  data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                  <i class="fas fa-filter"></i>
+                  <span class="services-filter__active-category" data-filter-active-category="true">All categories</span>
+                </a>
+                <div class="dropdown-menu" aria-labelledby="dropdownMenuLink" id="filter_cat_div">
+                  <a class="dropdown-item" href="#" data-filter-category-id="All">All</a>
+                </div>
+              </div>
+            </div>
+            <!-- kept for the panel/JS that may target it -->
+            <div class="all_btn_cat_wrap" id="filter_cat_div_wrap"></div>
+          </div>
+
+          <!-- search -->
+          <div class="input-group">
+            <input type="text" class="form-control" placeholder="Search service or ID…" id="searchService" />
+            <span class="input-group-btn">
+              <button type="button" class="btn btn-default" data-filter-serch-btn="true" aria-label="Search">
+                <i class="fas fa-search"></i>
+              </button>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================== -->
+      <!--  3. SERVICE TABLE                                                  -->
+      <!--     the panel list renders its own thead + tbody here             -->
+      <!-- ================================================================== -->
+      <section id="table" class="services_page">
+        <div class="sr_table_card">
+          <div class="responsive-table def_table">
+            <div class="table-responsive">
+              <table class="table" id="service-table">
+                [services.get-services-list]
+              </table>
+            </div>
+          </div>
+          <div class="sr_empty" id="srEmpty">
+            <i class="fas fa-search-minus"></i>
+            <p>No service matches this filter. Try another network or clear the search.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- panel content -->
+      <div class="card card_v2 mt-4">
+        <div class="card-body">
+          [services.bottom-content]
+        </div>
+      </div>
+
+      <!-- ================================================================== -->
+      <!--  SCRIPTS                                                           -->
+      <!-- ================================================================== -->
+      <script>
+        /* network filter: also keeps the "All" chip and the active state in
+           sync, and fills the category dropdown from the table rows. */
+        function srSetActiveNetwork(value) {
+          var buttons = document.querySelectorAll("#serviceNetworkFilter .btn_ser_filter");
+          var target = String(value || "all").toLowerCase();
+
+          for (var i = 0; i < buttons.length; i++) {
+            var val = (buttons[i].getAttribute("data-value") || "all").toLowerCase();
+            buttons[i].classList.toggle("is_active", val === target);
+          }
+        }
+
+        function btnFltr(item) {
+          var search = document.getElementById("searchService");
+          if (search) { search.value = item; }
+
+          var rows = document.querySelectorAll("#service-table .service-row");
+          var shown = 0;
+
+          for (var i = 0; i < rows.length; i++) {
+            var cat = rows[i].getAttribute("data-category") || "";
+            var match = item.toLowerCase() === "all" || cat.toLowerCase().indexOf(item.toLowerCase()) > -1;
+
+            rows[i].style.display = match ? "" : "none";
+            if (match) { shown++; }
+          }
+
+          /* category headers follow their rows */
+          var heads = document.querySelectorAll("#service-table .service_cat_header");
+          for (var h = 0; h < heads.length; h++) {
+            var hCat = heads[h].getAttribute("data-category") || "";
+            var showHead = item.toLowerCase() === "all" || hCat.toLowerCase().indexOf(item.toLowerCase()) > -1;
+            var headRow = srRowOf(heads[h]);
+            if (headRow) { headRow.style.display = showHead ? "" : "none"; }
+          }
+
+          srSetActiveNetwork(item);
+          srToggleEmpty(shown === 0);
+        }
+
+        /* the injected category header is a <tr> in most panels, but some
+           emit it as a <td>; always resolve to its row */
+        function srRowOf(el) {
+          if (!el) return null;
+          if (el.tagName === "TR") return el;
+          return el.closest ? el.closest("tr") : null;
+        }
+
+        function srToggleEmpty(isEmpty) {
+          var box = document.getElementById("srEmpty");
+          if (box) { box.classList.toggle("is_visible", isEmpty); }
+        }
+
         function filterCatService(category) {
-             //alert(category);
-             
-             if( category != 'All' ){
-                  $('.service_cat_header').parent().parent().css("display", "none");
-                  $('.service_cat_header[data-category="' + category + '"]').parent().parent().show();
-                  $('.service-row').css("display", "none");
-                  $('.service-row[data-category="' + category + '"]').show();
-             }else{
-                  $('.service_cat_header').parent().parent().show();
-                  $('.service-row').show();
-             }
-             
+          var rows = document.querySelectorAll("#service-table .service-row");
+          var heads = document.querySelectorAll("#service-table .service_cat_header");
+          var shown = 0;
+
+          if (category !== "All") {
+            for (var h = 0; h < heads.length; h++) {
+              var headRow = srRowOf(heads[h]);
+              if (!headRow) continue;
+              var cat = heads[h].getAttribute("data-category") || "";
+              headRow.style.display = cat === category ? "" : "none";
+            }
+
+            for (var i = 0; i < rows.length; i++) {
+              var match = (rows[i].getAttribute("data-category") || "") === category;
+              rows[i].style.display = match ? "" : "none";
+              if (match) { shown++; }
+            }
+          } else {
+            for (var a = 0; a < heads.length; a++) {
+              var w = srRowOf(heads[a]);
+              if (w) { w.style.display = ""; }
+            }
+            for (var b = 0; b < rows.length; b++) {
+              rows[b].style.display = "";
+              shown++;
+            }
+          }
+
+          var label = document.querySelector(".services-filter__active-category");
+          if (label) { label.textContent = category === "All" ? "All categories" : category; }
+
+          srToggleEmpty(shown === 0);
         }
-        
-        function category_disable(category){
-             //$('.service_cat_header').css("display", "none");
-             //$('.service_cat_header:not([data-category="' + category + '"])').hide();
-             $('.service_cat_header[data-category="' + category + '"]').parent().parent().show();
+
+        function category_disable(category) {
+          var heads = document.querySelectorAll('#service-table .service_cat_header[data-category="' + category + '"]');
+          for (var i = 0; i < heads.length; i++) {
+            var headRow = srRowOf(heads[i]);
+            if (headRow) { headRow.style.display = ""; }
+          }
         }
-        
-        cat_ar = document.querySelectorAll(".service_cat_header");
-        cat_html = '<a class="dropdown-item" onclick="filterCatService(\'All\')" href="#" data-filter-category-id="All">All</a>';
-        if( cat_ar.length > 0 ){
-             for( a = 0 ; a < cat_ar.length; a++  ){
-                  var cat = cat_ar[a].getAttribute('data-category');
-                  //console.log(raw_o);
-                  cat_html =   cat_html+'<a onclick="filterCatService(\''+cat+'\')" class="dropdown-item" href="#" data-filter-category-id=\''+cat+'\'>'+cat+'</a>';
-             }
+
+        /* ---- service counter + category list (runs once the panel rendered
+                the table) -------------------------------------------------- */
+        function srBuild() {
+          var rows = document.querySelectorAll("#service-table .service-row");
+          var counter = document.getElementById("srServiceCount");
+          if (counter) { counter.textContent = rows.length; }
+
+          var catDiv = document.getElementById("filter_cat_div");
+          if (!catDiv) return;
+
+          var seen = {};
+          var html = '<a class="dropdown-item" onclick="filterCatService(\'All\')" href="#" data-filter-category-id="All">All categories</a>';
+
+          var heads = document.querySelectorAll("#service-table .service_cat_header");
+
+          for (var i = 0; i < heads.length; i++) {
+            var cat = heads[i].getAttribute("data-category");
+            if (!cat || seen[cat]) continue;
+            seen[cat] = true;
+            html += '<a class="dropdown-item" onclick="filterCatService(\'' +
+              String(cat).replace(/'/g, "\\'") + '\')" href="#" data-filter-category-id="' +
+              String(cat).replace(/"/g, "&quot;") + '">' + cat + "</a>";
+          }
+
+          catDiv.innerHTML = html;
+
+          /* clicking a dropdown item must not leave the menu open on mobile */
+          catDiv.addEventListener("click", function (e) {
+            var item = e.target.closest(".dropdown-item");
+            if (!item) return;
+            var dropdown = item.closest(".dropdown");
+            if (dropdown) { dropdown.classList.remove("show"); }
+            var menu = dropdown ? dropdown.querySelector(".dropdown-menu") : null;
+            if (menu) { menu.classList.remove("show"); menu.style.display = ""; }
+          });
         }
-                  
-        document.getElementById('filter_cat_div').innerHTML = cat_html;
-        </script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+          srBuild();
+          if (document.querySelector("#serviceNetworkFilter .btn_all")) {
+            srSetActiveNetwork("all");
+          }
+        });
+      </script>
+
+    </div>
+  </div>
+</div>
