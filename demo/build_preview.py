@@ -56,11 +56,8 @@ def build_menu() -> str:
         li = li.replace("[menu.menu_item.name]", name)
         li = li.replace("[menu.menu_item.counter]", "")
         items.append(li)
-    # Register button — the layout ships .btn_signup_nav / .signup_btn_nav styles for it
-    items.append(
-        '<li class="nav-item" id="menu_item_signup">'
-        '<a class="nav-link menu_item btn_signup_nav" href="signup">Register</a></li>'
-    )
+    # NOTE: the Register CTA now lives in the nav template itself
+    # (.btn_signup_nav.nvx-register), so no sample menu item for it here.
     return "\n".join(items)
 
 

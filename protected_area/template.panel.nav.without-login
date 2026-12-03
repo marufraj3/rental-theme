@@ -1,10 +1,95 @@
+<!-- ============================================================
+     Public navbar (without login) · GreenCube-style redesign
+     ------------------------------------------------------------
+     Preserved for the panel engine (do not remove):
+       · id="navbars"                  → layout hook
+       · navbar / bodyscrolled classes → layout scroll styling
+       · bootstrap collapse machinery  → #navbarSupportedContent
+       · [panel.panel_icon]            → logo from panel settings
+       · [panel.main_nav_drop_down]    → menu items generated from
+                                         protected_area/template.main_nav.wrapper
+     New design: pill menu items (icon + name inline), gradient
+     hairline under the bar, Register CTA on the right, white
+     toggler icon, night-mode support.
+     All page CSS is scoped under .nvx — nothing leaks out.
+     ============================================================ -->
+<style>
+  /* ---- base ---- */
+  .nvx { position: relative; }
+
+  /* gradient hairline under the bar */
+  .nvx::after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
+    background: var(--brand-gradient-fallback, linear-gradient(90deg, #006528, #238e22, #7ed31e));
+    opacity: .5;
+    pointer-events: none;
+  }
+
+  /* ---- brand ---- */
+  .nvx .navbar-brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding-top: 0; padding-bottom: 0;
+  }
+
+  /* ---- toggler: white hamburger on the theme's green button ---- */
+  .nvx .navbar-toggler { border: 0; }
+  .nvx .navbar-toggler:focus { outline: 0; box-shadow: var(--ring, 0 0 0 .22rem rgba(64, 166, 30, .18)); }
+  .nvx .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba(255,255,255,0.95)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+  }
+
+  /* ---- menu items: icon + name inline, pill hover/active ---- */
+  .nvx .navbar-nav .nav-link,
+  .nvx .menu_item { border-radius: var(--radius-pill, 999px); }
+  .nvx .menu_item { display: inline-flex; align-items: center; gap: 8px; }
+  .nvx .menu_icon { display: flex; align-items: center; font-size: 14px; }
+  .nvx .menu_icon:empty { display: none; }
+  .nvx .menu_name { line-height: 1.2; }
+
+  /* ---- desktop: push menu + CTA to the right
+         (bootstrap 4.5 has no .ms-auto utility, so do it here) ---- */
+  @media (min-width: 992px) {
+    .nvx .nvx-menu { margin-left: auto; }
+  }
+
+  /* ---- Register CTA ---- */
+  .nvx .nvx-register {
+    margin-left: 12px;
+    display: inline-flex; align-items: center;
+    text-decoration: none;
+  }
+
+  /* ---- mobile: floating dropdown surface ---- */
+  @media (max-width: 991.98px) {
+    .nvx .navbar-collapse {
+      background: var(--surface, #ffffff);
+      border: 1px solid var(--border, #d8e8db);
+      border-radius: var(--radius, 12px);
+      box-shadow: var(--shadow, 0 10px 26px rgba(0, 101, 40, .10));
+      padding: var(--s-3, 12px);
+      margin-top: var(--s-2, 8px);
+    }
+    .nvx .navbar-collapse .nav-item,
+    .nvx .navbar-collapse .menu_item { width: 100%; }
+    .nvx .nvx-register {
+      margin: var(--s-3, 12px) 0 0;
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  /* ---- night mode ---- */
+  .nightmode .nvx::after { opacity: .38; }
+</style>
+
 <nav
-class="navbar navbar-expand-lg navbar-light bg-light bodyscrolled"
+class="navbar navbar-expand-lg navbar-light bg-light bodyscrolled nvx"
 id="navbars"
 >
 <div class="container">
   <a class="navbar-brand" href="/">
-   
+
     [panel.panel_icon]
   </a>
   <button
@@ -19,9 +104,10 @@ id="navbars"
     <span class="navbar-toggler-icon"></span>
   </button>
   <div class="collapse navbar-collapse" id="navbarSupportedContent">
-    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 nvx-menu">
      [panel.main_nav_drop_down]
     </ul>
+    <a href="signup" class="btn_signup_nav nvx-register">Register</a>
   </div>
 </div>
 </nav>
