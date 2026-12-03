@@ -1,73 +1,74 @@
-<nav class="navbar navbar-expand-lg rp_navbar" id="navbars">
-  <div class="container rp_navbar_inner">
-    <a class="navbar-brand rp_brand" href="/">
+<nav class="fc_nav" id="fcNav">
+  <div class="fc_nav_inner">
+    <a class="fc_brand" href="/">
       [panel.panel_icon]
-      <span class="rp_brand_name">[panel.name]</span>
+      <span class="fc_brand_name">[panel.name]</span>
     </a>
 
-    <div class="rp_nav_actions">
-      <a href="/signin" class="btn rp_nav_signin">Sign in</a>
-      <a href="/signup" class="btn rp_nav_signup">Sign up</a>
+    <ul class="fc_nav_links" id="fcNavMenu">
+      [panel.main_nav_drop_down]
+    </ul>
 
-      <button
-        class="rp_nav_toggle"
-        type="button"
-        aria-controls="navbarSupportedContent"
-        aria-expanded="false"
-        aria-label="Open menu"
-        onclick="rpNavToggle(this)"
-      >
+    <div class="fc_nav_actions">
+      <a href="/signin" class="fc_btn fc_btn_ghost">Sign in</a>
+      <a href="/signup" class="fc_btn fc_btn_fill">Sign up</a>
+
+      <button class="fc_burger" type="button" aria-label="Open menu" aria-expanded="false"
+        aria-controls="fcNavMenu" onclick="fcNavToggle(this)">
         <span></span><span></span><span></span>
       </button>
     </div>
+  </div>
 
-    <div class="rp_nav_sheet" id="navbarSupportedContent">
-      <div class="rp_nav_sheet_head">
-        <a class="rp_brand" href="/">
-          [panel.panel_icon]
-          <span class="rp_brand_name">[panel.name]</span>
-        </a>
-        <button type="button" class="rp_nav_close" aria-label="Close menu" onclick="rpNavClose()">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-
-      <ul class="navbar-nav rp_nav_menu" id="rpNavMenu">
-        [panel.main_nav_drop_down]
-      </ul>
-
-      <div class="rp_nav_sheet_foot">
-        <a href="/signin" class="btn rp_nav_signin w-100">Sign in</a>
-        <a href="/signup" class="btn rp_nav_signup w-100">Create account</a>
-      </div>
+  <div class="fc_nav_sheet" id="fcNavSheet">
+    <div class="fc_nav_sheet_top">
+      <span class="fc_nav_sheet_label">Menu</span>
+      <button class="fc_nav_sheet_close" type="button" aria-label="Close menu" onclick="fcNavClose()">
+        <span></span><span></span>
+      </button>
+    </div>
+    <ul class="fc_nav_sheet_list" id="fcNavSheetList">
+      [panel.main_nav_drop_down]
+    </ul>
+    <div class="fc_nav_sheet_foot">
+      <a href="/signin" class="fc_btn fc_btn_ghost">Sign in</a>
+      <a href="/signup" class="fc_btn fc_btn_fill">Create account</a>
     </div>
   </div>
 </nav>
 
 <script>
-  /* public navbar: slide-down sheet on small screens */
-  function rpNavToggle(btn) {
-    var nav = document.getElementById("navbars");
+  /* Public navbar: on phones the links slide down as a sheet.
+     Two lists exist so the desktop row and the sheet never fight over the
+     same placeholder — the panel prints [panel.main_nav_drop_down] twice. */
+  function fcNavToggle(btn) {
+    var nav = document.getElementById("fcNav");
     if (!nav) return;
     var open = nav.classList.toggle("is_open");
-    if (btn) { btn.setAttribute("aria-expanded", open ? "true" : "false"); }
-    document.body.classList.toggle("rp_nav_locked", open);
+    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+    document.body.classList.toggle("fc_nav_locked", open);
   }
-
-  function rpNavClose() {
-    var nav = document.getElementById("navbars");
+  function fcNavClose() {
+    var nav = document.getElementById("fcNav");
     if (!nav) return;
     nav.classList.remove("is_open");
-    document.body.classList.remove("rp_nav_locked");
+    var btn = nav.querySelector(".fc_burger");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("fc_nav_locked");
   }
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { rpNavClose(); }
-  });
-
-  /* close after tapping a menu link (the sheet stays open otherwise) */
-  document.addEventListener("click", function (e) {
-    var link = e.target.closest && e.target.closest("#rpNavMenu a");
-    if (link) { rpNavClose(); }
-  });
+  (function () {
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") fcNavClose();
+    });
+    var sheet = document.getElementById("fcNavSheet");
+    if (sheet) {
+      sheet.addEventListener("click", function (e) {
+        var a = e.target.closest("a");
+        if (a) fcNavClose();
+      });
+    }
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 991) fcNavClose();
+    });
+  })();
 </script>

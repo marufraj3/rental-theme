@@ -1,261 +1,356 @@
-<section class="si_page">
+<section class="fc_page">
 
-  <!-- ===================================================================
-       SIGN IN / LANDING · page styles
-       Global shell, navbar and footer come from layout.rental.
-       Everything here is scoped to .si_page.
-       ==================================================================== -->
+  <!-- ======================================================================
+       SIGN IN / PUBLIC LANDING
+       Shell, navbar and footer live in layout.rental. Every rule below is
+       scoped to .fc_page; colours come from the :root tokens so night mode
+       and any future palette change follow automatically.
+       Sections: hero + auth · see it in action · how it works · basics ·
+       services (tabs) · platforms · why us · resellers · testimonials ·
+       faq · payments · cta
+       ====================================================================== -->
   <style>
-    /* ---- 1. hero + auth card -------------------------------------------- */
-    .si_page .si_hero {
-      position: relative;
-      padding: clamp(28px, 4vw, 56px) 0 clamp(20px, 3vw, 40px);
-      background:
-        radial-gradient(900px 520px at 8% -20%, rgba(126, 211, 30, .18), transparent 62%),
-        radial-gradient(760px 460px at 100% 0%, rgba(8, 120, 37, .10), transparent 58%),
-        var(--surface-sunken);
+    /* ---------- 1. page frame ------------------------------------------- */
+    .fc_page {
+      --fc-max: 1180px;
+      --fc-line: var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: var(--fs-base);
+      line-height: 1.65;
     }
-    .si_page .si_hero_inner {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-      gap: clamp(20px, 3vw, 44px);
-      align-items: start;
+    .fc_page .container {
+      width: 100%;
+      max-width: var(--fc-max);
+      margin-inline: auto;
+      padding-inline: 20px;
     }
-    .si_page .si_eyebrow {
+    .fc_page h1, .fc_page h2, .fc_page h3, .fc_page h4 {
+      margin: 0;
+      color: var(--text);
+      font-weight: 600;
+      letter-spacing: -.015em;
+      line-height: 1.18;
+    }
+    .fc_page p { margin: 0; }
+    .fc_page a { text-decoration: none; }
+    .fc_page ul { margin: 0; padding: 0; list-style: none; }
+    .fc_page img { max-width: 100%; }
+
+    /* small caps section label, e.g. "01 / See it in action" */
+    .fc_page .fc_kicker {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       margin-bottom: 14px;
-      padding: 6px 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      color: var(--text-muted);
-      font-size: var(--fs-xs);
-      font-weight: 600;
-    }
-    .si_page .si_eyebrow .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--brand-500);
-      box-shadow: 0 0 0 4px rgba(35, 142, 34, .14);
-    }
-    .si_page .si_hero h1 {
-      margin: 0 0 14px;
-      font-size: clamp(30px, 4vw, var(--fs-3xl));
+      color: var(--brand-700);
+      font-size: 11px;
       font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -.025em;
-      color: var(--text-strong);
+      letter-spacing: .16em;
+      text-transform: uppercase;
     }
-    .si_page .si_hero h1 .grad {
-      display: block;
+    .fc_page .fc_kicker::before {
+      content: "";
+      width: 18px;
+      height: 1.5px;
+      background: var(--brand-400);
+      border-radius: 2px;
+    }
+    .fc_page .fc_grad {
       background: var(--brand-gradient-fallback);
       background: var(--brand-gradient);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
+      color: transparent;
     }
-    .si_page .si_lead {
-      margin: 0 0 18px;
-      max-width: 56ch;
+
+    /* ---------- 2. hero -------------------------------------------------- */
+    .fc_page .fc_hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(34px, 5vw, 72px) 0 clamp(40px, 6vw, 84px);
+      background:
+        radial-gradient(760px 420px at 6% -10%, rgba(126, 211, 30, .16), transparent 62%),
+        radial-gradient(680px 380px at 102% 4%, rgba(8, 120, 37, .10), transparent 58%),
+        var(--surface-sunken);
+    }
+    .fc_page .fc_hero_grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+      gap: clamp(28px, 4vw, 60px);
+      align-items: start;
+    }
+    .fc_page .fc_hero_copy { padding-top: 6px; }
+
+    .fc_page .fc_eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 7px 14px 7px 8px;
+      background: rgba(255, 255, 255, .82);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      color: var(--text-muted);
+      font-size: var(--fs-xs);
+      font-weight: 500;
+      box-shadow: var(--shadow-xs);
+    }
+    .fc_page .fc_eyebrow .fc_dot {
+      width: 18px;
+      height: 18px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--brand-50);
+      color: var(--brand-700);
+      font-size: 9px;
+    }
+
+    .fc_page .fc_hero h1 {
+      margin-bottom: 16px;
+      font-size: clamp(30px, 4.4vw, 50px);
+      font-weight: 600;
+      letter-spacing: -.03em;
+      line-height: 1.08;
+    }
+    .fc_page .fc_lead {
+      max-width: 560px;
       color: var(--text-muted);
       font-size: var(--fs-md);
-      line-height: 1.65;
+      line-height: 1.72;
     }
-    .si_page .si_points {
-      display: grid;
-      gap: 10px;
-      margin: 0 0 22px;
-      padding: 0;
-      list-style: none;
-    }
-    .si_page .si_points li {
+
+    .fc_page .fc_checks { display: grid; gap: 11px; margin-top: 26px; }
+    .fc_page .fc_checks li {
       display: flex;
       align-items: flex-start;
       gap: 10px;
       color: var(--text);
-      font-size: var(--fs-sm);
-      line-height: 1.5;
+      font-size: var(--fs-base);
     }
-    .si_page .si_points i {
+    .fc_page .fc_checks .fc_tick {
+      flex: 0 0 20px;
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
       display: grid;
       place-items: center;
-      flex: 0 0 auto;
-      width: 22px;
-      height: 22px;
-      margin-top: 1px;
-      border-radius: 7px;
+      border-radius: 50%;
       background: var(--brand-50);
+      border: 1px solid rgba(8, 120, 37, .16);
       color: var(--brand-700);
-      font-size: 10px;
+      font-size: 9px;
     }
-    .si_page .si_hero_stats {
+
+    .fc_page .fc_stats {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 34px;
+      margin-top: 32px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
     }
-    .si_page .si_hero_stat {
-      flex: 1 1 120px;
-      padding: 12px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-xs);
-    }
-    .si_page .si_hero_stat b {
+    .fc_page .fc_stats b {
       display: block;
-      color: var(--brand-700);
-      font-size: var(--fs-lg);
-      font-weight: 700;
+      color: var(--text);
+      font-size: clamp(22px, 2.6vw, 29px);
+      font-weight: 600;
+      letter-spacing: -.03em;
       line-height: 1.15;
     }
-    .si_page .si_hero_stat span {
-      display: block;
-      margin-top: 2px;
-      color: var(--text-muted);
-      font-size: var(--fs-xs);
-      font-weight: 500;
-    }
-    .nightmode .si_page .si_hero { background: var(--surface-sunken); }
-    .nightmode .si_page .si_hero h1 { color: var(--text); }
-    .nightmode .si_page .si_eyebrow,
-    .nightmode .si_page .si_hero_stat { background: var(--surface-muted); border-color: var(--border-strong); }
-    .nightmode .si_page .si_points i { background: var(--surface-night-4); color: var(--brand-100); }
-    .nightmode .si_page .si_hero_stat b { color: var(--brand-100); }
+    .fc_page .fc_stats span { color: var(--text-faint); font-size: var(--fs-xs); }
 
-    /* auth card */
-    .si_page .si_card {
-      position: sticky;
-      top: 88px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
-    }
-    .si_page .si_card_head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 18px 24px 0;
-    }
-    .si_page .si_card_head .eyebrow {
+    /* live order pill */
+    .fc_page .fc_toast {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      color: var(--text-muted);
+      gap: 10px;
+      margin-top: 22px;
+      padding: 9px 14px 9px 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sm);
       font-size: var(--fs-xs);
-      font-weight: 600;
-      letter-spacing: .06em;
-      text-transform: uppercase;
+      color: var(--text-muted);
     }
-    .si_page .si_card_head .live {
+    .fc_page .fc_toast .fc_live {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       padding: 3px 8px;
       border-radius: var(--radius-pill);
-      background: var(--brand-50);
+      background: light-dark(#e6f5e9, #12351f);
+      background: #e6f5e9;
       color: var(--brand-800);
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 700;
-      letter-spacing: .08em;
+      letter-spacing: .1em;
     }
-    .si_page .si_card_head .live i { font-size: 6px; }
-    .si_page .si_tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      margin: 16px 24px 0;
-      padding: 4px;
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
+    .fc_page .fc_toast .fc_live i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--brand-500);
+      animation: fc_pulse 1.6s infinite;
     }
-    .si_page .si_tabs a {
-      display: block;
-      padding: 9px;
-      border-radius: var(--radius-pill);
-      color: var(--text-muted);
-      font-size: var(--fs-sm);
-      font-weight: 600;
-      text-align: center;
-      text-decoration: none;
+    .fc_page .fc_toast strong { color: var(--text); font-weight: 600; }
+    @keyframes fc_pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .35; transform: scale(.75); }
     }
-    .si_page .si_tabs a.is_active {
+
+    /* ---------- 3. auth card -------------------------------------------- */
+    .fc_page .fc_auth {
+      position: sticky;
+      top: 92px;
+      overflow: hidden;
       background: var(--surface);
-      color: var(--brand-800);
-      box-shadow: var(--shadow-xs);
-    }
-    .si_page .si_card_body { padding: 20px 24px 24px; }
-    .si_page .si_card_body h2 {
-      margin: 0 0 4px;
-      font-size: var(--fs-xl);
-      font-weight: 700;
-      letter-spacing: -.02em;
-      color: var(--text-strong);
-    }
-    .si_page .si_card_body .si_sub {
-      margin: 0 0 18px;
-      color: var(--text-muted);
-      font-size: var(--fs-sm);
-    }
-    .si_page .si_field { margin-bottom: 14px; }
-    .si_page .si_field > label {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--text);
-      font-size: var(--fs-sm);
-      font-weight: 600;
-    }
-    .si_page .si_control { position: relative; display: flex; align-items: center; }
-    .si_page .si_control > .form_icon {
-      position: absolute;
-      left: 14px;
-      display: grid;
-      place-items: center;
-      color: var(--text-faint);
-      font-size: 13px;
-      pointer-events: none;
-    }
-    .si_page .si_control .form-control {
-      height: 48px;
-      padding: 0 46px 0 40px;
-      background: var(--surface-sunken);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: var(--fs-base);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
     }
-    .si_page .si_control .form-control:focus {
-      background: var(--surface);
-      border-color: var(--brand-400);
-      box-shadow: var(--ring);
-    }
-    .si_page .si_control .si_peek {
-      position: absolute;
-      right: 6px;
-      display: grid;
-      place-items: center;
-      width: 36px;
-      height: 36px;
-      border: 0;
-      border-radius: var(--radius-xs);
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-    .si_page .si_control .si_peek:hover { background: var(--surface-muted); color: var(--brand-800); }
-    .si_page .si_row {
+    .fc_page .fc_auth_head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: var(--s-3);
-      margin: 2px 0 16px;
+      gap: 12px;
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: var(--fs-xs);
+      font-weight: 500;
+    }
+    .fc_page .fc_auth_head .fc_live {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-50);
+      color: var(--brand-800);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+    .fc_page .fc_auth_head .fc_live i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--brand-500);
+      animation: fc_pulse 1.6s infinite;
+    }
+
+    .fc_page .fc_tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin: 16px 22px 0;
+      padding: 4px;
+      background: var(--surface-inset);
+      border-radius: var(--radius-pill);
+    }
+    .fc_page .fc_tabs > * {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      border-radius: var(--radius-pill);
+      color: var(--text-muted);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+    }
+    .fc_page .fc_tabs > .is_on {
+      background: var(--surface);
+      color: var(--brand-800);
+      box-shadow: var(--shadow-sm);
+    }
+    .fc_page .fc_tabs a:hover { color: var(--brand-700); }
+
+    .fc_page .fc_auth_body { padding: 22px 22px 4px; }
+    .fc_page .fc_auth_body h2 { font-size: var(--fs-xl); letter-spacing: -.02em; }
+    .fc_page .fc_auth_body > p.fc_sub {
+      margin-top: 6px;
+      color: var(--text-muted);
       font-size: var(--fs-sm);
     }
-    .si_page .si_row label {
+
+    .fc_page .fc_field { margin-top: 18px; }
+    .fc_page .fc_field > label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--text);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+    }
+    .fc_page .fc_input {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 50px;
+      padding: 0 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+    }
+    .fc_page .fc_input:focus-within {
+      border-color: var(--brand-400);
+      box-shadow: var(--ring);
+    }
+    .fc_page .fc_input > i {
+      flex: 0 0 16px;
+      color: var(--text-faint);
+      font-size: 13px;
+      text-align: center;
+    }
+    .fc_page .fc_input input {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: var(--fs-base);
+    }
+    .fc_page .fc_input input::placeholder { color: var(--text-faint); }
+    .fc_page .fc_input input:-webkit-autofill {
+      -webkit-text-fill-color: var(--text);
+      box-shadow: 0 0 0 40px var(--surface) inset;
+    }
+    .fc_page .fc_peek {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius-xs);
+      background: transparent;
+      color: var(--text-faint);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .fc_page .fc_peek:hover { background: var(--surface-muted); color: var(--brand-700); }
+
+    .fc_page .fc_row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      font-size: var(--fs-xs);
+    }
+    .fc_page .fc_row label {
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -264,1221 +359,1929 @@
       font-weight: 500;
       cursor: pointer;
     }
-    .si_page .si_row input[type="checkbox"] { width: 17px; height: 17px; margin: 0; accent-color: var(--brand-700); }
-    .si_page .si_row .forget-pass { color: var(--brand-700); font-weight: 600; }
-    .si_page .si_card_body .btn_login {
+    .fc_page .fc_row input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      accent-color: var(--brand-600);
+    }
+    .fc_page .fc_row a { color: var(--brand-700); font-weight: 600; }
+    .fc_page .fc_row a:hover { text-decoration: underline; }
+
+    .fc_page .fc_submit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
       width: 100%;
-      height: 48px;
-      padding: 0 22px;
+      height: 50px;
+      margin-top: 20px;
       border: 0;
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius);
       background: var(--brand-gradient-fallback);
       background: var(--brand-gradient);
-      color: #fff;
-      font-size: var(--fs-base);
+      color: #fff !important;
+      font-family: inherit;
+      font-size: var(--fs-md);
       font-weight: 600;
-      box-shadow: 0 10px 24px rgba(8, 120, 37, .24);
-      transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(8, 120, 37, .24);
+      transition: transform var(--t-fast) var(--ease), filter var(--t-fast) var(--ease);
     }
-    .si_page .si_card_body .btn_login:hover { transform: translateY(-1px); box-shadow: 0 14px 28px rgba(8, 120, 37, .30); }
-    .si_page .si_divider {
+    .fc_page .fc_submit:hover { transform: translateY(-1px); filter: brightness(1.04); }
+    .fc_page .fc_submit i { font-size: 11px; }
+
+    .fc_page .fc_divider {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin: 16px 0;
+      margin: 18px 0;
       color: var(--text-faint);
       font-size: var(--fs-xs);
-      font-weight: 600;
-      letter-spacing: .08em;
-      text-transform: uppercase;
     }
-    .si_page .si_divider::before,
-    .si_page .si_divider::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--border); }
-    .si_page .si_support {
+    .fc_page .fc_divider::before,
+    .fc_page .fc_divider::after {
+      content: "";
+      flex: 1 1 auto;
+      height: 1px;
+      background: var(--border);
+    }
+    .fc_page .fc_support {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      width: 100%;
-      height: 46px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       background: var(--surface);
-      color: var(--text-strong);
+      color: var(--text-muted) !important;
       font-size: var(--fs-sm);
-      font-weight: 600;
-      text-decoration: none;
+      font-weight: 500;
+      transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
     }
-    .si_page .si_support:hover { background: var(--brand-50); border-color: var(--brand-300); color: var(--brand-800); }
-    .si_page .si_switch { margin: 16px 0 0; text-align: center; color: var(--text-muted); font-size: var(--fs-sm); }
-    .si_page .si_switch a { color: var(--brand-700); font-weight: 700; }
-    .nightmode .si_page .si_card { background: var(--surface-muted); border-color: var(--border-strong); }
-    .nightmode .si_page .si_card_body h2 { color: var(--text); }
-    .nightmode .si_page .si_tabs { background: var(--surface-inset); border-color: var(--border-strong); }
-    .nightmode .si_page .si_tabs a.is_active { background: var(--surface-night-4); color: var(--brand-100); }
-    .nightmode .si_page .si_control .form-control { background: var(--surface-inset); border-color: var(--border-strong); color: var(--text); }
-    .nightmode .si_page .si_support { background: var(--surface-inset); border-color: var(--border-strong); color: var(--text); }
+    .fc_page .fc_support:hover { border-color: var(--brand-300); color: var(--brand-800) !important; }
+    .fc_page .fc_switch {
+      margin: 16px 0 4px;
+      padding-bottom: 20px;
+      color: var(--text-muted);
+      font-size: var(--fs-sm);
+      text-align: center;
+    }
+    .fc_page .fc_switch a { margin-left: 4px; color: var(--brand-700); font-weight: 600; }
+    .fc_page .fc_switch a:hover { text-decoration: underline; }
 
-    /* ---- 2. counters ----------------------------------------------------- */
-    .si_page .si_counters {
-      padding: clamp(18px, 3vw, 32px) 0;
-      background: var(--surface);
+    .fc_page .fc_auth_stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       border-top: 1px solid var(--border);
+      background: var(--surface-inset);
+    }
+    .fc_page .fc_auth_stats div {
+      padding: 12px 8px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .fc_page .fc_auth_stats div:last-child { border-right: 0; }
+    .fc_page .fc_auth_stats b {
+      display: block;
+      color: var(--text);
+      font-size: var(--fs-md);
+      font-weight: 600;
+      letter-spacing: -.01em;
+    }
+    .fc_page .fc_auth_stats span { color: var(--text-faint); font-size: 10px; }
+
+    .fc_page .fc_auth_feats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .fc_page .fc_auth_feats li {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 4px;
+      color: var(--text-muted);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+    .fc_page .fc_auth_feats i {
+      flex: 0 0 15px;
+      color: var(--brand-600);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    /* ---------- 4. generic section -------------------------------------- */
+    .fc_page .fc_sec { padding: clamp(46px, 6vw, 86px) 0; border-top: 1px solid var(--border); }
+    .fc_page .fc_sec_tint { background: var(--surface-sunken); }
+    .fc_page .fc_sec_head { max-width: 660px; margin-bottom: clamp(26px, 3vw, 42px); }
+    .fc_page .fc_sec_head h2 {
+      margin-bottom: 14px;
+      font-size: clamp(24px, 3.1vw, 36px);
+      letter-spacing: -.025em;
+    }
+    .fc_page .fc_sec_head p { color: var(--text-muted); font-size: var(--fs-md); line-height: 1.72; }
+    .fc_page .fc_sec_head.fc_center { margin-inline: auto; text-align: center; }
+
+    /* ---------- 5. "see it in action" split ----------------------------- */
+    .fc_page .fc_split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(26px, 4vw, 56px);
+      align-items: start;
+    }
+    .fc_page .fc_steps { display: grid; gap: 22px; margin-top: 6px; }
+    .fc_page .fc_step { display: flex; gap: 14px; }
+    .fc_page .fc_step_num {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--brand-50);
+      border: 1px solid rgba(8, 120, 37, .16);
+      color: var(--brand-800);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .fc_page .fc_step h3 { margin-bottom: 4px; font-size: var(--fs-md); font-weight: 600; }
+    .fc_page .fc_step p { color: var(--text-muted); font-size: var(--fs-sm); line-height: 1.6; }
+
+    .fc_page .fc_btns { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 26px; }
+    .fc_page .fc_btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      height: 46px;
+      padding: 0 22px;
+      border-radius: var(--radius-pill);
+      font-size: var(--fs-base);
+      font-weight: 600;
+      transition: transform var(--t-fast) var(--ease), background var(--t-fast) var(--ease),
+        border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+    }
+    .fc_page .fc_btn i { font-size: 11px; }
+    .fc_page .fc_btn_fill {
+      background: var(--brand-gradient-fallback);
+      background: var(--brand-gradient);
+      color: #fff !important;
+      box-shadow: 0 10px 22px rgba(8, 120, 37, .22);
+    }
+    .fc_page .fc_btn_fill:hover { transform: translateY(-1px); }
+    .fc_page .fc_btn_line {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text) !important;
+    }
+    .fc_page .fc_btn_line:hover { border-color: var(--brand-300); color: var(--brand-800) !important; }
+    .fc_page .fc_btn_note { color: var(--text-faint); font-size: var(--fs-xs); }
+
+    /* dashboard mock */
+    .fc_page .fc_mock {
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+    .fc_page .fc_mock_top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    .si_page .si_counters_grid {
+    .fc_page .fc_mock_ico {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: #fdeaea;
+      color: #d32b2b;
+      font-size: 15px;
+    }
+    .fc_page .fc_mock_top b { display: block; font-size: var(--fs-sm); font-weight: 600; }
+    .fc_page .fc_mock_top span { display: block; color: var(--text-faint); font-size: 11px; }
+    .fc_page .fc_mock_badge {
+      margin-left: auto;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-50);
+      color: var(--brand-800);
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .fc_page .fc_mock_big {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      margin: 16px 0 4px;
+    }
+    .fc_page .fc_mock_big b {
+      color: var(--text);
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -.03em;
+      line-height: 1;
+    }
+    .fc_page .fc_mock_big em {
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-50);
+      color: var(--brand-800);
+      font-size: 10px;
+      font-style: normal;
+      font-weight: 700;
+    }
+    .fc_page .fc_mock_sub { color: var(--text-faint); font-size: 11px; }
+
+    .fc_page .fc_bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 96px;
+      margin: 18px 0 10px;
+      padding: 0 2px;
+    }
+    .fc_page .fc_bars i {
+      flex: 1 1 0;
+      border-radius: 3px 3px 2px 2px;
+      background: var(--brand-gradient-fallback);
+      background: var(--brand-gradient);
+      opacity: .92;
+      animation: fc_rise .9s var(--ease) both;
+    }
+    .fc_page .fc_bars i:nth-child(3n) { opacity: .55; }
+    @keyframes fc_rise { from { transform: scaleY(.12); } to { transform: scaleY(1); } }
+
+    .fc_page .fc_ranges {
+      display: flex;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .fc_page .fc_ranges span {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-inset);
+      color: var(--text-faint);
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .fc_page .fc_ranges span.is_on { background: var(--brand-700); color: #fff; }
+    .fc_page .fc_mock_foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      background: var(--surface-inset);
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+    .fc_page .fc_mock_foot b { color: var(--text); font-weight: 600; }
+
+    /* four micro features under the split */
+    .fc_page .fc_micro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 22px;
+      margin-top: 30px;
+    }
+    .fc_page .fc_micro li { display: flex; gap: 11px; }
+    .fc_page .fc_micro .fc_ico {
+      flex: 0 0 32px;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--surface-muted);
+      color: var(--brand-700);
+      font-size: 12px;
+    }
+    .fc_page .fc_micro b { display: block; font-size: var(--fs-sm); font-weight: 600; }
+    .fc_page .fc_micro span { color: var(--text-muted); font-size: var(--fs-xs); line-height: 1.55; }
+
+    /* ---------- 6. how it works ----------------------------------------- */
+    .fc_page .fc_cards4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: var(--s-3);
+      gap: 14px;
     }
-    .si_page .counter_item {
+    .fc_page .fc_stepcard {
+      position: relative;
+      padding: 22px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease),
+        transform var(--t-fast) var(--ease);
+    }
+    .fc_page .fc_stepcard:hover {
+      border-color: var(--brand-300);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-2px);
+    }
+    .fc_page .fc_stepcard .fc_ico {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      border-radius: 11px;
+      background: var(--brand-50);
+      color: var(--brand-700);
+      font-size: 14px;
+    }
+    .fc_page .fc_stepcard h3 { margin-bottom: 7px; font-size: var(--fs-md); font-weight: 600; }
+    .fc_page .fc_stepcard p { color: var(--text-muted); font-size: var(--fs-xs); line-height: 1.62; }
+    .fc_page .fc_stepcard .fc_num {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      color: var(--border-strong);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.04em;
+    }
+
+    /* ---------- 7. basics ----------------------------------------------- */
+    .fc_page .fc_basics {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      gap: clamp(24px, 3.4vw, 48px);
+      align-items: start;
+    }
+    .fc_page .fc_basics p { color: var(--text-muted); font-size: var(--fs-base); line-height: 1.78; }
+    .fc_page .fc_basics p + p { margin-top: 14px; }
+    .fc_page .fc_basics strong { color: var(--text); font-weight: 600; }
+    .fc_page .fc_basis { display: grid; gap: 12px; }
+    .fc_page .fc_basis_card {
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .fc_page .fc_basis_card.is_alt { background: var(--surface-sunken); }
+    .fc_page .fc_basis_card > header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .fc_page .fc_basis_card > header b { font-size: var(--fs-md); font-weight: 600; }
+    .fc_page .fc_basis_card > header span {
+      margin-left: auto;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-700);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .fc_page .fc_basis_card.is_alt > header span { background: var(--text-faint); }
+    .fc_page .fc_basis_card ul { display: grid; gap: 8px; margin-top: 12px; }
+    .fc_page .fc_basis_card li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: var(--fs-sm);
+    }
+    .fc_page .fc_basis_card li i { margin-top: 4px; color: var(--brand-600); font-size: 9px; }
+
+    /* ---------- 8. services tabs ---------------------------------------- */
+    .fc_page .fc_ptabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 22px;
+      padding: 5px;
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+    }
+    .fc_page .fc_ptabs button {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+    }
+    .fc_page .fc_ptabs button:hover { color: var(--brand-800); }
+    .fc_page .fc_ptabs button.is_on {
+      background: var(--surface);
+      color: var(--brand-800);
+      box-shadow: var(--shadow-sm);
+    }
+    .fc_page .fc_ptabs button i { font-size: 12px; }
+
+    .fc_page .fc_ppanel { display: none; }
+    .fc_page .fc_ppanel.is_on { display: block; animation: fc_fade .3s var(--ease) both; }
+    @keyframes fc_fade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fc_page .fc_pcard {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      gap: 24px;
+      align-items: center;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .fc_page .fc_pcard h3 { margin-bottom: 8px; font-size: var(--fs-lg); }
+    .fc_page .fc_pcard p { color: var(--text-muted); font-size: var(--fs-sm); line-height: 1.68; }
+    .fc_page .fc_pcard .fc_checks { margin-top: 16px; gap: 8px; }
+    .fc_page .fc_pcard .fc_checks li { font-size: var(--fs-sm); }
+    .fc_page .fc_pcard .fc_price {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-50);
+      color: var(--brand-800);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+    }
+    /* brand mark on the right of each panel */
+    .fc_page .fc_part {
+      display: grid;
+      place-items: center;
+      gap: 10px;
+      aspect-ratio: 1;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(120% 120% at 20% 10%, rgba(255, 255, 255, .55), transparent 60%),
+        var(--surface-inset);
+      border: 1px solid var(--border);
+      color: var(--brand-700);
+    }
+    .fc_page .fc_part i { font-size: 54px; line-height: 1; }
+    .fc_page .fc_part span { color: var(--text-faint); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+
+    /* platform grid (logos with image slot) */
+    .fc_page .fc_grid8 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .fc_page .fc_plat {
       display: flex;
       align-items: center;
       gap: 12px;
       padding: 14px;
-      background: var(--surface-sunken);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-    }
-    .si_page .counter_item .counter_icon {
-      display: grid;
-      place-items: center;
-      flex: 0 0 auto;
-      width: 42px;
-      height: 42px;
-      border-radius: var(--radius-sm);
-      background: var(--brand-gradient-fallback);
-      background: var(--brand-gradient);
-      color: #fff;
-      font-size: 15px;
-    }
-    .si_page .counter_item .counter_count { min-width: 0; }
-    .si_page .counter_item h4 {
-      margin: 0;
-      color: var(--text-strong);
-      font-size: var(--fs-lg);
-      font-weight: 700;
-      line-height: 1.15;
-    }
-    .si_page .counter_item h5 {
-      margin: 1px 0 0;
-      color: var(--text-muted);
-      font-size: var(--fs-xs);
-      font-weight: 500;
-      letter-spacing: .02em;
-    }
-    .nightmode .si_page .si_counters { background: var(--surface-muted); border-color: var(--border-strong); }
-    .nightmode .si_page .counter_item { background: var(--surface-inset); border-color: var(--border-strong); }
-    .nightmode .si_page .counter_item h4 { color: var(--text); }
-
-    /* ---- 3. generic section shell --------------------------------------- */
-    .si_page .si_section { padding: clamp(32px, 5vw, 72px) 0; }
-    .si_page .si_section.is_tinted { background: var(--surface); border-block: 1px solid var(--border); }
-    .si_page .si_sec_head {
-      max-width: 720px;
-      margin: 0 auto clamp(20px, 3vw, 36px);
-      text-align: center;
-    }
-    .si_page .si_sec_head h5 {
-      margin: 0 0 8px;
-      color: var(--brand-700);
-      font-size: var(--fs-xs);
-      font-weight: 700;
-      letter-spacing: .10em;
-      text-transform: uppercase;
-    }
-    .si_page .si_sec_head h2 {
-      margin: 0 0 10px;
-      font-size: clamp(22px, 2.6vw, var(--fs-xl));
-      font-weight: 700;
-      letter-spacing: -.02em;
-      color: var(--text-strong);
-    }
-    .si_page .si_sec_head p { margin: 0; color: var(--text-muted); font-size: var(--fs-base); line-height: 1.65; }
-    .nightmode .si_page .si_section.is_tinted { background: var(--surface-muted); border-color: var(--border-strong); }
-    .nightmode .si_page .si_sec_head h2 { color: var(--text); }
-    .nightmode .si_page .si_sec_head h5 { color: var(--brand-100); }
-
-    /* two-column feature rows */
-    .si_page .si_split {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: clamp(20px, 3vw, 44px);
-      align-items: center;
-    }
-    .si_page .si_split h2 {
-      margin: 0 0 12px;
-      font-size: clamp(22px, 2.6vw, var(--fs-xl));
-      font-weight: 700;
-      letter-spacing: -.02em;
-      color: var(--text-strong);
-    }
-    .si_page .si_split h2 .text__primary { color: var(--brand-700); }
-    .si_page .si_split p { margin: 0 0 14px; color: var(--text-muted); line-height: 1.7; }
-    .si_page .more_cheap { display: grid; gap: 10px; margin-bottom: 20px; }
-    .si_page .more_item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 14px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      box-shadow: var(--shadow-xs);
+      border-radius: var(--radius);
+      transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
     }
-    .si_page .more_item .icon {
+    .fc_page .fc_plat:hover { border-color: var(--brand-300); box-shadow: var(--shadow-xs); }
+    /* the .fc_logo box is the image slot: drop an <img> inside it */
+    .fc_page .fc_logo {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
       display: grid;
       place-items: center;
-      flex: 0 0 auto;
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: var(--brand-50);
+      border-radius: 9px;
+      background: var(--surface-inset);
       color: var(--brand-700);
-      font-size: 11px;
-    }
-    .si_page .more_item h4 { margin: 0; color: var(--text); font-size: var(--fs-sm); font-weight: 600; }
-    .si_page .banner_btn { display: flex; flex-wrap: wrap; gap: 10px; }
-    .nightmode .si_page .si_split h2 { color: var(--text); }
-    .nightmode .si_page .si_split h2 .text__primary { color: var(--brand-100); }
-    .nightmode .si_page .more_item { background: var(--surface-muted); border-color: var(--border-strong); }
-    .nightmode .si_page .more_item .icon { background: var(--surface-night-4); color: var(--brand-100); }
-
-    /* illustration panel */
-    .si_page .si_art {
-      position: relative;
-      display: grid;
-      place-items: center;
-      min-height: 280px;
-      padding: 22px;
-      border-radius: var(--radius-xl);
-      background: var(--brand-gradient-deep);
-      box-shadow: var(--shadow-lg);
+      font-size: 15px;
       overflow: hidden;
     }
-    .si_page .si_art::after {
-      content: "";
-      position: absolute;
-      right: -80px;
-      bottom: -100px;
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(185, 251, 34, .30), transparent 66%);
-    }
-    .si_page .si_art_card {
-      position: relative;
-      width: 100%;
-      max-width: 320px;
-      padding: 16px;
-      border-radius: var(--radius);
-      background: rgba(255, 255, 255, .10);
-      border: 1px solid rgba(255, 255, 255, .18);
-      color: #fff;
-      backdrop-filter: blur(8px);
-    }
-    .si_page .si_art_card .row1 { display: flex; align-items: center; justify-content: space-between; }
-    .si_page .si_art_card .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 9px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, .16);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .05em;
-    }
-    .si_page .si_art_card h3 { margin: 14px 0 2px; font-size: 26px; font-weight: 700; }
-    .si_page .si_art_card .small { color: rgba(255, 255, 255, .74); font-size: var(--fs-xs); }
-    .si_page .si_bars { display: flex; align-items: flex-end; gap: 6px; height: 74px; margin-top: 14px; }
-    .si_page .si_bars span {
-      flex: 1 1 0;
-      border-radius: 6px 6px 3px 3px;
-      background: linear-gradient(180deg, rgba(185, 251, 34, .95), rgba(126, 211, 30, .45));
-    }
+    .fc_page .fc_logo img { width: 100%; height: 100%; object-fit: contain; }
+    .fc_page .fc_plat b { display: block; font-size: var(--fs-sm); font-weight: 600; line-height: 1.3; }
+    .fc_page .fc_plat span { color: var(--text-faint); font-size: 11px; }
 
-    /* ---- 4. why choose cards -------------------------------------------- */
-    .si_page .box_wraper {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--s-3);
-    }
-    .si_page .box_item_wrap {
-      padding: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-xs);
-      transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease);
-    }
-    .si_page .box_item_wrap:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-    .si_page .box_item_wrap .box_icon {
-      display: grid;
-      place-items: center;
-      width: 38px;
-      height: 38px;
-      margin-bottom: 10px;
-      border-radius: var(--radius-sm);
-      background: var(--brand-gradient-fallback);
-      background: var(--brand-gradient);
-      color: #fff;
-      font-size: 14px;
-    }
-    .si_page .box_item_wrap h4 { margin: 0 0 4px; color: var(--text-strong); font-size: var(--fs-md); font-weight: 700; }
-    .si_page .box_item_wrap p { margin: 0; color: var(--text-muted); font-size: var(--fs-sm); line-height: 1.6; }
-    .nightmode .si_page .box_item_wrap { background: var(--surface-muted); border-color: var(--border-strong); }
-    .nightmode .si_page .box_item_wrap h4 { color: var(--text); }
-
-    /* ---- 5. platform tabs ----------------------------------------------- */
-    .si_page .si_platforms { background: var(--surface-muted); border: 1px solid var(--border); border-radius: var(--radius-pill); padding: 5px; display: inline-flex; flex-wrap: wrap; gap: 4px; }
-    .si_page .si_platforms_wrap { display: flex; justify-content: center; margin-bottom: 22px; }
-    .si_page .si_platforms .nav-item { list-style: none; }
-    .si_page .si_platforms .nav-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 9px 15px;
-      border: 0;
-      border-radius: var(--radius-pill);
-      background: transparent;
-      color: var(--text-muted);
-      font-size: var(--fs-sm);
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .si_page .si_platforms .nav-link i { font-size: 14px; }
-    .si_page .si_platforms .nav-link:hover { color: var(--brand-800); }
-    .si_page .si_platforms .nav-link.active {
-      background: var(--surface);
-      color: var(--brand-800);
-      box-shadow: var(--shadow-xs);
-    }
-    .si_page .si_tab_panel {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: clamp(18px, 3vw, 36px);
-      align-items: center;
-      padding: clamp(18px, 3vw, 28px);
+    /* ---------- 9. platform write-ups ----------------------------------- */
+    .fc_page .fc_grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fc_page .fc_pwrite {
+      padding: 22px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-xs);
     }
-    .si_page .si_tab_panel h3 { margin: 0 0 10px; color: var(--text-strong); font-size: var(--fs-lg); font-weight: 700; }
-    .si_page .si_tab_panel p { margin: 0 0 12px; color: var(--text-muted); font-size: var(--fs-base); line-height: 1.7; }
-    .si_page .si_checks { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-    .si_page .si_checks li { display: flex; align-items: flex-start; gap: 9px; color: var(--text); font-size: var(--fs-sm); }
-    .si_page .si_checks i { flex: 0 0 auto; margin-top: 3px; color: var(--brand-600); font-size: 11px; }
-    .si_page .si_tab_art {
-      display: grid;
-      place-items: center;
-      min-height: 220px;
-      padding: 18px;
-      border-radius: var(--radius);
-      background: var(--surface-sunken);
-      border: 1px solid var(--border);
-    }
-    .si_page .si_tab_art i { font-size: 64px; opacity: .16; color: var(--brand-800); }
-    .nightmode .si_page .si_platforms { background: var(--surface-inset); border-color: var(--border-strong); }
-    .nightmode .si_page .si_platforms .nav-link { color: var(--text-muted); }
-    .nightmode .si_page .si_platforms .nav-link.active { background: var(--surface-night-4); color: var(--brand-100); }
-    .nightmode .si_page .si_tab_panel { background: var(--surface-muted); border-color: var(--border-strong); }
-    .nightmode .si_page .si_tab_panel h3 { color: var(--text); }
-    .nightmode .si_page .si_tab_art { background: var(--surface-inset); border-color: var(--border-strong); }
+    .fc_page .fc_pwrite header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .fc_page .fc_pwrite h3 { font-size: var(--fs-md); font-weight: 600; }
+    .fc_page .fc_pwrite p { color: var(--text-muted); font-size: var(--fs-sm); line-height: 1.7; }
 
-    /* ---- 6. faq ---------------------------------------------------------- */
-    .si_page .faqAcc { display: grid; gap: 10px; }
-    .si_page .faqAcc .accordion-item {
-      overflow: hidden;
+    /* ---------- 10. why us ---------------------------------------------- */
+    .fc_page .fc_why {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .fc_page .fc_why li {
+      padding: 22px 20px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-lg);
     }
-    .si_page .faqAcc .accordion-button {
+    .fc_page .fc_why .fc_ico {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      background: var(--brand-50);
+      color: var(--brand-700);
+      font-size: 13px;
+    }
+    .fc_page .fc_why h3 { margin-bottom: 6px; font-size: var(--fs-md); font-weight: 600; }
+    .fc_page .fc_why p { color: var(--text-muted); font-size: var(--fs-xs); line-height: 1.66; }
+
+    /* ---------- 11. reseller band --------------------------------------- */
+    .fc_page .fc_band {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(26px, 3.4vw, 42px);
+      border-radius: var(--radius-xl);
+      background: var(--brand-gradient-deep);
+      color: #fff;
+    }
+    .fc_page .fc_band::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(185, 251, 34, .28), transparent 65%);
+    }
+    .fc_page .fc_band_grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+      gap: clamp(20px, 3vw, 42px);
+      align-items: center;
+    }
+    .fc_page .fc_band .fc_kicker { color: #b9fb22; }
+    .fc_page .fc_band .fc_kicker::before { background: #b9fb22; }
+    .fc_page .fc_band h2 {
+      margin-bottom: 12px;
+      color: #fff;
+      font-size: clamp(22px, 2.8vw, 30px);
+    }
+    .fc_page .fc_band p { color: rgba(255, 255, 255, .82); font-size: var(--fs-sm); line-height: 1.72; }
+    .fc_page .fc_band_list { display: grid; gap: 9px; margin-top: 20px; }
+    .fc_page .fc_band_list li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: rgba(255, 255, 255, .92);
+      font-size: var(--fs-sm);
+    }
+    .fc_page .fc_band_list i { color: #b9fb22; font-size: 10px; }
+    .fc_page .fc_band .fc_btns { margin-top: 22px; }
+    .fc_page .fc_band .fc_btn_fill { background: #fff; color: var(--brand-900) !important; box-shadow: none; }
+    .fc_page .fc_band .fc_btn_line {
+      background: transparent;
+      border-color: rgba(255, 255, 255, .32);
+      color: #fff !important;
+    }
+    .fc_page .fc_band .fc_btn_line:hover { background: rgba(255, 255, 255, .10); color: #fff !important; }
+    .fc_page .fc_childcard {
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .18);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+    .fc_page .fc_childcard b {
+      display: block;
+      margin-bottom: 2px;
+      color: #fff;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+    }
+    .fc_page .fc_childcard span { color: rgba(255, 255, 255, .7); font-size: 11px; }
+    .fc_page .fc_childcard ul { display: grid; gap: 10px; margin-top: 14px; }
+    .fc_page .fc_childcard li {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      width: 100%;
-      padding: 14px 16px;
-      border: 0;
-      background: transparent;
-      color: var(--text-strong);
-      font-size: var(--fs-sm);
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-    }
-    .si_page .faqAcc .accordion-button::after {
-      content: "\\f067";
-      font-family: "Font Awesome 5 Free";
-      font-weight: 900;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, .07);
+      color: rgba(255, 255, 255, .9);
       font-size: 11px;
-      color: var(--brand-700);
-      transition: transform var(--t-fast) var(--ease);
     }
-    .si_page .faqAcc .accordion-button:not(.collapsed)::after { content: "\\f068"; }
-    .si_page .faqAcc .accordion-button:hover { background: var(--brand-50); }
-    .si_page .faqAcc .accordion-body {
-      padding: 0 16px 14px;
+    .fc_page .fc_childcard li b { color: #fff; font-size: 12px; margin: 0; }
+
+    /* ---------- 12. testimonials --------------------------------------- */
+    .fc_page .fc_quotes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .fc_page .fc_quote {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 22px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .fc_page .fc_quote .fc_stars { display: flex; gap: 3px; color: #f0a500; font-size: 10px; }
+    .fc_page .fc_quote blockquote {
+      flex: 1 1 auto;
+      margin: 0;
       color: var(--text-muted);
       font-size: var(--fs-sm);
       line-height: 1.7;
     }
-    .nightmode .si_page .faqAcc .accordion-item { background: var(--surface-muted); border-color: var(--border-strong); }
-    .nightmode .si_page .faqAcc .accordion-button { color: var(--text); }
-    .nightmode .si_page .faqAcc .accordion-button:hover { background: var(--surface-night-4); }
-
-    /* ---- 7. testimonials ------------------------------------------------ */
-    .si_page .testimonial { padding: clamp(20px, 3vw, 34px); }
-    .si_page .si_quotes {
+    .fc_page .fc_who { display: flex; align-items: center; gap: 10px; }
+    .fc_page .fc_av {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--s-3);
+      place-items: center;
+      border-radius: 50%;
+      background: var(--brand-gradient-fallback);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
     }
-    .si_page .si_quote {
+    .fc_page .fc_who b { display: block; font-size: var(--fs-sm); font-weight: 600; }
+    .fc_page .fc_who span { color: var(--text-faint); font-size: 11px; }
+
+    /* ---------- 13. faq ------------------------------------------------- */
+    .fc_page .fc_faq { max-width: 880px; margin-inline: auto; }
+    .fc_page .fc_faq_item { border-bottom: 1px solid var(--border); }
+    .fc_page .fc_faq_item:first-child { border-top: 1px solid var(--border); }
+    .fc_page .fc_faq_q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      padding: 19px 2px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: var(--fs-md);
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+    }
+    .fc_page .fc_faq_q:hover { color: var(--brand-800); }
+    .fc_page .fc_faq_q .fc_pm {
+      position: relative;
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      transition: transform var(--t) var(--ease), border-color var(--t) var(--ease);
+    }
+    .fc_page .fc_faq_q .fc_pm::before,
+    .fc_page .fc_faq_q .fc_pm::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 9px;
+      height: 1.5px;
+      border-radius: 2px;
+      background: var(--text-muted);
+      transform: translate(-50%, -50%);
+    }
+    .fc_page .fc_faq_q .fc_pm::after { transform: translate(-50%, -50%) rotate(90deg); }
+    .fc_page .fc_faq_item.is_open .fc_faq_q { color: var(--brand-800); }
+    .fc_page .fc_faq_item.is_open .fc_faq_q .fc_pm { border-color: var(--brand-300); transform: rotate(180deg); }
+    .fc_page .fc_faq_item.is_open .fc_faq_q .fc_pm::after { opacity: 0; }
+    .fc_page .fc_faq_a {
+      display: none;
+      padding: 0 40px 20px 2px;
+      color: var(--text-muted);
+      font-size: var(--fs-sm);
+      line-height: 1.78;
+    }
+    .fc_page .fc_faq_item.is_open .fc_faq_a { display: block; animation: fc_fade .24s var(--ease) both; }
+
+    /* ---------- 14. payments -------------------------------------------- */
+    .fc_page .fc_pay_wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: clamp(20px, 3vw, 44px);
+      align-items: center;
+    }
+    .fc_page .fc_pay_wrap h2 { margin-bottom: 10px; font-size: clamp(20px, 2.4vw, 26px); }
+    .fc_page .fc_pay_wrap p { color: var(--text-muted); font-size: var(--fs-sm); }
+    .fc_page .fc_pay_grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .fc_page .fc_pay {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding: 18px;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 74px;
+      padding: 12px 8px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow-xs);
-    }
-    .si_page .si_quote .stars { color: #f5a524; font-size: 11px; letter-spacing: 2px; }
-    .si_page .si_quote p { margin: 0; color: var(--text); font-size: var(--fs-sm); line-height: 1.7; }
-    .si_page .si_quote .who { display: flex; align-items: center; gap: 9px; margin-top: auto; }
-    .si_page .si_quote .who .av {
-      display: grid;
-      place-items: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--brand-gradient-fallback);
-      background: var(--brand-gradient);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .si_page .si_quote .who b { display: block; color: var(--text-strong); font-size: var(--fs-sm); }
-    .si_page .si_quote .who span { display: block; color: var(--text-muted); font-size: var(--fs-xs); }
-    .nightmode .si_page .si_quote { background: var(--surface-muted); border-color: var(--border-strong); }
-    .nightmode .si_page .si_quote p,
-    .nightmode .si_page .si_quote .who b { color: var(--text); }
-
-    /* ---- 8. payments ---------------------------------------------------- */
-    .si_page #payment { padding: clamp(32px, 5vw, 64px) 0; background: var(--surface); border-top: 1px solid var(--border); }
-    .si_page .si_pay_row {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .si_page .si_pay {
-      display: grid;
-      place-items: center;
-      height: 64px;
-      padding: 10px;
-      background: var(--surface-sunken);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
       color: var(--text-muted);
-      font-size: var(--fs-xs);
-      font-weight: 700;
-      letter-spacing: .03em;
+      font-size: 10px;
+      text-align: center;
+      transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+    }
+    .fc_page .fc_pay:hover { border-color: var(--brand-300); transform: translateY(-2px); }
+    .fc_page .fc_pay i { font-size: 20px; color: var(--brand-700); }
+
+    /* ---------- 15. closing cta ----------------------------------------- */
+    .fc_page .fc_cta { padding: clamp(40px, 5vw, 70px) 0; border-top: 1px solid var(--border); }
+    .fc_page .fc_cta_box {
+      display: grid;
+      gap: 18px;
+      justify-items: center;
+      padding: clamp(30px, 4vw, 52px) 22px;
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(600px 260px at 50% -30%, rgba(185, 251, 34, .22), transparent 70%),
+        var(--surface-inset);
+      border: 1px solid var(--border);
       text-align: center;
     }
-    .si_page .si_pay i { margin-right: 6px; color: var(--brand-700); font-size: 14px; }
-    .nightmode .si_page #payment { background: var(--surface-muted); border-color: var(--border-strong); }
-    .nightmode .si_page .si_pay { background: var(--surface-inset); border-color: var(--border-strong); color: var(--text); }
+    .fc_page .fc_cta_box h2 { font-size: clamp(22px, 3vw, 32px); }
+    .fc_page .fc_cta_box p { max-width: 520px; color: var(--text-muted); font-size: var(--fs-md); }
 
-    /* ---- 9. cta band ---------------------------------------------------- */
-    .si_page .si_cta {
-      position: relative;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--s-4);
-      margin: clamp(24px, 4vw, 48px) 0;
-      padding: clamp(22px, 3vw, 34px);
-      border-radius: var(--radius-xl);
-      background: var(--brand-gradient-deep);
-      color: #fff;
-      overflow: hidden;
-      box-shadow: var(--shadow-lg);
+    /* ---------- 16. responsive ------------------------------------------ */
+    @media (max-width: 991.98px) {
+      .fc_page .fc_hero_grid,
+      .fc_page .fc_split,
+      .fc_page .fc_basics,
+      .fc_page .fc_band_grid,
+      .fc_page .fc_pay_wrap { grid-template-columns: 1fr; }
+      .fc_page .fc_auth { position: static; top: auto; }
+      .fc_page .fc_cards4 { grid-template-columns: 1fr 1fr; }
+      .fc_page .fc_why { grid-template-columns: 1fr 1fr; }
+      .fc_page .fc_quotes { grid-template-columns: 1fr 1fr; }
+      .fc_page .fc_grid8 { grid-template-columns: 1fr 1fr; }
+      .fc_page .fc_pay_grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .fc_page .fc_toast { display: flex; }
     }
-    .si_page .si_cta::after {
-      content: "";
-      position: absolute;
-      right: -70px;
-      top: -90px;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(185, 251, 34, .34), transparent 66%);
+    @media (max-width: 767.98px) {
+      .fc_page .fc_hero { padding-top: 26px; }
+      .fc_page .fc_eyebrow { font-size: 11px; }
+      .fc_page .fc_stats { gap: 10px 22px; }
+      .fc_page .fc_stats b { font-size: 22px; }
+      .fc_page .fc_auth_body { padding: 20px 18px 4px; }
+      .fc_page .fc_auth_head { padding: 12px 18px; }
+      .fc_page .fc_tabs { margin: 14px 18px 0; }
+      .fc_page .fc_auth_feats { grid-template-columns: 1fr; }
+      .fc_page .fc_split { gap: 28px; }
+      .fc_page .fc_micro { grid-template-columns: 1fr; gap: 14px; }
+      .fc_page .fc_pcard { grid-template-columns: 1fr; padding: 20px; }
+      .fc_page .fc_pcard .fc_part { order: -1; aspect-ratio: 16 / 7; }
+      .fc_page .fc_pcard .fc_part i { font-size: 40px; }
+      .fc_page .fc_grid2 { grid-template-columns: 1fr; }
+      .fc_page .fc_quotes { grid-template-columns: 1fr; }
+      .fc_page .fc_cards4 { grid-template-columns: 1fr; }
+      .fc_page .fc_why { grid-template-columns: 1fr; }
+      .fc_page .fc_pay_grid { grid-template-columns: 1fr 1fr; }
+      .fc_page .fc_faq_a { padding-right: 26px; }
+      .fc_page .fc_btns .fc_btn { width: 100%; }
+      .fc_page .fc_ptabs { overflow-x: auto; flex-wrap: nowrap; border-radius: var(--radius); }
+      .fc_page .fc_ptabs button { flex: 0 0 auto; }
     }
-    .si_page .si_cta h2 { position: relative; margin: 0 0 4px; font-size: var(--fs-xl); font-weight: 700; letter-spacing: -.02em; }
-    .si_page .si_cta p { position: relative; margin: 0; color: rgba(255, 255, 255, .78); font-size: var(--fs-sm); }
-    .si_page .si_cta .si_cta_btns { position: relative; display: flex; flex-wrap: wrap; gap: 10px; }
-    .si_page .si_cta .btn_light {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      height: 46px;
-      padding: 0 22px;
-      border: 0;
-      border-radius: var(--radius-pill);
-      background: #fff;
-      color: var(--brand-900);
-      font-size: var(--fs-sm);
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .si_page .si_cta .btn_outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      height: 46px;
-      padding: 0 22px;
-      border: 1px solid rgba(255, 255, 255, .40);
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, .10);
-      color: #fff;
-      font-size: var(--fs-sm);
-      font-weight: 600;
-      text-decoration: none;
+    @media (max-width: 420px) {
+      .fc_page .fc_container, .fc_page .container { padding-inline: 15px; }
+      .fc_page .fc_grid8 { grid-template-columns: 1fr; }
+      .fc_page .fc_auth_stats { grid-template-columns: 1fr 1fr; }
+      .fc_page .fc_auth_stats div:nth-child(2) { border-right: 0; }
+      .fc_page .fc_auth_stats div:nth-child(1),
+      .fc_page .fc_auth_stats div:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .fc_page .fc_row { flex-direction: column; align-items: flex-start; gap: 8px; }
     }
 
-    /* ---- 10. responsive ------------------------------------------------- */
-    @media (max-width: 1200px) {
-      .si_page .si_pay_row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    /* ---------- 17. night mode ------------------------------------------ */
+    .nightmode .fc_page { background: var(--surface-night-2); color: var(--on-dark); }
+    .nightmode .fc_page h1,
+    .nightmode .fc_page h2,
+    .nightmode .fc_page h3,
+    .nightmode .fc_page h4 { color: var(--on-dark); }
+    .nightmode .fc_page .fc_hero {
+      background:
+        radial-gradient(760px 420px at 6% -10%, rgba(126, 211, 30, .12), transparent 62%),
+        radial-gradient(680px 380px at 102% 4%, rgba(8, 120, 37, .22), transparent 58%),
+        var(--surface-night-1);
     }
-    @media (max-width: 992px) {
-      .si_page .si_hero_inner { grid-template-columns: minmax(0, 1fr); }
-      .si_page .si_card { position: static; }
-      .si_page .si_counters_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .si_page .si_split { grid-template-columns: minmax(0, 1fr); }
-      .si_page .si_split .si_art { order: -1; }
-      .si_page .si_quotes { grid-template-columns: minmax(0, 1fr); }
-      .si_page .si_tab_panel { grid-template-columns: minmax(0, 1fr); }
-      .si_page .si_tab_art { min-height: 160px; }
+    .nightmode .fc_page .fc_sec { border-top-color: var(--night-line); }
+    .nightmode .fc_page .fc_sec_tint { background: var(--surface-night-1); }
+    .nightmode .fc_page .fc_eyebrow {
+      background: rgba(255, 255, 255, .05);
+      border-color: var(--night-line);
+      color: var(--on-dark-muted);
     }
-    @media (max-width: 768px) {
-      .si_page .si_card_body { padding: 16px 18px 20px; }
-      .si_page .si_card_head { padding: 16px 18px 0; }
-      .si_page .si_tabs { margin: 14px 18px 0; }
-      .si_page .box_wraper { grid-template-columns: minmax(0, 1fr); }
-      .si_page .si_pay_row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .si_page .si_cta { padding: 20px; }
-      .si_page .si_cta .si_cta_btns { width: 100%; }
-      .si_page .si_cta .si_cta_btns a { flex: 1 1 auto; justify-content: center; }
+    .nightmode .fc_page .fc_eyebrow .fc_dot { background: rgba(126, 211, 30, .16); color: var(--night-accent); }
+    .nightmode .fc_page .fc_lead,
+    .nightmode .fc_page .fc_sec_head p,
+    .nightmode .fc_page .fc_basics p,
+    .nightmode .fc_page .fc_step p,
+    .nightmode .fc_page .fc_pwrite p,
+    .nightmode .fc_page .fc_why p,
+    .nightmode .fc_page .fc_quote blockquote,
+    .nightmode .fc_page .fc_faq_a,
+    .nightmode .fc_page .fc_micro span,
+    .nightmode .fc_page .fc_stepcard p,
+    .nightmode .fc_page .fc_basis_card li,
+    .nightmode .fc_page .fc_pcard p,
+    .nightmode .fc_page .fc_pay_wrap p,
+    .nightmode .fc_page .fc_auth_body > p.fc_sub,
+    .nightmode .fc_page .fc_switch { color: var(--on-dark-muted); }
+    .nightmode .fc_page .fc_stats { border-top-color: var(--night-line); }
+    .nightmode .fc_page .fc_stats b,
+    .nightmode .fc_page .fc_mock_big b,
+    .nightmode .fc_page .fc_auth_stats b,
+    .nightmode .fc_page .fc_faq_q { color: var(--on-dark); }
+    .nightmode .fc_page .fc_stats span,
+    .nightmode .fc_page .fc_auth_stats span,
+    .nightmode .fc_page .fc_mock_sub,
+    .nightmode .fc_page .fc_plat span,
+    .nightmode .fc_page .fc_who span,
+    .nightmode .fc_page .fc_btn_note { color: var(--on-dark-faint); }
+
+    .nightmode .fc_page .fc_auth,
+    .nightmode .fc_page .fc_mock,
+    .nightmode .fc_page .fc_stepcard,
+    .nightmode .fc_page .fc_basis_card,
+    .nightmode .fc_page .fc_pcard,
+    .nightmode .fc_page .fc_pwrite,
+    .nightmode .fc_page .fc_why li,
+    .nightmode .fc_page .fc_quote,
+    .nightmode .fc_page .fc_plat,
+    .nightmode .fc_page .fc_pay,
+    .nightmode .fc_page .fc_toast {
+      background: var(--surface-night-3);
+      border-color: var(--night-line);
     }
-    @media (max-width: 576px) {
-      .si_page .si_hero_stat { flex: 1 1 100%; }
-      .si_page .si_counters_grid { grid-template-columns: minmax(0, 1fr); }
-      .si_page .si_row { flex-direction: column; align-items: flex-start; gap: 8px; }
-      .si_page .si_platforms { display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; }
-      .si_page .si_platforms .nav-link { white-space: nowrap; }
-      .si_page .si_pay_row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nightmode .fc_page .fc_auth_head,
+    .nightmode .fc_page .fc_auth_stats,
+    .nightmode .fc_page .fc_auth_feats,
+    .nightmode .fc_page .fc_mock_top,
+    .nightmode .fc_page .fc_ranges { border-color: var(--night-line); }
+    .nightmode .fc_page .fc_auth_stats,
+    .nightmode .fc_page .fc_tabs,
+    .nightmode .fc_page .fc_ptabs,
+    .nightmode .fc_page .fc_mock_foot,
+    .nightmode .fc_page .fc_ranges span,
+    .nightmode .fc_page .fc_logo,
+    .nightmode .fc_page .fc_auth_feats { background: var(--surface-night-4); }
+    .nightmode .fc_page .fc_tabs > .is_on,
+    .nightmode .fc_page .fc_ptabs button.is_on {
+      background: var(--surface-night-2);
+      color: var(--night-accent);
     }
+    .nightmode .fc_page .fc_auth_stats div,
+    .nightmode .fc_page .fc_faq_item,
+    .nightmode .fc_page .fc_faq_item:first-child { border-color: var(--night-line); }
+    .nightmode .fc_page .fc_input {
+      background: var(--surface-night-2);
+      border-color: var(--night-line-strong);
+    }
+    .nightmode .fc_page .fc_input input { color: var(--on-dark); }
+    .nightmode .fc_page .fc_input input::placeholder { color: var(--on-dark-faint); }
+    .nightmode .fc_page .fc_field > label,
+    .nightmode .fc_page .fc_faq_q:hover { color: var(--on-dark); }
+    .nightmode .fc_page .fc_row label { color: var(--on-dark-muted); }
+    .nightmode .fc_page .fc_support {
+      background: var(--surface-night-2);
+      border-color: var(--night-line);
+      color: var(--on-dark-muted) !important;
+    }
+    .nightmode .fc_page .fc_btn_line {
+      background: var(--surface-night-3);
+      border-color: var(--night-line-strong);
+      color: var(--on-dark) !important;
+    }
+    .nightmode .fc_page .fc_tick,
+    .nightmode .fc_page .fc_step_num,
+    .nightmode .fc_page .fc_stepcard .fc_ico,
+    .nightmode .fc_page .fc_why .fc_ico,
+    .nightmode .fc_page .fc_micro .fc_ico,
+    .nightmode .fc_page .fc_ppanel .fc_price { background: rgba(126, 211, 30, .14); border-color: rgba(126, 211, 30, .2); color: var(--night-accent); }
+    .nightmode .fc_page .fc_part {
+      background: radial-gradient(120% 120% at 20% 10%, rgba(255, 255, 255, .05), transparent 60%), var(--surface-night-4);
+      border-color: var(--night-line);
+      color: var(--night-accent);
+    }
+    .nightmode .fc_page .fc_faq_q .fc_pm { border-color: var(--night-line-strong); }
+    .nightmode .fc_page .fc_faq_q .fc_pm::before,
+    .nightmode .fc_page .fc_faq_q .fc_pm::after { background: var(--on-dark-muted); }
+    .nightmode .fc_page .fc_cta_box {
+      background: radial-gradient(600px 260px at 50% -30%, rgba(185, 251, 34, .12), transparent 70%), var(--surface-night-3);
+      border-color: var(--night-line);
+    }
+    .nightmode .fc_page .fc_basis_card.is_alt { background: var(--surface-night-1); }
+    .nightmode .fc_page .fc_mock_ico { background: rgba(211, 43, 43, .18); color: #ff8f9b; }
+    .nightmode .fc_page .fc_bars i { opacity: .8; }
   </style>
 
-  <div class="si_page">
-
-    <!-- ================================================================ -->
-    <!--  1. HERO + SIGN IN                                               -->
-    <!-- ================================================================ -->
-    <section class="si_hero" id="sex">
-      <div class="container">
-        <div class="si_hero_inner">
-
-          <!-- copy -->
-          <div class="si_hero_copy">
-            <span class="si_eyebrow"><span class="dot"></span> No. #1 SMM Panel since 2022</span>
-            <h1>
-              World's cheapest panel for
-              <span class="grad">real social growth.</span>
-            </h1>
-            <p class="si_lead">
-              <strong>[panel.name]</strong> is a self-serve SMM panel for creators, businesses and
-              resellers. Order followers, likes, views and engagement across every major platform —
-              then track each order from one dashboard.
-            </p>
-
-            <ul class="si_points">
-              <li><i class="fas fa-check"></i> Most orders begin within minutes — track every one live</li>
-              <li><i class="fas fa-check"></i> Transparent pricing from $0.0001 / 1K, $1 minimum</li>
-              <li><i class="fas fa-check"></i> Drip-feed, refill guarantees and 24/7 human support</li>
-            </ul>
-
-            <div class="si_hero_stats">
-              <div class="si_hero_stat"><b>[panel.last_order_id]</b><span>Orders completed</span></div>
-              <div class="si_hero_stat"><b>$0.0001</b><span>Starting price / 1K</span></div>
-              <div class="si_hero_stat"><b>24/7</b><span>Live support</span></div>
-            </div>
-          </div>
-
-          <!-- auth card -->
-          <div class="si_card">
-            <div class="si_card_head">
-              <span class="eyebrow"><span class="dot"></span> Account access</span>
-              <span class="live"><i class="fas fa-circle"></i> LIVE</span>
-            </div>
-
-            <div class="si_tabs">
-              <a href="#sex" class="is_active">Sign in</a>
-              <a href="/signup">Sign up</a>
-            </div>
-
-            <div class="si_card_body">
-              <h2>Welcome back</h2>
-              <p class="si_sub">Sign in to place and track your orders.</p>
-
-              <form method="post" action="">
-                [error_message]
-                [login.form.wrong_enter]
-
-                <div class="si_field">
-                  <label class="si_label" for="username">[login.form.username]</label>
-                  <div class="si_control">
-                    <span class="form_icon"><i class="fas fa-user"></i></span>
-                    <input name="username" class="form-control" id="username" type="text"
-                      placeholder="[login.form.username]" autocomplete="username" />
-                  </div>
-                </div>
-
-                <div class="si_field">
-                  <label class="si_label" for="password">[login.form.password]</label>
-                  <div class="si_control">
-                    <span class="form_icon"><i class="fas fa-lock"></i></span>
-                    <input name="password" class="form-control" id="password" type="password"
-                      placeholder="[login.form.password]" autocomplete="current-password" />
-                    <button type="button" class="si_peek" id="siPeek" aria-label="Show password">
-                      <i class="far fa-eye"></i>
-                    </button>
-                  </div>
-                </div>
-
-                <div class="si_row">
-                  <label for="remembered">
-                    <input type="checkbox" id="remembered" value="1" name="remember_me" checked />
-                    [login.form.remember_me_text]
-                  </label>
-                  <a href="reset-password" class="forget-pass">[login.form.reset_password_button]</a>
-                </div>
-
-                [login.form.csrf_protection]
-
-                <button class="btn btn__home btn__fill w-100 btn_login" type="submit" name="login_btn">
-                  [login.form.submit_button] <i class="fas fa-arrow-right" style="font-size:11px"></i>
-                </button>
-              </form>
-
-              <div class="si_divider">or</div>
-
-              <a href="/tickets" class="si_support">
-                <i class="fas fa-headset"></i> Need help? Contact support
-              </a>
-
-              <p class="si_switch" id="olo">
-                [login.form.signup_text] <a href="signup" class="m-l">[login.form.signup_button]</a>
-              </p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================ -->
-    <!--  2. COUNTERS                                                     -->
-    <!-- ================================================================ -->
-    <section class="si_counters" id="counter">
-      <div class="container">
-        <div class="si_counters_grid">
-          <div class="counter_item">
-            <div class="counter_icon"><i class="fas fa-shopping-cart"></i></div>
-            <div class="counter_count">
-              <h4>[panel.last_order_id]</h4>
-              <h5>Total orders</h5>
-            </div>
-          </div>
-          <div class="counter_item">
-            <div class="counter_icon"><i class="fas fa-tag"></i></div>
-            <div class="counter_count">
-              <h4>$0.0001 / 1K</h4>
-              <h5>Price starting</h5>
-            </div>
-          </div>
-          <div class="counter_item">
-            <div class="counter_icon"><i class="fas fa-headset"></i></div>
-            <div class="counter_count">
-              <h4>24/7</h4>
-              <h5>Fastest support</h5>
-            </div>
-          </div>
-          <div class="counter_item">
-            <div class="counter_icon"><i class="fas fa-users"></i></div>
-            <div class="counter_count">
-              <h4>50k+</h4>
-              <h5>Total users</h5>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================ -->
-    <!--  3. CHEAPEST / WHY US                                            -->
-    <!-- ================================================================ -->
-    <section class="si_section" id="cheapBest">
-      <div class="container">
-        <div class="si_split">
-          <div>
-            <h2>
-              <span class="text__primary">Fastest growing</span> best &amp; cheapest SMM panel since 2022
-            </h2>
-            <p>
-              Looking for the best SMM panel? <strong>[panel.name]</strong> stands out with the
-              cheapest services without compromising on quality. As a leading provider we deliver
-              quick and effective social media growth — join our trusted reseller panel for
-              unbeatable results at great prices.
-            </p>
-
-            <div class="more_cheap">
-              <div class="more_item">
-                <div class="icon"><i class="fas fa-check"></i></div>
-                <h4>Best &amp; high quality social media services.</h4>
-              </div>
-              <div class="more_item">
-                <div class="icon"><i class="fas fa-check"></i></div>
-                <h4>100% money back guarantee.</h4>
-              </div>
-              <div class="more_item">
-                <div class="icon"><i class="fas fa-check"></i></div>
-                <h4>Lowest reseller price guarantee.</h4>
-              </div>
-              <div class="more_item">
-                <div class="icon"><i class="fas fa-check"></i></div>
-                <h4>24/7 live customer support.</h4>
-              </div>
-            </div>
-
-            <div class="banner_btn">
-              <a href="/services" class="btn btn__home btn__fill btn_bob">Our services</a>
-              <a href="/signup" class="btn btn__home btn__nofill btn_bob">Register now</a>
-            </div>
-          </div>
-
-          <div class="si_art">
-            <div class="si_art_card">
-              <div class="row1">
-                <span class="chip"><i class="fas fa-bolt"></i> LIVE ORDER</span>
-                <span class="small">#10482</span>
-              </div>
-              <h3>+10,000 <span style="font-size:14px;font-weight:600">followers</span></h3>
-              <span class="small">Delivery started · 2 minutes ago</span>
-              <div class="si_bars">
-                <span style="height:38%"></span><span style="height:54%"></span>
-                <span style="height:46%"></span><span style="height:72%"></span>
-                <span style="height:64%"></span><span style="height:88%"></span>
-                <span style="height:100%"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================ -->
-    <!--  4. WHY CHOOSE US                                                -->
-    <!-- ================================================================ -->
-    <section class="si_section is_tinted" id="whyChooseUs">
-      <div class="container">
-        <div class="si_split">
-          <div>
-            <h2>Why choose our SMM panel <span class="text__primary">[panel.name]</span></h2>
-            <p>
-              We are committed to offering the best SMM panel services to users worldwide. From
-              managing social media campaigns to enhancing your presence on Facebook, Instagram,
-              Twitter and LinkedIn — we do it all.
-            </p>
-            <p>
-              <strong>Unmatched pricing</strong> — we guarantee to beat any price on the market.
-              Customer happiness is at the core of what we do, and every service request is
-              fulfilled on time with precision.
-            </p>
-          </div>
-
-          <div class="box_wraper">
-            <div class="box_item_wrap">
-              <div class="box_icon"><i class="fas fa-sack-dollar"></i></div>
-              <h4>Affordable pricing</h4>
-              <p>Get started for as low as $0.01. Unbeatable prices for premium services.</p>
-            </div>
-            <div class="box_item_wrap">
-              <div class="box_icon"><i class="far fa-clock"></i></div>
-              <h4>Real-time updates</h4>
-              <p>Stay ahead with accurate, up-to-date order tracking.</p>
-            </div>
-            <div class="box_item_wrap">
-              <div class="box_icon"><i class="fas fa-users"></i></div>
-              <h4>User-friendly dashboard</h4>
-              <p>A simple, intuitive panel that is updated daily for your convenience.</p>
-            </div>
-            <div class="box_item_wrap">
-              <div class="box_icon"><i class="fas fa-headset"></i></div>
-              <h4>24/7 customer support</h4>
-              <p>A dedicated team is available around the clock for any question.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================ -->
-    <!--  5. SERVICES (platform tabs)                                     -->
-    <!-- ================================================================ -->
-    <section class="si_section" id="services_area">
-      <div class="container">
-        <div class="si_sec_head">
-          <h5>Social media panel</h5>
-          <h2>The best and cheapest reseller panel</h2>
-          <p>
-            All kinds of social media marketing services at reseller prices — Instagram, TikTok,
-            Twitter, Facebook, YouTube, SoundCloud and much more, with just a click.
-          </p>
-        </div>
-
-        <div id="services__wraper">
-          <div class="si_platforms_wrap">
-            <ul class="nav si_platforms" id="pills-tab" role="tablist">
-              <li class="nav-item" role="presentation">
-                <button class="nav-link active" id="pills-home-tab" data-toggle="pill" data-target="#pills-home"
-                  type="button" role="tab" aria-controls="pills-home" aria-selected="true">
-                  <i class="fab fa-facebook-f"></i> Facebook
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button class="nav-link" id="pills-profile-tab" data-toggle="pill" data-target="#pills-profile"
-                  type="button" role="tab" aria-controls="pills-profile" aria-selected="false">
-                  <i class="fab fa-instagram"></i> Instagram
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button class="nav-link" id="pills-contact-tab" data-toggle="pill" data-target="#pills-contact"
-                  type="button" role="tab" aria-controls="pills-contact" aria-selected="false">
-                  <i class="fab fa-twitter"></i> Twitter
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button class="nav-link" id="pills-youtube-tab" data-toggle="pill" data-target="#pills-youtube"
-                  type="button" role="tab" aria-controls="pills-youtube" aria-selected="false">
-                  <i class="fab fa-youtube"></i> YouTube
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button class="nav-link" id="pills-tiktok-tab" data-toggle="pill" data-target="#pills-tiktok"
-                  type="button" role="tab" aria-controls="pills-tiktok" aria-selected="false">
-                  <i class="fab fa-tiktok"></i> TikTok
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          <div class="tab-content" id="pills-tabContent">
-            <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
-              <div class="si_tab_panel">
-                <div>
-                  <h3>Boost your Facebook engagement</h3>
-                  <p>
-                    Facebook offers huge opportunities to grow your presence. Increase likes, comments,
-                    shares and overall engagement so your brand reaches a larger audience.
-                    <strong>Thousands of businesses trust our Facebook services.</strong>
-                  </p>
-                  <ul class="si_checks">
-                    <li><i class="fas fa-check"></i> Increase organic reach</li>
-                    <li><i class="fas fa-check"></i> Boost likes and comments on posts</li>
-                    <li><i class="fas fa-check"></i> Gain targeted followers</li>
-                    <li><i class="fas fa-check"></i> Grow your page visibility</li>
-                  </ul>
-                </div>
-                <div class="si_tab_art"><i class="fab fa-facebook"></i></div>
-              </div>
-            </div>
-
-            <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
-              <div class="si_tab_panel">
-                <div>
-                  <h3>Maximize your Instagram reach</h3>
-                  <p>
-                    Instagram is visual — ideal for brands that want to showcase products creatively.
-                    Our services grow followers, engagement and brand awareness.
-                    <strong>Build a loyal Instagram community.</strong>
-                  </p>
-                  <ul class="si_checks">
-                    <li><i class="fas fa-check"></i> Increase followers organically</li>
-                    <li><i class="fas fa-check"></i> Grow your brand visibility</li>
-                    <li><i class="fas fa-check"></i> Boost likes, comments and shares</li>
-                    <li><i class="fas fa-check"></i> Analyze engagement metrics</li>
-                  </ul>
-                </div>
-                <div class="si_tab_art"><i class="fab fa-instagram"></i></div>
-              </div>
-            </div>
-
-            <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab">
-              <div class="si_tab_panel">
-                <div>
-                  <h3>Grow your Twitter presence</h3>
-                  <p>
-                    Perfect for quick updates and building relationships. Get more retweets,
-                    followers and engagement to boost your social influence.
-                    <strong>Make your account stand out.</strong>
-                  </p>
-                  <ul class="si_checks">
-                    <li><i class="fas fa-check"></i> Targeted follower campaigns</li>
-                    <li><i class="fas fa-check"></i> Increase retweets and likes</li>
-                    <li><i class="fas fa-check"></i> Engage with relevant hashtags</li>
-                    <li><i class="fas fa-check"></i> More visibility in trending topics</li>
-                  </ul>
-                </div>
-                <div class="si_tab_art"><i class="fab fa-twitter"></i></div>
-              </div>
-            </div>
-
-            <div class="tab-pane fade" id="pills-youtube" role="tabpanel" aria-labelledby="pills-youtube-tab">
-              <div class="si_tab_panel">
-                <div>
-                  <h3>Boost your YouTube channel</h3>
-                  <p>
-                    YouTube is the second largest search engine. Our services help your videos gain
-                    views, subscribers and engagement so your content gets noticed.
-                    <strong>Grow faster and smarter.</strong>
-                  </p>
-                  <ul class="si_checks">
-                    <li><i class="fas fa-check"></i> Increase subscribers quickly</li>
-                    <li><i class="fas fa-check"></i> Improve video view counts</li>
-                    <li><i class="fas fa-check"></i> Engage your audience with comments</li>
-                    <li><i class="fas fa-check"></i> Analyze channel performance</li>
-                  </ul>
-                </div>
-                <div class="si_tab_art"><i class="fab fa-youtube"></i></div>
-              </div>
-            </div>
-
-            <div class="tab-pane fade" id="pills-tiktok" role="tabpanel" aria-labelledby="pills-tiktok-tab">
-              <div class="si_tab_panel">
-                <div>
-                  <h3>Take your TikTok to the next level</h3>
-                  <p>
-                    TikTok is one of the fastest-growing platforms. Gain followers, likes and
-                    engagement through viral content that lands.
-                    <strong>Elevate your presence today.</strong>
-                  </p>
-                  <ul class="si_checks">
-                    <li><i class="fas fa-check"></i> Grow followers with organic reach</li>
-                    <li><i class="fas fa-check"></i> Increase engagement with trendy content</li>
-                    <li><i class="fas fa-check"></i> Get more views on your videos</li>
-                    <li><i class="fas fa-check"></i> Analyze your TikTok stats</li>
-                  </ul>
-                </div>
-                <div class="si_tab_art"><i class="fab fa-tiktok"></i></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================ -->
-    <!--  6. FAQ                                                          -->
-    <!-- ================================================================ -->
-    <section class="si_section is_tinted" id="faq">
-      <div class="container">
-        <div class="si_sec_head">
-          <h5>[panel.name] asking zone</h5>
-          <h2>Frequently asked questions about SMM panel</h2>
-          <p>Answers to the most common questions — whether you are new here or a long-time user.</p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-6">
-            <div class="faqAcc accordion accordion-flush" id="accordionFlushExample">
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="flush-headingOne">
-                  <button class="accordion-button collapsed" type="button" data-toggle="collapse"
-                    data-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
-                    What is an SMM panel?
-                  </button>
-                </h2>
-                <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne"
-                  data-bs-parent="#accordionFlushExample">
-                  <div class="accordion-body">
-                    A panel that provides social media marketing services — likes, followers, views,
-                    comments and more — to help you grow your social media presence.
-                  </div>
-                </div>
-              </div>
-
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="flush-headingTwo">
-                  <button class="accordion-button collapsed" type="button" data-toggle="collapse"
-                    data-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
-                    Are all payment gateways secure?
-                  </button>
-                </h2>
-                <div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo"
-                  data-bs-parent="#accordionFlushExample">
-                  <div class="accordion-body">
-                    Yes — all gateways are secure and verified. We accept online payment services,
-                    credit cards and debit cards for your convenience.
-                  </div>
-                </div>
-              </div>
-
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="flush-headingThree">
-                  <button class="accordion-button collapsed" type="button" data-toggle="collapse"
-                    data-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
-                    What is a wholesale SMM panel?
-                  </button>
-                </h2>
-                <div id="flush-collapseThree" class="accordion-collapse collapse" aria-labelledby="flush-headingThree"
-                  data-bs-parent="#accordionFlushExample">
-                  <div class="accordion-body">
-                    A wholesale panel offers services at a significantly lower price. Resellers buy in
-                    bulk and sell at a profit.
-                  </div>
-                </div>
-              </div>
-
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="flush-heading4">
-                  <button class="accordion-button collapsed" type="button" data-toggle="collapse"
-                    data-target="#flush-collapse4" aria-expanded="false" aria-controls="flush-collapse4">
-                    Is it safe to use [panel.name]?
-                  </button>
-                </h2>
-                <div id="flush-collapse4" class="accordion-collapse collapse" aria-labelledby="flush-heading4"
-                  data-bs-parent="#accordionFlushExample">
-                  <div class="accordion-body">
-                    Yes. Advanced encryption protects your data and payment information, ensuring safe use.
-                  </div>
-                </div>
-              </div>
-
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="flush-heading5">
-                  <button class="accordion-button collapsed" type="button" data-toggle="collapse"
-                    data-target="#flush-collapse5" aria-expanded="false" aria-controls="flush-collapse5">
-                    Which countries use SMM panels?
-                  </button>
-                </h2>
-                <div id="flush-collapse5" class="accordion-collapse collapse" aria-labelledby="flush-heading5"
-                  data-bs-parent="#accordionFlushExample">
-                  <div class="accordion-body">
-                    SMM panels are used globally. We have clients in the United States, India,
-                    Bangladesh, Pakistan, the United Kingdom, Canada and more.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6">
-            <div class="faqAcc accordion accordion-flush" id="accordionFlushedExample">
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="flush-heading6">
-                  <button class="accordion-button collapsed" type="button" data-toggle="collapse"
-                    data-target="#flush-collapse6" aria-expanded="false" aria-controls="flush-collapse6">
-                    If I am not satisfied, am I eligible for a refund?
-                  </button>
-                </h2>
-                <div id="flush-collapse6" class="accordion-collapse collapse" aria-labelledby="flush-heading6"
-                  data-bs-parent="#accordionFlushedExample">
-                  <div class="accordion-body">
-                    Yes — customer satisfaction is our priority. We offer a 100% money-back guarantee.
-                    Please contact support within 24 hours of delivery with the details.
-                  </div>
-                </div>
-              </div>
-
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="flush-heading7">
-                  <button class="accordion-button collapsed" type="button" data-toggle="collapse"
-                    data-target="#flush-collapse7" aria-expanded="false" aria-controls="flush-collapse7">
-                    Are API and reseller discounts available?
-                  </button>
-                </h2>
-                <div id="flush-collapse7" class="accordion-collapse collapse" aria-labelledby="flush-heading7"
-                  data-bs-parent="#accordionFlushedExample">
-                  <div class="accordion-body">
-                    Yes — we always offer discounts to API users and resellers. Contact support to get yours.
-                  </div>
-                </div>
-              </div>
-
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="flush-heading8">
-                  <button class="accordion-button collapsed" type="button" data-toggle="collapse"
-                    data-target="#flush-collapse8" aria-expanded="false" aria-controls="flush-collapse8">
-                    Can I request a new service?
-                  </button>
-                </h2>
-                <div id="flush-collapse8" class="accordion-collapse collapse" aria-labelledby="flush-heading8"
-                  data-bs-parent="#accordionFlushedExample">
-                  <div class="accordion-body">
-                    Yes — if you need a specific service, contact our support team and we will look into it.
-                  </div>
-                </div>
-              </div>
-
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="flush-heading9">
-                  <button class="accordion-button collapsed" type="button" data-toggle="collapse"
-                    data-target="#flush-collapse9" aria-expanded="false" aria-controls="flush-collapse9">
-                    Does the panel have an affiliate system?
-                  </button>
-                </h2>
-                <div id="flush-collapse9" class="accordion-collapse collapse" aria-labelledby="flush-heading9"
-                  data-bs-parent="#accordionFlushedExample">
-                  <div class="accordion-body">
-                    Yes — join the affiliate program, share your referral link and earn a commission on
-                    every successful referral.
-                  </div>
-                </div>
-              </div>
-
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="flush-heading0">
-                  <button class="accordion-button collapsed" type="button" data-toggle="collapse"
-                    data-target="#flush-collapse0" aria-expanded="false" aria-controls="flush-collapse0">
-                    Is customer support available?
-                  </button>
-                </h2>
-                <div id="flush-collapse0" class="accordion-collapse collapse" aria-labelledby="flush-heading0"
-                  data-bs-parent="#accordionFlushedExample">
-                  <div class="accordion-body">
-                    Yes — support is available on WhatsApp and through tickets, every day from
-                    10:00 AM to 11:59 PM (BD time). On Fridays: 8 PM to 2 AM.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================ -->
-    <!--  7. TESTIMONIALS                                                 -->
-    <!-- ================================================================ -->
-    <section class="si_section" id="testimonialSection">
-      <div class="container">
-        <div class="si_sec_head">
-          <h5>Our clients speak</h5>
-          <h2>What our clients say</h2>
-          <p>Ready to boost your social media presence? Here is what people who already did say.</p>
-        </div>
-
-        <div class="testimonial">
-          <div class="si_quotes">
-            <div class="si_quote">
-              <div class="stars">★★★★★</div>
-              <p>“Ordered 10K Instagram followers and delivery started in under two minutes. The panel is fast and the dashboard is clean.”</p>
-              <div class="who"><span class="av">RH</span><div><b>Rakib H.</b><span>Reseller · Dhaka</span></div></div>
-            </div>
-            <div class="si_quote">
-              <div class="stars">★★★★★</div>
-              <p>“Best prices I found after comparing five panels. Support answered on WhatsApp within a minute.”</p>
-              <div class="who"><span class="av">SM</span><div><b>Sadia M.</b><span>Agency owner</span></div></div>
-            </div>
-            <div class="si_quote">
-              <div class="stars">★★★★★</div>
-              <p>“The API is stable and the drip-feed option is perfect for client campaigns. Been using it for a year.”</p>
-              <div class="who"><span class="av">AK</span><div><b>Arif K.</b><span>API user</span></div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================ -->
-    <!--  8. PAYMENT PARTNERS                                             -->
-    <!-- ================================================================ -->
-    <section id="payment">
-      <div class="container">
-        <div class="si_sec_head">
-          <h5>Our payment partners</h5>
-          <h2>Affordable, fast &amp; reliable SMM reseller services</h2>
-          <p>
-            A seamless payment experience — PayPal, bKash, Nagad, cards, Perfect Money and crypto.
-            One-click deposits with no waiting time.
-          </p>
-        </div>
-
-        <div id="paymentSlider">
-          <div class="si_pay_row">
-            <div class="si_pay"><span><i class="fas fa-mobile-alt"></i>bKash</span></div>
-            <div class="si_pay"><span><i class="fas fa-mobile-alt"></i>Nagad</span></div>
-            <div class="si_pay"><span><i class="fas fa-credit-card"></i>Visa</span></div>
-            <div class="si_pay"><span><i class="fas fa-credit-card"></i>Mastercard</span></div>
-            <div class="si_pay"><span><i class="fab fa-paypal"></i>PayPal</span></div>
-            <div class="si_pay"><span><i class="fab fa-bitcoin"></i>Crypto</span></div>
-            <div class="si_pay"><span><i class="fas fa-money-check"></i>Payoneer</span></div>
-            <div class="si_pay"><span><i class="fas fa-wallet"></i>Perfect Money</span></div>
-            <div class="si_pay"><span><i class="fas fa-university"></i>Paytm</span></div>
-            <div class="si_pay"><span><i class="fas fa-coins"></i>Skrill</span></div>
-            <div class="si_pay"><span><i class="fab fa-cc-paypal"></i>Payeer</span></div>
-            <div class="si_pay"><span><i class="fab fa-btc"></i>Coinbase</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================ -->
-    <!--  9. CTA + panel content                                          -->
-    <!-- ================================================================ -->
+  <!-- ==================================================================== -->
+  <!--  HERO + SIGN IN CARD                                                 -->
+  <!-- ==================================================================== -->
+  <section class="fc_hero" id="sex">
     <div class="container">
-      <div class="si_cta">
-        <div>
-          <h2>Start growing in the next five minutes</h2>
-          <p>Create a free account, add funds from $1 and place your first order.</p>
+      <div class="fc_hero_grid">
+
+        <div class="fc_hero_copy">
+          <span class="fc_eyebrow">
+            <span class="fc_dot"><i class="fas fa-bolt"></i></span>
+            Affordable SMM panel for agencies, creators &amp; resellers
+          </span>
+
+          <h1>One reliable panel for <span class="fc_grad">real social growth.</span></h1>
+
+          <p class="fc_lead">
+            <strong>[panel.name]</strong> is a self-serve SMM panel for creators, businesses and
+            resellers. Order followers, likes, views and engagement across every major platform —
+            then track each order from one dashboard. Affordable, controlled, and built to last.
+          </p>
+
+          <ul class="fc_checks">
+            <li><span class="fc_tick"><i class="fas fa-check"></i></span> Most orders begin within minutes — track every one live</li>
+            <li><span class="fc_tick"><i class="fas fa-check"></i></span> Transparent pricing from $0.001 / 1K, $1 minimum</li>
+            <li><span class="fc_tick"><i class="fas fa-check"></i></span> Drip-feed, refill guarantees and 24/7 support</li>
+          </ul>
+
+          <div class="fc_stats" id="counter">
+            <div><b>[panel.last_order_id]</b><span>Orders since 2014</span></div>
+            <div><b>50K+</b><span>Users</span></div>
+            <div><b>42s</b><span>Avg. order start</span></div>
+          </div>
+
+          <div class="fc_toast">
+            <span class="fc_live"><i></i>LIVE</span>
+            Someone ordered <strong>25K Spotify plays</strong> &nbsp;·&nbsp; 6s ago
+          </div>
         </div>
-        <div class="si_cta_btns">
-          <a href="/signup" class="btn_light">Create account <i class="fas fa-arrow-right" style="font-size:11px"></i></a>
-          <a href="/services" class="btn_outline">Browse services</a>
+
+        <aside class="fc_auth" aria-label="Account access">
+          <div class="fc_auth_head">
+            <span>Account access</span>
+            <span class="fc_live"><i></i>LIVE</span>
+          </div>
+
+          <div class="fc_tabs" role="tablist">
+            <span class="is_on" role="tab" aria-selected="true">Sign in</span>
+            <a href="signup" role="tab" aria-selected="false">Sign up</a>
+          </div>
+
+          <div class="fc_auth_body">
+            <h2>Welcome back</h2>
+            <p class="fc_sub">Sign in to place and track your orders.</p>
+
+            [error_message]
+
+            <form method="post" action="">
+              [login.form.wrong_enter]
+
+              <div class="fc_field">
+                <label for="username">[login.form.username]</label>
+                <div class="fc_input">
+                  <i class="far fa-user"></i>
+                  <input name="username" id="username" type="text" placeholder="Enter your username"
+                    autocomplete="username" required />
+                </div>
+              </div>
+
+              <div class="fc_field">
+                <label for="password">[login.form.password]</label>
+                <div class="fc_input">
+                  <i class="fas fa-lock"></i>
+                  <input name="password" id="password" type="password" placeholder="Enter your password"
+                    autocomplete="current-password" required />
+                  <button type="button" class="fc_peek" id="fcPeek" aria-label="Show password">
+                    <i class="far fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="fc_row">
+                <label for="remembered">
+                  <input type="checkbox" id="remembered" value="1" name="remember_me" checked />
+                  [login.form.remember_me_text]
+                </label>
+                <a href="reset-password">[login.form.reset_password_button]</a>
+              </div>
+
+              [login.form.csrf_protection]
+
+              <button class="fc_submit" type="submit" name="login_btn">
+                [login.form.submit_button] <i class="fas fa-arrow-right"></i>
+              </button>
+            </form>
+
+            <div class="fc_divider">or</div>
+
+            <a href="/tickets" class="fc_support">
+              <i class="fas fa-headset"></i> Need help? Contact support
+            </a>
+
+            <p class="fc_switch" id="olo">
+              [login.form.signup_text] <a href="signup">[login.form.signup_button]</a>
+            </p>
+          </div>
+
+          <div class="fc_auth_stats">
+            <div><b>99.8%</b><span>Completion rate</span></div>
+            <div><b>24/7</b><span>Human support</span></div>
+            <div><b>API</b><span>Ready for volume</span></div>
+            <div><b>Refill</b><span>Eligible services</span></div>
+          </div>
+
+          <ul class="fc_auth_feats">
+            <li><i class="fas fa-bolt"></i> 42-second average start</li>
+            <li><i class="fas fa-shield-alt"></i> 100% secure payments</li>
+            <li><i class="fas fa-headset"></i> 24/7 support</li>
+            <li><i class="fas fa-sync-alt"></i> Refill guarantee</li>
+            <li><i class="fas fa-tag"></i> From $0.001 / 1K</li>
+            <li><i class="fas fa-chart-bar"></i> 12+ years in business</li>
+          </ul>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!--  01 · SEE IT IN ACTION                                               -->
+  <!-- ==================================================================== -->
+  <section class="fc_sec" id="cheapBest">
+    <div class="container">
+      <div class="fc_sec_head">
+        <span class="fc_kicker">01 / See it in action</span>
+        <h2>Pick a platform. Place an order. Watch it climb.</h2>
+        <p>
+          Try the whole flow right here — no account needed. Pick a network, set the amount,
+          and watch your numbers take off.
+        </p>
+      </div>
+
+      <div class="fc_split">
+        <div>
+          <div class="fc_steps">
+            <div class="fc_step">
+              <span class="fc_step_num">01</span>
+              <div>
+                <h3>Pick a network</h3>
+                <p>Instagram, YouTube, TikTok and 12 more — choose where you want to grow.</p>
+              </div>
+            </div>
+            <div class="fc_step">
+              <span class="fc_step_num">02</span>
+              <div>
+                <h3>Choose a service &amp; paste your link</h3>
+                <p>Pick from hundreds of services, drop in your link, set the amount.</p>
+              </div>
+            </div>
+            <div class="fc_step">
+              <span class="fc_step_num">03</span>
+              <div>
+                <h3>Watch it climb</h3>
+                <p>Delivery starts in minutes. Track every order live as your numbers rise.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc_btns">
+            <a href="signup" class="fc_btn fc_btn_fill">
+              Place your first order <i class="fas fa-arrow-right"></i>
+            </a>
+            <span class="fc_btn_note">54M+ orders placed</span>
+          </div>
+        </div>
+
+        <div class="fc_mock" aria-hidden="true">
+          <div class="fc_mock_top">
+            <span class="fc_mock_ico"><i class="fab fa-youtube"></i></span>
+            <div>
+              <b>YouTube subscribers</b>
+              <span>@yourchannel</span>
+            </div>
+            <span class="fc_mock_badge">+218%</span>
+          </div>
+
+          <div class="fc_mock_big">
+            <b>12,840</b>
+            <em>+10,000</em>
+          </div>
+          <div class="fc_mock_sub">subscribers · last 30 days</div>
+
+          <div class="fc_bars">
+            <i style="height:18%"></i><i style="height:26%"></i><i style="height:22%"></i>
+            <i style="height:34%"></i><i style="height:40%"></i><i style="height:33%"></i>
+            <i style="height:48%"></i><i style="height:56%"></i><i style="height:47%"></i>
+            <i style="height:63%"></i><i style="height:72%"></i><i style="height:66%"></i>
+            <i style="height:81%"></i><i style="height:92%"></i><i style="height:86%"></i>
+            <i style="height:100%"></i>
+          </div>
+
+          <div class="fc_ranges">
+            <span class="is_on">NOW</span><span>DAY 7</span><span>DAY 14</span><span>DAY 30</span>
+          </div>
+
+          <div class="fc_mock_foot">
+            <span>0–2 min <b>average start</b></span>
+            <span><i class="fas fa-circle" style="font-size:7px;color:#40a61e"></i> in progress</span>
+          </div>
         </div>
       </div>
 
-      [content_login_2]
-      [content_login_1]
+      <ul class="fc_micro">
+        <li>
+          <span class="fc_ico"><i class="fas fa-chart-line"></i></span>
+          <div><b>Real-time tracking</b><span>Watch start count, progress and remaining update live on every order.</span></div>
+        </li>
+        <li>
+          <span class="fc_ico"><i class="fas fa-tint"></i></span>
+          <div><b>Drip-feed control</b><span>Spread delivery over hours or days so growth looks natural, not spiked.</span></div>
+        </li>
+        <li>
+          <span class="fc_ico"><i class="fas fa-sync-alt"></i></span>
+          <div><b>One-click reorder</b><span>Re-run any past order or save favourites — reordering takes one tap.</span></div>
+        </li>
+        <li>
+          <span class="fc_ico"><i class="fas fa-code"></i></span>
+          <div><b>API &amp; child panels</b><span>Automate at volume or run your own branded panel on our catalogue.</span></div>
+        </li>
+      </ul>
     </div>
+  </section>
 
-  </div>
+  <!-- ==================================================================== -->
+  <!--  02 · HOW IT WORKS                                                   -->
+  <!-- ==================================================================== -->
+  <section class="fc_sec fc_sec_tint">
+    <div class="container">
+      <div class="fc_sec_head fc_center">
+        <span class="fc_kicker">02 / How it works</span>
+        <h2>From sign-up to delivery in minutes</h2>
+        <p>No technical setup, no contracts. Four steps and your order is live.</p>
+      </div>
 
-  <!-- ================================================================== -->
-  <!--  SCRIPTS                                                           -->
-  <!-- ================================================================== -->
+      <div class="fc_cards4">
+        <article class="fc_stepcard">
+          <span class="fc_num">01</span>
+          <span class="fc_ico"><i class="fas fa-user-plus"></i></span>
+          <h3>Create your account</h3>
+          <p>Sign up with a username, email and password in under a minute. Beginners and pros use the same flow.</p>
+        </article>
+        <article class="fc_stepcard">
+          <span class="fc_num">02</span>
+          <span class="fc_ico"><i class="fas fa-wallet"></i></span>
+          <h3>Add funds</h3>
+          <p>Top up your balance from $1 using 15+ secure methods including cards, PayPal and crypto. Funds are ready instantly.</p>
+        </article>
+        <article class="fc_stepcard">
+          <span class="fc_num">03</span>
+          <span class="fc_ico"><i class="fas fa-shopping-cart"></i></span>
+          <h3>Place an order</h3>
+          <p>Pick a service, paste your public link, set the quantity and submit. Optional drip-feed spreads delivery out.</p>
+        </article>
+        <article class="fc_stepcard">
+          <span class="fc_num">04</span>
+          <span class="fc_ico"><i class="fas fa-chart-line"></i></span>
+          <h3>Track &amp; reorder</h3>
+          <p>Watch each order update in real time from your dashboard, and reorder favourites in one click.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!--  03 · THE BASICS                                                     -->
+  <!-- ==================================================================== -->
+  <section class="fc_sec">
+    <div class="container">
+      <div class="fc_sec_head">
+        <span class="fc_kicker">03 / The basics</span>
+        <h2>What is an SMM panel?</h2>
+      </div>
+
+      <div class="fc_basics">
+        <div>
+          <p>
+            An <strong>SMM panel</strong> is a self-serve site where you buy social engagement —
+            followers, likes, views, plays — across every platform and manage it from one
+            dashboard. Pick a service, pay a small amount, and we deliver it.
+          </p>
+          <p>
+            <strong>Two ways to grow.</strong> <strong>Real, active-account engagement</strong>
+            builds lasting social proof with drip-fed delivery and refill guarantees.
+            <strong>High-volume engagement</strong> pushes big numbers fast at the lowest cost
+            per 1,000. Pick whichever fits the campaign.
+          </p>
+          <p>
+            Used well, it's a head start that makes real users more likely to follow and trust an
+            account — a boost on top of good content, not a replacement for it.
+          </p>
+        </div>
+
+        <div class="fc_basis">
+          <div class="fc_basis_card">
+            <header>
+              <b>Real engagement</b>
+              <span>Premium</span>
+            </header>
+            <p style="color: var(--text-muted); font-size: var(--fs-sm);">For lasting social proof</p>
+            <ul>
+              <li><i class="fas fa-check"></i> Real-looking, active accounts</li>
+              <li><i class="fas fa-check"></i> Drip-fed so growth looks natural</li>
+              <li><i class="fas fa-check"></i> Refill guarantee if it dips</li>
+              <li><i class="fas fa-check"></i> Builds lasting social proof</li>
+            </ul>
+          </div>
+
+          <div class="fc_basis_card is_alt">
+            <header>
+              <b>High-volume engagement</b>
+              <span>Budget</span>
+            </header>
+            <p style="color: var(--text-muted); font-size: var(--fs-sm);">For fast, affordable numbers</p>
+            <ul>
+              <li><i class="fas fa-check"></i> Large quantities, instantly</li>
+              <li><i class="fas fa-check"></i> Lowest cost per 1,000</li>
+              <li><i class="fas fa-check"></i> Great for quick social proof</li>
+              <li><i class="fas fa-check"></i> Fast delivery, on demand</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!--  04 · SERVICES (tabs)  + platform logos                              -->
+  <!-- ==================================================================== -->
+  <section class="fc_sec fc_sec_tint" id="services_area">
+    <div class="container">
+      <div class="fc_sec_head">
+        <span class="fc_kicker">04 / SMM services</span>
+        <h2>One panel. Every platform.</h2>
+        <p>
+          Buy followers, likes, views and plays across YouTube, Instagram, TikTok, Spotify and
+          30+ more networks — one balance, reseller rates from $0.001 / 1K.
+        </p>
+      </div>
+
+      <div class="fc_ptabs" id="pills-tab" role="tablist">
+        <button type="button" class="is_on" data-fc-tab="pills-facebook" role="tab">
+          <i class="fab fa-facebook-f"></i> Facebook
+        </button>
+        <button type="button" data-fc-tab="pills-instagram" role="tab">
+          <i class="fab fa-instagram"></i> Instagram
+        </button>
+        <button type="button" data-fc-tab="pills-twitter" role="tab">
+          <i class="fab fa-twitter"></i> Twitter
+        </button>
+        <button type="button" data-fc-tab="pills-youtube" role="tab">
+          <i class="fab fa-youtube"></i> YouTube
+        </button>
+        <button type="button" data-fc-tab="pills-tiktok" role="tab">
+          <i class="fab fa-tiktok"></i> TikTok
+        </button>
+      </div>
+
+      <div id="pills-tabContent">
+        <div class="fc_ppanel is_on" id="pills-facebook" role="tabpanel">
+          <div class="fc_pcard">
+            <div>
+              <h3>Facebook likes, followers &amp; views</h3>
+              <p>
+                Page likes and followers build instant authority for a new page, while post likes
+                and video views push content into more feeds — ideal for businesses running
+                organic and paid together.
+              </p>
+              <ul class="fc_checks">
+                <li><span class="fc_tick"><i class="fas fa-check"></i></span> Page likes, post likes, video views</li>
+                <li><span class="fc_tick"><i class="fas fa-check"></i></span> Gradual delivery for a natural curve</li>
+                <li><span class="fc_tick"><i class="fas fa-check"></i></span> Refill on eligible services</li>
+              </ul>
+              <span class="fc_price"><i class="fas fa-tag"></i> from $0.05 / 1K</span>
+            </div>
+            <div class="fc_part">
+              <i class="fab fa-facebook"></i>
+              <span>Facebook</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc_ppanel" id="pills-instagram" role="tabpanel">
+          <div class="fc_pcard">
+            <div>
+              <h3>Instagram followers, likes &amp; reels views</h3>
+              <p>
+                Start with a follower order to fix the empty-profile problem, then layer Reels
+                views, likes and saves onto your best content so the algorithm tests it with a
+                wider real audience.
+              </p>
+              <ul class="fc_checks">
+                <li><span class="fc_tick"><i class="fas fa-check"></i></span> Followers, likes, saves, reel views</li>
+                <li><span class="fc_tick"><i class="fas fa-check"></i></span> Drip-feed to keep growth natural</li>
+                <li><span class="fc_tick"><i class="fas fa-check"></i></span> Story views and comments available</li>
+              </ul>
+              <span class="fc_price"><i class="fas fa-tag"></i> from $0.04 / 1K</span>
+            </div>
+            <div class="fc_part">
+              <i class="fab fa-instagram"></i>
+              <span>Instagram</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc_ppanel" id="pills-twitter" role="tabpanel">
+          <div class="fc_pcard">
+            <div>
+              <h3>Twitter / X followers, retweets &amp; views</h3>
+              <p>
+                Followers give a new profile credibility from the first visit, while likes,
+                retweets and impressions help a thread travel further than it would on its own.
+              </p>
+              <ul class="fc_checks">
+                <li><span class="fc_tick"><i class="fas fa-check"></i></span> Followers, likes, retweets, impressions</li>
+                <li><span class="fc_tick"><i class="fas fa-check"></i></span> Gradual delivery, no sudden spikes</li>
+                <li><span class="fc_tick"><i class="fas fa-check"></i></span> Works with public profiles only</li>
+              </ul>
+              <span class="fc_price"><i class="fas fa-tag"></i> from $0.03 / 1K</span>
+            </div>
+            <div class="fc_part">
+              <i class="fab fa-twitter"></i>
+              <span>Twitter</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc_ppanel" id="pills-youtube" role="tabpanel">
+          <div class="fc_pcard">
+            <div>
+              <h3>YouTube views, watch time &amp; subscribers</h3>
+              <p>
+                A long game built on views, watch time and subscribers. We deliver gradually over
+                days, so an upload gains real momentum — and you cross monetization thresholds
+                without the spike YouTube penalises.
+              </p>
+              <ul class="fc_checks">
+                <li><span class="fc_tick"><i class="fas fa-check"></i></span> Views, watch hours, likes, subscribers</li>
+                <li><span class="fc_tick"><i class="fas fa-check"></i></span> Spread over days for a safe curve</li>
+                <li><span class="fc_tick"><i class="fas fa-check"></i></span> Monetization-safe delivery options</li>
+              </ul>
+              <span class="fc_price"><i class="fas fa-tag"></i> from $0.10 / 1K</span>
+            </div>
+            <div class="fc_part">
+              <i class="fab fa-youtube"></i>
+              <span>YouTube</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc_ppanel" id="pills-tiktok" role="tabpanel">
+          <div class="fc_pcard">
+            <div>
+              <h3>TikTok views, likes &amp; followers</h3>
+              <p>
+                TikTok lives on early signals. A burst of views and likes in the first hours tells
+                the For You feed a clip is worth pushing. Order right after you post and let
+                watch-through do the rest.
+              </p>
+              <ul class="fc_checks">
+                <li><span class="fc_tick"><i class="fas fa-check"></i></span> Views, likes, shares, followers</li>
+                <li><span class="fc_tick"><i class="fas fa-check"></i></span> Hourly start options for fresh posts</li>
+                <li><span class="fc_tick"><i class="fas fa-check"></i></span> Cheap rates for volume campaigns</li>
+              </ul>
+              <span class="fc_price"><i class="fas fa-tag"></i> from $0.01 / 1K</span>
+            </div>
+            <div class="fc_part">
+              <i class="fab fa-tiktok"></i>
+              <span>TikTok</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- platform logos: paste an <img> inside .fc_logo to replace the icon -->
+      <div class="fc_grid8">
+        <div class="fc_plat">
+          <span class="fc_logo"><i class="fab fa-youtube"></i></span>
+          <div><b>YouTube</b><span>from $0.10 / 1K</span></div>
+        </div>
+        <div class="fc_plat">
+          <span class="fc_logo"><i class="fab fa-instagram"></i></span>
+          <div><b>Instagram</b><span>from $0.04 / 1K</span></div>
+        </div>
+        <div class="fc_plat">
+          <span class="fc_logo"><i class="fab fa-tiktok"></i></span>
+          <div><b>TikTok</b><span>from $0.01 / 1K</span></div>
+        </div>
+        <div class="fc_plat">
+          <span class="fc_logo"><i class="fab fa-facebook-f"></i></span>
+          <div><b>Facebook</b><span>from $0.05 / 1K</span></div>
+        </div>
+        <div class="fc_plat">
+          <span class="fc_logo"><i class="fab fa-spotify"></i></span>
+          <div><b>Spotify</b><span>from $0.06 / 1K</span></div>
+        </div>
+        <div class="fc_plat">
+          <span class="fc_logo"><i class="fab fa-telegram-plane"></i></span>
+          <div><b>Telegram</b><span>from $0.02 / 1K</span></div>
+        </div>
+        <div class="fc_plat">
+          <span class="fc_logo"><i class="fab fa-twitter"></i></span>
+          <div><b>Twitter (X)</b><span>from $0.03 / 1K</span></div>
+        </div>
+        <div class="fc_plat">
+          <span class="fc_logo"><i class="fas fa-plus"></i></span>
+          <div><b>More platforms</b><span>from 30+ networks</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!--  SMM panels by platform                                              -->
+  <!-- ==================================================================== -->
+  <section class="fc_sec">
+    <div class="container">
+      <div class="fc_sec_head">
+        <h2>SMM panels by platform</h2>
+        <p>Each network grows differently. Here's how to use [panel.name] for the platforms that matter most.</p>
+      </div>
+
+      <div class="fc_grid2">
+        <article class="fc_pwrite">
+          <header>
+            <span class="fc_logo"><i class="fab fa-youtube"></i></span>
+            <h3>YouTube SMM panel</h3>
+          </header>
+          <p>
+            A long game built on views, watch time and subscribers. We deliver gradually over days,
+            so an upload gains real momentum — and you cross monetization thresholds without the
+            spike YouTube penalises.
+          </p>
+        </article>
+
+        <article class="fc_pwrite">
+          <header>
+            <span class="fc_logo"><i class="fab fa-instagram"></i></span>
+            <h3>Instagram SMM panel</h3>
+          </header>
+          <p>
+            Start with a follower order to fix the empty-profile problem, then layer Reels views,
+            likes and saves onto your best content so the algorithm tests it with a wider real
+            audience.
+          </p>
+        </article>
+
+        <article class="fc_pwrite">
+          <header>
+            <span class="fc_logo"><i class="fab fa-tiktok"></i></span>
+            <h3>TikTok SMM panel</h3>
+          </header>
+          <p>
+            TikTok lives on early signals. A burst of views and likes in the first hours tells the
+            For You feed a clip is worth pushing. Order right after you post and let watch-through
+            do the rest.
+          </p>
+        </article>
+
+        <article class="fc_pwrite">
+          <header>
+            <span class="fc_logo"><i class="fab fa-facebook-f"></i></span>
+            <h3>Facebook SMM panel</h3>
+          </header>
+          <p>
+            Page likes and followers build instant authority for a new page, while post likes and
+            video views push content into more feeds — ideal for businesses running organic and
+            paid together.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!--  05 · WHY US                                                         -->
+  <!-- ==================================================================== -->
+  <section class="fc_sec fc_sec_tint" id="whyChooseUs">
+    <div class="container">
+      <div class="fc_sec_head">
+        <span class="fc_kicker">05 / Why [panel.name]</span>
+        <h2>Built to balance price, speed &amp; trust</h2>
+        <p>
+          Thousands of creators and agencies rely on us to grow consistently — transparent pricing,
+          fast processing, and engagement that holds.
+        </p>
+      </div>
+
+      <ul class="fc_why">
+        <li>
+          <span class="fc_ico"><i class="fas fa-tag"></i></span>
+          <h3>Genuinely affordable</h3>
+          <p>Services start from $0.001 / 1K with a $1 minimum and no hidden fees. Every price is shown before you confirm.</p>
+        </li>
+        <li>
+          <span class="fc_ico"><i class="fas fa-bolt"></i></span>
+          <h3>Fast processing</h3>
+          <p>Most orders begin within minutes of submission. Our system keeps delivery moving without delays.</p>
+        </li>
+        <li>
+          <span class="fc_ico"><i class="fas fa-shield-alt"></i></span>
+          <h3>Quality that holds</h3>
+          <p>We use accounts that look and behave like real people, so the engagement you pay for is far less likely to be purged.</p>
+        </li>
+        <li>
+          <span class="fc_ico"><i class="fas fa-sync-alt"></i></span>
+          <h3>Refill guarantees</h3>
+          <p>Eligible services carry a refill window. If numbers dip within that period, we top them back up at no extra cost.</p>
+        </li>
+        <li>
+          <span class="fc_ico"><i class="fas fa-headset"></i></span>
+          <h3>24/7 support</h3>
+          <p>A real support team answers around the clock via ticket, WhatsApp and Telegram — not a contact form into the void.</p>
+        </li>
+        <li>
+          <span class="fc_ico"><i class="fas fa-chart-line"></i></span>
+          <h3>Real-time dashboard</h3>
+          <p>Track every order live, review history, and manage your whole catalogue from one balance and one login.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!--  06 · RESELLERS                                                      -->
+  <!-- ==================================================================== -->
+  <section class="fc_sec">
+    <div class="container">
+      <div class="fc_band">
+        <div class="fc_band_grid">
+          <div>
+            <span class="fc_kicker">06 / For resellers</span>
+            <h2>Start your own SMM panel with a child panel</h2>
+            <p>
+              A child panel is a fully branded copy of [panel.name] that you run under your own
+              name and prices. Your customers order and pay you; we fulfil every order in the
+              background — no coding, no inventory.
+            </p>
+            <ul class="fc_band_list">
+              <li><i class="fas fa-check"></i> Free branded child panel</li>
+              <li><i class="fas fa-check"></i> Set your own retail prices</li>
+              <li><i class="fas fa-check"></i> API access for automation</li>
+              <li><i class="fas fa-check"></i> Up to 15% deposit bonus</li>
+            </ul>
+            <div class="fc_btns">
+              <a href="signup" class="fc_btn fc_btn_fill">Launch a child panel <i class="fas fa-arrow-right"></i></a>
+              <a href="/api" class="fc_btn fc_btn_line">View API docs</a>
+            </div>
+          </div>
+
+          <div class="fc_childcard">
+            <b>Your own panel</b>
+            <span>yourbrand.com</span>
+            <ul>
+              <li><span>Active orders</span><b>1,284</b></li>
+              <li><span>Balance</span><b>$2,410</b></li>
+              <li><span>Margin today</span><b>+34%</b></li>
+              <li><span>Fulfilment</span><b>Automatic</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!--  07 · TESTIMONIALS                                                   -->
+  <!-- ==================================================================== -->
+  <section class="fc_sec fc_sec_tint" id="testimonialSection">
+    <div class="container">
+      <div class="fc_sec_head fc_center">
+        <span class="fc_kicker">07 / Testimonials</span>
+        <h2>What our customers say</h2>
+      </div>
+
+      <div class="fc_quotes">
+        <figure class="fc_quote">
+          <div class="fc_stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <blockquote>
+            I started my own panel with the child panel and was taking client orders the same day.
+            The wholesale rates leave me a healthy margin and fulfilment is fully hands-off.
+          </blockquote>
+          <figcaption class="fc_who">
+            <span class="fc_av">P</span>
+            <div><b>Priya Nair</b><span>Reseller, Mumbai</span></div>
+          </figcaption>
+        </figure>
+
+        <figure class="fc_quote">
+          <div class="fc_stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <blockquote>
+            I was stuck just under the 4,000 watch-hour mark. The gradual watch-time delivery got
+            my channel over the hump without any of the spikes I was worried about.
+          </blockquote>
+          <figcaption class="fc_who">
+            <span class="fc_av">D</span>
+            <div><b>Daniel Okoro</b><span>YouTube creator</span></div>
+          </figcaption>
+        </figure>
+
+        <figure class="fc_quote">
+          <div class="fc_stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <blockquote>
+            We run a dozen client accounts through the API now. Orders that used to take an
+            afternoon are automated, and the refill guarantee means far fewer support tickets.
+          </blockquote>
+          <figcaption class="fc_who">
+            <span class="fc_av">A</span>
+            <div><b>Aisha Rahman</b><span>Agency owner</span></div>
+          </figcaption>
+        </figure>
+
+        <figure class="fc_quote">
+          <div class="fc_stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <blockquote>
+            Released a single and needed a nudge on release day. The Spotify plays looked natural
+            and my real monthly listeners actually climbed after. Cheap and it stuck.
+          </blockquote>
+          <figcaption class="fc_who">
+            <span class="fc_av">M</span>
+            <div><b>Marco Rossi</b><span>Musician</span></div>
+          </figcaption>
+        </figure>
+
+        <figure class="fc_quote">
+          <div class="fc_stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <blockquote>
+            The empty-profile problem was killing me on a new account. A small follower order fixed
+            the first impression and my real growth finally started compounding.
+          </blockquote>
+          <figcaption class="fc_who">
+            <span class="fc_av">S</span>
+            <div><b>Sana Khan</b><span>Instagram creator</span></div>
+          </figcaption>
+        </figure>
+
+        <figure class="fc_quote">
+          <div class="fc_stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <blockquote>
+            Support answered on WhatsApp at 2am when I pasted the wrong link. Fixed in minutes.
+            For the price, the reliability genuinely surprised me.
+          </blockquote>
+          <figcaption class="fc_who">
+            <span class="fc_av">T</span>
+            <div><b>Tomas Vidal</b><span>Small business</span></div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!--  08 · FAQ                                                            -->
+  <!-- ==================================================================== -->
+  <section class="fc_sec" id="faq">
+    <div class="container">
+      <div class="fc_sec_head fc_center">
+        <span class="fc_kicker">08 / FAQ</span>
+        <h2>SMM panel questions, answered</h2>
+      </div>
+
+      <div class="fc_faq" id="accordionFlushExample">
+
+        <div class="fc_faq_item">
+          <button type="button" class="fc_faq_q" aria-expanded="false">
+            How do I choose a reliable SMM panel? <span class="fc_pm"></span>
+          </button>
+          <div class="fc_faq_a">
+            Judge the quality of the accounts, not just the price. Two panels can both list 1,000
+            followers at very different prices — the difference is the source. Look for drip-feed
+            delivery and a refill guarantee, never use a panel that asks for your password, and
+            test with a small order on your own profile before you scale.
+          </div>
+        </div>
+
+        <div class="fc_faq_item">
+          <button type="button" class="fc_faq_q" aria-expanded="false">
+            Is [panel.name] the cheapest panel? <span class="fc_pm"></span>
+          </button>
+          <div class="fc_faq_a">
+            Not always the cheapest per follower, and that's deliberate. Rock-bottom pricing
+            usually means bot accounts that get purged in a week, so you pay twice. We price for
+            delivery that sticks, back it with a refill guarantee, and keep rates low by buying at
+            scale. Compare us on cost per result that survives 30 days.
+          </div>
+        </div>
+
+        <div class="fc_faq_item">
+          <button type="button" class="fc_faq_q" aria-expanded="false">
+            What do drip-feed, refill and non-drop mean? <span class="fc_pm"></span>
+          </button>
+          <div class="fc_faq_a">
+            Drip-feed releases your order gradually — say 100 followers a day instead of 1,000 at
+            once — so growth looks organic. Refill means if some of the followers or likes fall off
+            within the guarantee window, we top them back up at no extra charge. Non-drop refers to
+            services sourced from higher-retention accounts that are far less likely to disappear
+            in the first place.
+          </div>
+        </div>
+
+        <div class="fc_faq_item">
+          <button type="button" class="fc_faq_q" aria-expanded="false">
+            Is it safe and legal to use an SMM panel? <span class="fc_pm"></span>
+          </button>
+          <div class="fc_faq_a">
+            Buying engagement isn't illegal, but it can breach a platform's terms of service, so
+            the risk is account-level, not legal. You lower that risk by never sharing your
+            password — a legitimate panel only needs your public profile URL or post link — and by
+            using drip-feed so growth looks natural. Start small, watch how your account responds,
+            then scale.
+          </div>
+        </div>
+
+        <div class="fc_faq_item">
+          <button type="button" class="fc_faq_q" aria-expanded="false">
+            Can I resell services to my own clients? <span class="fc_pm"></span>
+          </button>
+          <div class="fc_faq_a">
+            Yes — a large share of our users are agencies and freelancers doing exactly that. You
+            order at panel rates, set your own retail price, and keep the margin, while your
+            clients only ever see your brand. The same catalog, drip-feed options and refill
+            guarantee apply whether the order is for you or a client.
+          </div>
+        </div>
+
+        <div class="fc_faq_item">
+          <button type="button" class="fc_faq_q" aria-expanded="false">
+            How fast will I see results, and what should I expect? <span class="fc_pm"></span>
+          </button>
+          <div class="fc_faq_a">
+            Most orders begin processing within minutes and, with drip-feed enabled, complete over
+            hours to a few days depending on size. Expect a smooth, steady climb rather than an
+            overnight jump — that's the point, since sudden spikes look artificial. A small amount
+            of drop-off is normal, which is what the refill guarantee covers.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!--  PAYMENTS                                                            -->
+  <!-- ==================================================================== -->
+  <section class="fc_sec fc_sec_tint" id="payment">
+    <div class="container">
+      <div class="fc_pay_wrap">
+        <div>
+          <h2>Secure checkout</h2>
+          <p>
+            15+ local and international methods, instant crediting. <strong>[panel.name]</strong>
+            never stores your card details.
+          </p>
+        </div>
+
+        <!-- swap any .fc_logo / tile icon for an <img> when you have the asset -->
+        <div class="fc_pay_grid" id="paymentSlider">
+          <div class="fc_pay"><i class="fab fa-cc-visa"></i><span>Visa</span></div>
+          <div class="fc_pay"><i class="fab fa-cc-mastercard"></i><span>Mastercard</span></div>
+          <div class="fc_pay"><i class="fab fa-cc-amex"></i><span>Amex</span></div>
+          <div class="fc_pay"><i class="fab fa-cc-paypal"></i><span>PayPal</span></div>
+          <div class="fc_pay"><i class="fab fa-cc-stripe"></i><span>Stripe</span></div>
+          <div class="fc_pay"><i class="fas fa-mobile-alt"></i><span>bKash</span></div>
+          <div class="fc_pay"><i class="fas fa-money-bill-wave"></i><span>Nagad</span></div>
+          <div class="fc_pay"><i class="fab fa-google-wallet"></i><span>UPI</span></div>
+          <div class="fc_pay"><i class="fab fa-bitcoin"></i><span>Bitcoin</span></div>
+          <div class="fc_pay"><i class="fas fa-coins"></i><span>USDT</span></div>
+          <div class="fc_pay"><i class="fab fa-ethereum"></i><span>Ethereum</span></div>
+          <div class="fc_pay"><i class="fab fa-alipay"></i><span>Alipay</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!--  CLOSING CTA                                                         -->
+  <!-- ==================================================================== -->
+  <section class="fc_cta">
+    <div class="container">
+      <div class="fc_cta_box">
+        <span class="fc_kicker">Get started</span>
+        <h2>Start growing in 5 minutes</h2>
+        <p>
+          Create a free account, add funds from $1, and place your first order. No contracts,
+          no monthly fees.
+        </p>
+        <div class="fc_btns" style="margin-top: 4px">
+          <a href="signup" class="fc_btn fc_btn_fill">Create account <i class="fas fa-arrow-right"></i></a>
+          <a href="/services" class="fc_btn fc_btn_line">Browse services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">[content_login_2] [content_login_1]</div>
+
   <script>
-    /* password peek */
+    /* page interactions — vanilla, so they work with or without Bootstrap JS */
     (function () {
-      var peek = document.getElementById("siPeek");
-      var input = document.getElementById("password");
-      if (!peek || !input) return;
+      /* password peek */
+      var peek = document.getElementById("fcPeek");
+      var pw = document.getElementById("password");
+      if (peek && pw) {
+        peek.addEventListener("click", function () {
+          var show = pw.type === "password";
+          pw.type = show ? "text" : "password";
+          peek.setAttribute("aria-label", show ? "Hide password" : "Show password");
+          var i = peek.querySelector("i");
+          if (i) i.className = show ? "far fa-eye-slash" : "far fa-eye";
+        });
+      }
 
-      peek.addEventListener("click", function () {
-        var show = input.type === "password";
-        input.type = show ? "text" : "password";
-        var icon = peek.querySelector("i");
-        if (icon) { icon.className = show ? "far fa-eye-slash" : "far fa-eye"; }
+      /* platform tabs */
+      var tabBtns = document.querySelectorAll(".fc_ptabs button[data-fc-tab]");
+      var panels = document.querySelectorAll("#pills-tabContent .fc_ppanel");
+      Array.prototype.forEach.call(tabBtns, function (btn) {
+        btn.addEventListener("click", function () {
+          Array.prototype.forEach.call(tabBtns, function (b) { b.classList.remove("is_on"); });
+          btn.classList.add("is_on");
+          Array.prototype.forEach.call(panels, function (p) { p.classList.remove("is_on"); });
+          var target = document.getElementById(btn.getAttribute("data-fc-tab"));
+          if (target) target.classList.add("is_on");
+        });
+      });
+
+      /* faq accordion */
+      var items = document.querySelectorAll("#accordionFlushExample .fc_faq_item");
+      Array.prototype.forEach.call(items, function (item) {
+        var q = item.querySelector(".fc_faq_q");
+        if (!q) return;
+        q.addEventListener("click", function () {
+          var open = item.classList.contains("is_open");
+          Array.prototype.forEach.call(items, function (o) {
+            o.classList.remove("is_open");
+            var b = o.querySelector(".fc_faq_q");
+            if (b) b.setAttribute("aria-expanded", "false");
+          });
+          if (!open) {
+            item.classList.add("is_open");
+            q.setAttribute("aria-expanded", "true");
+          }
+        });
       });
     })();
   </script>
-
 </section>
 
 [content_footer]
