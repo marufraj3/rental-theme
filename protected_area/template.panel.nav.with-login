@@ -1,5 +1,5 @@
 <div class="main_container header_toggling" id="main_container">
-    <div class="sidebar">
+    <div class="sidebar" id="rpSidebar">
       <button class="btn_nav_close" onclick="toggleSidebar()">
         <i class="far fa-times-circle"></i>
       </button>
@@ -15,7 +15,7 @@
           </div>
           <div class="total_data">
             <div class="user_wrap">
-              <div class="v2_avatar">
+              <div class="v2_avatar user_avatar_wrap">
                 <img
                   src="https://i.imgur.com/Yj8AYHG.png"
                   class="img-fluid"
@@ -42,7 +42,7 @@
         </div>
       </div>
       <div class="sidebar_bottom">
-        <div class="sidebar_menu">
+        <div class="sidebar_menu" id="rpSidebarMenu">
           [panel.main_nav_drop_down]
           <!-- Show More Btn Codes End -->
         </div>
@@ -59,16 +59,16 @@
           </div>
           <div class="item"></div>
           <div class="item user_settings">
-            <div class="curency" style="margin: auto; padding-top: 15px;">[panel.currency_nav_drop_down]</div>
+            <div class="curency">[panel.currency_nav_drop_down]</div>
   
-            <a href="javascript:void(0)" class="day_night_btn" id="toggle-btn">
+            <a href="javascript:void(0)" class="day_night_btn" id="toggle-btn" role="button" aria-label="Toggle dark mode">
               <span class="active_circle"></span>
              
               <span class="day_mode"><i class="fas fa-sun"></i></span>
   
               <span class="night_mode"> <i class="fas fa-moon"></i> </span>
             </a>
-            <div class="dropdown">
+            <div class="dropdown user_profiles_drop">
               <button
                 class="btn btn-secondary dropdown-toggle btn_profiles"
                 type="button"
@@ -133,61 +133,81 @@
     </div>
     <script>
       function toggleSidebar() {
-        let toggleSidebar = document.querySelectorAll(".main_container");
-      
-        for (const box of toggleSidebar) {
-          box.classList.toggle("toogle_sidebar")
+        var containers = document.querySelectorAll(".main_container");
+
+        for (var i = 0; i < containers.length; i++) {
+          containers[i].classList.toggle("toogle_sidebar");
         }
       }
     </script>
     <script>
-      if(document.querySelector(".authorized")){
-  
-        const toggleBtn = document.getElementById("toggle-btn");
-        const theme = document.body;
-        let darkMode = localStorage.getItem("dark-mode");
-    
-        const enableDarkMode = () => {
-          theme.classList.add("nightmode");
-          theme.classList.remove("lightmode");
-          toggleBtn.classList.remove("dark-mode-toggle");
-          localStorage.setItem("mode", "nightmode");
-        };
-    
-        const disableDarkMode = () => {
-          theme.classList.remove("nightmode");
-          theme.classList.add("lightmode");
-         
-          localStorage.setItem("mode", "disabled");
-        };
-    
-        if (localStorage.getItem("mode") === "nightmode") {
-          enableDarkMode();
+      /* Profile dropdown: Bootstrap toggles `.show` on the `.dropdown`, the
+         stylesheet reveals #userProMenu from there. Close on outside click. */
+      document.addEventListener("click", function (e) {
+        var toggle = e.target.closest(".user_profiles_drop .btn_profiles");
+        var menu = document.getElementById("userProMenu");
+        if (!menu) return;
+
+        var wrapper = menu.closest(".dropdown");
+
+        if (toggle && wrapper) {
+          e.preventDefault();
+          wrapper.classList.toggle("show");
+          menu.classList.toggle("show", wrapper.classList.contains("show"));
+          return;
         }
-    
-        toggleBtn.addEventListener("click", (e) => {
-          darkMode = localStorage.getItem("mode"); // update darkMode when clicked
-          if (darkMode === "disabled") {
-            enableDarkMode();
-          } else {
-            disableDarkMode();
-          }
+        if (!e.target.closest("#userProMenu") && wrapper) {
+          wrapper.classList.remove("show");
+          menu.classList.remove("show");
+        }
+      });
+    </script>
+    <script>
+      /* Day / night switch.
+         Persisted in localStorage under "mode" ("nightmode" | "disabled").
+         Everything below is null-safe: this partial also renders on pages
+         that do not have the toggle. */
+      (function () {
+        var root = document.body;
+        var toggleBtn = document.getElementById("toggle-btn");
+
+        function enableDarkMode() {
+          root.classList.add("nightmode");
+          root.classList.remove("lightmode");
+          try { localStorage.setItem("mode", "nightmode"); } catch (e) {}
+        }
+
+        function disableDarkMode() {
+          root.classList.remove("nightmode");
+          root.classList.add("lightmode");
+          try { localStorage.setItem("mode", "disabled"); } catch (e) {}
+        }
+
+        if (!document.querySelector(".authorized")) return;
+
+        var stored = null;
+        try { stored = localStorage.getItem("mode"); } catch (e) {}
+        if (stored === "nightmode") enableDarkMode();
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            if (root.classList.contains("nightmode")) {
+              disableDarkMode();
+            } else {
+              enableDarkMode();
+            }
+          });
+        }
+
+        /* keep the stored preference applied once jQuery finishes loading */
+        window.addEventListener("load", function () {
+          var mode = null;
+          try { mode = localStorage.getItem("mode"); } catch (e) {}
+          if (mode === "nightmode") enableDarkMode();
+          if (mode === "disabled") disableDarkMode();
         });
-      }
-  
-  
-      $(document).ready(function(){
-        if(localStorage.getItem("mode")){
-      darkMode = localStorage.getItem("mode"); // update darkMode when clicked
-          if (darkMode === "disabled") {
-            enableDarkMode();
-          } else {
-            disableDarkMode();
-          }
-    }
-      })
-   
-    
+      })();
     </script>
   </div>
   
