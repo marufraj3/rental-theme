@@ -1,74 +1,453 @@
+<!-- ============================================================================
+     PUBLIC NAVBAR · self contained
+     ----------------------------------------------------------------------------
+     Markup + CSS + JS in one file. No Bootstrap class, no layout.rental class
+     is required: if this file is dropped in on its own, it still renders and
+     still collapses on phones.
+
+     Panel placeholders used (exactly once each):
+       [panel.panel_icon]          logo from panel settings
+       [panel.name]                panel name
+       [panel.main_nav_drop_down]  menu items from template.main_nav.wrapper
+
+     One menu list only — on desktop the sheet becomes transparent and the
+     list flows inline; on phones the same list becomes the slide-down sheet.
+     ============================================================================ -->
+<style>
+  /* ---------- tokens (own scope, no dependency on the layout) ------------- */
+  .fc_nav {
+    --nv-surface: #ffffff;
+    --nv-glass: rgba(255, 255, 255, .88);
+    --nv-ink: #10251a;
+    --nv-muted: #52705c;
+    --nv-faint: #6c8974;
+    --nv-line: #d8e8db;
+    --nv-line-strong: #cfe3d3;
+    --nv-brand: #087825;
+    --nv-brand-deep: #006528;
+    --nv-brand-soft: #e6f5e9;
+    --nv-night-surface: #0b1f14;
+    --nv-night-ink: #effaf1;
+    --nv-night-muted: #a7c4ae;
+    --nv-night-line: #1f4030;
+    --nv-night-accent: #8ce99a;
+    --nv-grad: linear-gradient(315deg, #006528 0%, #087825 22%, #238e22 48%, #40a61e 70%, #7ed31e 100%);
+    --nv-r-sm: 10px;
+    --nv-r: 14px;
+    --nv-pill: 999px;
+    --nv-ease: cubic-bezier(.22, .61, .36, 1);
+    --nv-bar-h: 70px;
+
+    position: sticky;
+    top: 0;
+    z-index: 1040;
+    background: var(--nv-glass);
+    border-bottom: 1px solid var(--nv-line);
+    box-shadow: 0 1px 2px rgba(0, 101, 40, .05);
+    -webkit-backdrop-filter: saturate(170%) blur(16px);
+    backdrop-filter: saturate(170%) blur(16px);
+    font-family: inherit;
+    line-height: 1.5;
+  }
+  .fc_nav,
+  .fc_nav * { box-sizing: border-box; }
+  .fc_nav ul,
+  .fc_nav li { list-style: none; margin: 0; padding: 0; }
+  .fc_nav a { text-decoration: none; }
+  .fc_nav img { display: block; max-height: 36px; max-width: 100%; width: auto; }
+  .fc_nav svg { display: block; }
+
+  /* ---------- bar ---------- */
+  .fc_nav .fc_nav_bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 1240px;
+    height: var(--nv-bar-h);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* brand */
+  .fc_nav .fc_brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    color: var(--nv-ink);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+  .fc_nav .fc_brand:hover { color: var(--nv-brand); }
+  .fc_nav .fc_brand_name {
+    max-width: 210px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .fc_nav .fc_brand i { font-size: 22px; color: var(--nv-brand); }
+
+  /* the sheet wrapper: transparent on desktop */
+  .fc_nav .fc_nav_sheet { display: contents; }
+
+  /* menu (inline on desktop) */
+  .fc_nav .fc_nav_menu {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: auto;
+  }
+  .fc_nav .fc_nav_menu > li { position: relative; }
+  .fc_nav .fc_nav_menu .nav-link,
+  .fc_nav .fc_nav_menu .menu_item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: var(--nv-pill);
+    color: var(--nv-muted);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color .16s var(--nv-ease), background .16s var(--nv-ease);
+  }
+  .fc_nav .fc_nav_menu .nav-link:hover,
+  .fc_nav .fc_nav_menu .menu_item:hover,
+  .fc_nav .fc_nav_menu .menu_item:focus-visible {
+    background: var(--nv-brand-soft);
+    color: var(--nv-brand);
+  }
+  .fc_nav .fc_nav_menu .nav-item.active > .menu_item,
+  .fc_nav .fc_nav_menu .menu_item.is_active {
+    background: var(--nv-brand-soft);
+    color: var(--nv-brand-deep);
+    font-weight: 600;
+  }
+  .fc_nav .fc_nav_menu .menu_icon { display: inline-flex; align-items: center; font-size: 13px; }
+  .fc_nav .fc_nav_menu .menu_icon:empty { display: none; }
+  .fc_nav .fc_nav_menu .menu_name { line-height: 1.2; }
+  .fc_nav .fc_nav_menu .badge {
+    margin-left: 2px;
+    padding: 2px 6px;
+    border-radius: var(--nv-pill);
+    background: var(--nv-brand-soft);
+    color: var(--nv-brand-deep);
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  /* buttons */
+  .fc_nav .fc_nav_cta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+  .fc_nav .fc_btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 18px;
+    border-radius: var(--nv-pill);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition: transform .16s var(--nv-ease), background .16s var(--nv-ease),
+      border-color .16s var(--nv-ease), color .16s var(--nv-ease);
+  }
+  .fc_nav .fc_btn_ghost {
+    border: 1px solid var(--nv-line-strong);
+    background: var(--nv-surface);
+    color: var(--nv-ink);
+  }
+  .fc_nav .fc_btn_ghost:hover { border-color: var(--nv-brand); color: var(--nv-brand); }
+  .fc_nav .fc_btn_fill {
+    border: 1px solid transparent;
+    background: var(--nv-grad);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(8, 120, 37, .22);
+  }
+  .fc_nav .fc_btn_fill:hover { transform: translateY(-1px); color: #fff; }
+
+  /* hamburger */
+  .fc_nav .fc_burger {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid var(--nv-line-strong);
+    border-radius: var(--nv-pill);
+    background: var(--nv-surface);
+    cursor: pointer;
+  }
+  .fc_nav .fc_burger span {
+    display: block;
+    width: 17px;
+    height: 1.8px;
+    border-radius: 2px;
+    background: var(--nv-ink);
+    transition: transform .24s var(--nv-ease), opacity .24s var(--nv-ease);
+  }
+  .fc_nav.is_open .fc_burger span:nth-child(1) { transform: translateY(5.8px) rotate(45deg); }
+  .fc_nav.is_open .fc_burger span:nth-child(2) { opacity: 0; }
+  .fc_nav.is_open .fc_burger span:nth-child(3) { transform: translateY(-5.8px) rotate(-45deg); }
+
+  /* sheet chrome: hidden on desktop */
+  .fc_nav .fc_sheet_top,
+  .fc_nav .fc_sheet_foot { display: none; }
+
+  /* ---------- tablet: slightly tighter ---------- */
+  @media (max-width: 1100px) {
+    .fc_nav .fc_nav_bar { gap: 10px; padding: 0 18px; }
+    .fc_nav .fc_nav_menu .nav-link,
+    .fc_nav .fc_nav_menu .menu_item { padding: 0 11px; font-size: 13.5px; }
+    .fc_nav .fc_btn { padding: 0 15px; }
+  }
+
+  /* ---------- phones + small tablets: slide-down sheet ---------- */
+  @media (max-width: 991.98px) {
+    .fc_nav { --nv-bar-h: 62px; }
+    body.fc_nav_locked { overflow: hidden; }
+
+    .fc_nav .fc_nav_bar { padding: 0 14px; gap: 10px; }
+    .fc_nav .fc_brand { font-size: 16px; }
+    .fc_nav .fc_brand img { max-height: 30px; }
+    .fc_nav .fc_btn_ghost,
+    .fc_nav .fc_btn_fill { display: none; }
+    .fc_nav .fc_burger { display: flex; margin-left: auto; }
+
+    .fc_nav .fc_nav_sheet {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      inset: 0;
+      z-index: 1050;
+      padding: 14px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+      background: var(--nv-surface);
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity .24s var(--nv-ease), transform .24s var(--nv-ease),
+        visibility 0s linear .24s;
+    }
+    .fc_nav.is_open .fc_nav_sheet {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity .24s var(--nv-ease), transform .24s var(--nv-ease), visibility 0s;
+    }
+
+    .fc_nav .fc_sheet_top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--nv-line);
+    }
+    .fc_nav .fc_sheet_label {
+      color: var(--nv-faint);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .fc_nav .fc_sheet_close {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--nv-line-strong);
+      border-radius: var(--nv-pill);
+      background: var(--nv-brand-soft);
+      cursor: pointer;
+    }
+    .fc_nav .fc_sheet_close span {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 15px;
+      height: 1.8px;
+      border-radius: 2px;
+      background: var(--nv-brand-deep);
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+    .fc_nav .fc_sheet_close span:last-child { transform: translate(-50%, -50%) rotate(-45deg); }
+
+    .fc_nav .fc_nav_menu {
+      display: block;
+      margin: 6px 0 0;
+      max-height: 62vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .fc_nav .fc_nav_menu > li { border-bottom: 1px solid var(--nv-line); }
+    .fc_nav .fc_nav_menu > li:last-child { border-bottom: 0; }
+    .fc_nav .fc_nav_menu .nav-link,
+    .fc_nav .fc_nav_menu .menu_item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: auto;
+      padding: 15px 4px;
+      border-radius: 0;
+      color: var(--nv-ink);
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .fc_nav .fc_nav_menu .nav-link:hover,
+    .fc_nav .fc_nav_menu .menu_item:hover { background: transparent; color: var(--nv-brand); }
+    .fc_nav .fc_nav_menu .menu_icon { font-size: 15px; color: var(--nv-brand); min-width: 18px; }
+
+    .fc_nav .fc_sheet_foot {
+      display: grid;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 16px;
+    }
+    .fc_nav .fc_sheet_foot .fc_btn { display: inline-flex; width: 100%; height: 48px; font-size: 15px; }
+  }
+
+  @media (max-width: 420px) {
+    .fc_nav .fc_nav_bar { padding: 0 12px; }
+    .fc_nav .fc_brand_name { max-width: 130px; font-size: 15px; }
+    .fc_nav .fc_nav_menu .nav-link,
+    .fc_nav .fc_nav_menu .menu_item { font-size: 16px; }
+  }
+
+  /* ---------- dark mode (theme class from the panel) ---------- */
+  .nightmode .fc_nav {
+    background: rgba(11, 31, 20, .90);
+    border-bottom-color: var(--nv-night-line);
+    box-shadow: none;
+  }
+  .nightmode .fc_nav .fc_brand,
+  .nightmode .fc_nav .fc_nav_menu .menu_item { color: var(--nv-night-ink); }
+  .nightmode .fc_nav .fc_nav_menu .nav-link { color: var(--nv-night-muted); }
+  .nightmode .fc_nav .fc_nav_menu .nav-link:hover,
+  .nightmode .fc_nav .fc_nav_menu .menu_item:hover {
+    background: rgba(255, 255, 255, .06);
+    color: var(--nv-night-accent);
+  }
+  .nightmode .fc_nav .fc_nav_menu .menu_item.is_active,
+  .nightmode .fc_nav .fc_nav_menu .nav-item.active > .menu_item {
+    background: rgba(126, 211, 30, .14);
+    color: var(--nv-night-accent);
+  }
+  .nightmode .fc_nav .fc_btn_ghost {
+    background: #10271b;
+    border-color: #295238;
+    color: var(--nv-night-ink);
+  }
+  .nightmode .fc_nav .fc_burger { background: #10271b; border-color: #295238; }
+  .nightmode .fc_nav .fc_burger span { background: var(--nv-night-ink); }
+  .nightmode .fc_nav .fc_nav_sheet { background: var(--nv-night-surface); }
+  .nightmode .fc_nav .fc_sheet_top,
+  .nightmode .fc_nav .fc_nav_menu > li { border-color: var(--nv-night-line); }
+  .nightmode .fc_nav .fc_sheet_close { background: #10271b; border-color: #295238; }
+  .nightmode .fc_nav .fc_sheet_close span { background: var(--nv-night-ink); }
+
+  @media print {
+    .fc_nav { display: none !important; }
+  }
+</style>
+
 <nav class="fc_nav" id="fcNav">
-  <div class="fc_nav_inner">
+  <div class="fc_nav_bar">
+
     <a class="fc_brand" href="/">
       [panel.panel_icon]
       <span class="fc_brand_name">[panel.name]</span>
     </a>
 
-    <ul class="fc_nav_links" id="fcNavMenu">
-      [panel.main_nav_drop_down]
-    </ul>
+    <div class="fc_nav_sheet" id="fcNavSheet">
+      <div class="fc_sheet_top">
+        <span class="fc_sheet_label">Menu</span>
+        <button class="fc_sheet_close" type="button" aria-label="Close menu" onclick="fcNavClose()">
+          <span></span><span></span>
+        </button>
+      </div>
 
-    <div class="fc_nav_actions">
-      <a href="/signin" class="fc_btn fc_btn_ghost">Sign in</a>
-      <a href="/signup" class="fc_btn fc_btn_fill">Sign up</a>
+      <ul class="fc_nav_menu" id="fcNavMenu">
+        [panel.main_nav_drop_down]
+      </ul>
+
+      <div class="fc_sheet_foot">
+        <a href="signin" class="fc_btn fc_btn_ghost">Sign in</a>
+        <a href="signup" class="fc_btn fc_btn_fill">Create account</a>
+      </div>
+    </div>
+
+    <div class="fc_nav_cta">
+      <a href="signin" class="fc_btn fc_btn_ghost">Sign in</a>
+      <a href="signup" class="fc_btn fc_btn_fill">Sign up</a>
 
       <button class="fc_burger" type="button" aria-label="Open menu" aria-expanded="false"
-        aria-controls="fcNavMenu" onclick="fcNavToggle(this)">
+        aria-controls="fcNavSheet" onclick="fcNavToggle(this)">
         <span></span><span></span><span></span>
       </button>
     </div>
-  </div>
 
-  <div class="fc_nav_sheet" id="fcNavSheet">
-    <div class="fc_nav_sheet_top">
-      <span class="fc_nav_sheet_label">Menu</span>
-      <button class="fc_nav_sheet_close" type="button" aria-label="Close menu" onclick="fcNavClose()">
-        <span></span><span></span>
-      </button>
-    </div>
-    <ul class="fc_nav_sheet_list" id="fcNavSheetList">
-      [panel.main_nav_drop_down]
-    </ul>
-    <div class="fc_nav_sheet_foot">
-      <a href="/signin" class="fc_btn fc_btn_ghost">Sign in</a>
-      <a href="/signup" class="fc_btn fc_btn_fill">Create account</a>
-    </div>
   </div>
 </nav>
 
 <script>
-  /* Public navbar: on phones the links slide down as a sheet.
-     Two lists exist so the desktop row and the sheet never fight over the
-     same placeholder — the panel prints [panel.main_nav_drop_down] twice. */
-  function fcNavToggle(btn) {
-    var nav = document.getElementById("fcNav");
-    if (!nav) return;
-    var open = nav.classList.toggle("is_open");
-    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
-    document.body.classList.toggle("fc_nav_locked", open);
-  }
-  function fcNavClose() {
-    var nav = document.getElementById("fcNav");
-    if (!nav) return;
-    nav.classList.remove("is_open");
-    var btn = nav.querySelector(".fc_burger");
-    if (btn) btn.setAttribute("aria-expanded", "false");
-    document.body.classList.remove("fc_nav_locked");
-  }
   (function () {
+    var nav = document.getElementById("fcNav");
+    if (!nav) return;
+
+    /* open / close */
+    window.fcNavToggle = function (btn) {
+      var open = nav.classList.toggle("is_open");
+      if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+      document.body.classList.toggle("fc_nav_locked", open);
+    };
+    window.fcNavClose = function () {
+      nav.classList.remove("is_open");
+      var btn = nav.querySelector(".fc_burger");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("fc_nav_locked");
+    };
+
+    /* escape closes */
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") fcNavClose();
+      if (e.key === "Escape") window.fcNavClose();
     });
+
+    /* tapping any sheet link closes the sheet */
     var sheet = document.getElementById("fcNavSheet");
     if (sheet) {
       sheet.addEventListener("click", function (e) {
-        var a = e.target.closest("a");
-        if (a) fcNavClose();
+        if (e.target.closest && e.target.closest("a")) window.fcNavClose();
       });
     }
+
+    /* going back to desktop width resets the sheet */
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 991) fcNavClose();
+      if (window.innerWidth > 991 && nav.classList.contains("is_open")) window.fcNavClose();
     });
+
+    /* highlight the current page. The panel already prints .active from
+       [menu.menu_item.active_class]; this only covers menus where it is not
+       set. It walks <li> nodes so a dropdown's child link can never confuse it. */
+    var path = (window.location.pathname || "/").replace(/\/+$/, "") || "/";
+    var lis = nav.querySelectorAll("#fcNavMenu > li");
+    for (var i = 0; i < lis.length; i++) {
+      var a = lis[i].querySelector("a");
+      if (!a) continue;
+      var href = (a.getAttribute("href") || "").replace(/\/+$/, "") || "/";
+      var isActive = lis[i].className.indexOf("active") > -1;
+      if (!isActive && (href === path || (path !== "/" && href !== "/" && path.indexOf(href) === 0))) {
+        a.className += " is_active";
+      }
+    }
   })();
 </script>
