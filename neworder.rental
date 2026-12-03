@@ -109,50 +109,94 @@
         .nightmode .neworder_page .np_announce h4 { color: var(--text); }
         .nightmode .neworder_page .np_ticker { background: var(--surface-inset); border-color: var(--border-strong); }
 
-        /* ---- 3. platform filters ------------------------------------------- */
+        /* ---- 3. platform filters (compact icon grid + collapse bar) ----------- */
+        .neworder_page .np_platforms { margin: var(--s-4) 0; }
+        .neworder_page .np_filters_wrap {
+          display: grid;
+          grid-template-rows: 1fr;
+          transition: grid-template-rows .32s var(--ease), opacity .24s var(--ease);
+        }
+        .neworder_page .np_platforms.is_collapsed .np_filters_wrap { grid-template-rows: 0fr; opacity: 0; }
         .neworder_page .np_filters {
-          display: flex;
-          flex-wrap: wrap;
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
           gap: 8px;
-          margin: var(--s-4) 0;
+          min-height: 0;
+          overflow: hidden;
+          padding: 4px 4px 12px;
+          margin: -4px -4px 0;
         }
         .neworder_page .np_filters .btn_filter {
-          display: inline-flex;
+          position: relative;
+          display: flex;
           align-items: center;
-          gap: 7px;
-          padding: 7px 14px;
+          justify-content: center;
+          height: 46px;
+          padding: 0;
           background: var(--surface);
           border: 1px solid var(--border);
-          border-radius: var(--radius-pill);
-          color: var(--text);
-          font-size: var(--fs-sm);
-          font-weight: 600;
-          line-height: 1.2;
+          border-radius: var(--radius-sm);
+          color: var(--brand-700);
+          font-size: 19px;
+          line-height: 1;
           cursor: pointer;
-          transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
-                      color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+          animation: np-tile-in .38s var(--ease) backwards;
+          animation-delay: calc(var(--i, 0) * 24ms);
+          transition: transform var(--t) var(--ease), border-color var(--t-fast) var(--ease),
+                      background var(--t-fast) var(--ease), box-shadow var(--t) var(--ease),
+                      color var(--t-fast) var(--ease);
         }
-        .neworder_page .np_filters .btn_filter img {
-          width: 18px;
-          height: 18px;
-          border-radius: 4px;
-          object-fit: cover;
+        .neworder_page .np_filters .btn_filter i { transition: transform var(--t) var(--ease); }
+        .neworder_page .np_filters .btn_filter .filter_txt {
+          position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+          overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
         }
         .neworder_page .np_filters .btn_filter:hover {
+          transform: translateY(-2px);
           border-color: var(--brand-300);
           background: var(--brand-50);
-          color: var(--brand-800);
+          box-shadow: var(--shadow-sm);
         }
+        .neworder_page .np_filters .btn_filter:hover i { transform: scale(1.12); }
+        .neworder_page .np_filters .btn_filter:active { transform: translateY(0) scale(.96); }
+        .neworder_page .np_filters .btn_filter:focus-visible { outline: 0; box-shadow: var(--ring); }
         .neworder_page .np_filters .btn_filter.activeItem {
-          background: var(--brand-gradient-fallback);
-          background: var(--brand-gradient);
-          border-color: transparent;
+          background: var(--brand-700);
+          border-color: var(--brand-700);
           color: #fff;
-          box-shadow: var(--shadow-xs);
+          box-shadow: 0 4px 12px rgba(8, 120, 37, .28);
         }
-        .neworder_page .np_filters .btn_filter.activeItem img { box-shadow: 0 0 0 2px rgba(255, 255, 255, .55); }
-        .nightmode .neworder_page .np_filters .btn_filter { background: var(--surface-muted); border-color: var(--border-strong); color: var(--text); }
-        .nightmode .neworder_page .np_filters .btn_filter:hover { background: var(--surface-night-4); color: var(--brand-100); }
+
+        .neworder_page .np_platform_bar {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          width: 100%;
+          min-height: 46px;
+          padding: 0 16px;
+          background: var(--brand-700);
+          border: 0;
+          border-radius: var(--radius);
+          color: #fff;
+          font-size: var(--fs-base);
+          font-weight: 600;
+          cursor: pointer;
+          transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+        }
+        .neworder_page .np_platform_bar:hover { background: var(--brand-800); }
+        .neworder_page .np_platform_bar:active { transform: scale(.99); }
+        .neworder_page .np_platform_bar:focus-visible { outline: 0; box-shadow: var(--ring); }
+        .neworder_page .np_platform_bar i { font-size: 11px; transition: transform var(--t) var(--ease); }
+        .neworder_page .np_platforms.is_collapsed .np_platform_bar i { transform: rotate(180deg); }
+        .neworder_page .np_platform_label { transition: opacity .16s var(--ease); }
+
+        .nightmode .neworder_page .np_filters .btn_filter { background: var(--surface-muted); border-color: var(--border-strong); color: var(--night-accent); }
+        .nightmode .neworder_page .np_filters .btn_filter:hover { background: var(--surface-night-4); border-color: var(--brand-400); }
+        .nightmode .neworder_page .np_filters .btn_filter.activeItem { background: var(--brand-500); border-color: var(--brand-500); color: #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, .35); }
+        .nightmode .neworder_page .np_platform_bar { background: var(--surface-night-4); color: var(--night-accent); border: 1px solid var(--night-line-strong); }
+        .nightmode .neworder_page .np_platform_bar:hover { background: var(--surface-night-3); }
+        @keyframes np-tile-in { from { opacity: 0; transform: translateY(8px) scale(.94); } to { opacity: 1; transform: none; } }
 
         /* ---- 4. low balance notice ----------------------------------------- */
         .neworder_page .np_low_balance {
@@ -432,12 +476,137 @@
           .neworder_page .np_submit .np_secure { justify-content: center; }
         }
         @media (max-width: 576px) {
-          .neworder_page .np_stats { grid-template-columns: minmax(0, 1fr); }
+          .neworder_page .np_stats { grid-template-columns: minmax(1, 1fr); }
           .neworder_page .np_tabs { flex-wrap: nowrap; overflow-x: auto; }
           .neworder_page .np_tabs .nav-link { white-space: nowrap; }
-          .neworder_page .np_filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
-          .neworder_page .np_filters .btn_filter { flex: 0 0 auto; }
+          .neworder_page .np_filters { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+          .neworder_page .np_filters .btn_filter { height: 44px; }
         }
+
+        /* ---- 9. animated dropdown (select[data-rp-select]) -------------------
+           The native <select> stays in the DOM, hidden, so the panel's own
+           scripts, onchange handlers and the form post keep working.
+           Opens as a floating, scrollable list right under the field. */
+        .rp_dd { position: relative; }
+        .rp_dd .rp_dd_native {
+          position: absolute; left: 0; bottom: 0; width: 100%; height: 1px;
+          margin: 0; padding: 0; border: 0; opacity: 0; pointer-events: none;
+        }
+        .rp_dd_trigger {
+          display: flex; align-items: center; gap: 10px;
+          width: 100%; min-height: 48px; padding: 9px 14px;
+          background: var(--surface-sunken);
+          border: 1px solid var(--border);
+          border-radius: var(--radius);
+          color: var(--text); font: inherit; font-size: var(--fs-base); text-align: left; cursor: pointer;
+          transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease),
+                      background var(--t-fast) var(--ease);
+        }
+        .rp_dd_trigger:hover { border-color: var(--brand-300); }
+        .rp_dd_trigger:focus-visible,
+        .rp_dd.is_open .rp_dd_trigger {
+          outline: 0; background: var(--surface); border-color: var(--brand-500); box-shadow: var(--ring);
+        }
+        .rp_dd_trigger:disabled { opacity: .6; cursor: not-allowed; }
+        .rp_dd_value { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+        .rp_dd_t, .rp_dd_m { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .rp_dd_t { font-weight: 500; }
+        .rp_dd_m { margin-top: 1px; font-size: var(--fs-xs); color: var(--text-muted); }
+        .rp_dd_ph { color: var(--text-faint); }
+        .rp_dd_ic { flex: 0 0 20px; width: 20px; text-align: center; font-size: 16px; color: var(--brand-700); }
+        .rp_dd_chev {
+          flex: 0 0 auto; width: 12px; height: 12px; color: var(--brand-700);
+          transition: transform var(--t) var(--ease);
+        }
+        .rp_dd.is_open .rp_dd_chev { transform: rotate(180deg); }
+
+        .rp_dd_panel {
+          position: fixed; left: 0; top: 0; z-index: 3010;
+          display: flex; flex-direction: column;
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius);
+          box-shadow: var(--shadow-lg);
+          overflow: hidden;
+          opacity: 0; visibility: hidden;
+          transform: translateY(-6px) scale(.98);
+          transform-origin: top center;
+          transition: opacity .16s var(--ease), transform .22s var(--ease), visibility 0s linear .22s;
+        }
+        .rp_dd_panel.is_up { transform: translateY(6px) scale(.98); transform-origin: bottom center; }
+        .rp_dd_panel.is_open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+
+        .rp_dd_searchwrap {
+          display: flex; align-items: center; gap: 8px;
+          margin: 8px; padding: 0 10px;
+          background: var(--surface-sunken);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-sm);
+          color: var(--text-faint); font-size: var(--fs-sm);
+          transition: border-color var(--t-fast) var(--ease);
+        }
+        .rp_dd_searchwrap:focus-within { border-color: var(--brand-500); }
+        .rp_dd_search {
+          flex: 1; min-width: 0; padding: 9px 0; border: 0; outline: 0;
+          background: transparent; color: var(--text); font: inherit; font-size: var(--fs-sm);
+        }
+
+        .rp_dd_list {
+          position: relative; margin: 0; padding: 0; list-style: none;
+          overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+          scrollbar-width: thin; scrollbar-color: var(--brand-300) transparent; outline: 0;
+        }
+        .rp_dd_list::-webkit-scrollbar { width: 6px; }
+        .rp_dd_list::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 6px; }
+        .rp_dd_list::-webkit-scrollbar-thumb:hover { background: var(--brand-300); }
+        .rp_dd_item {
+          display: flex; align-items: flex-start; gap: 10px;
+          padding: 11px 14px;
+          border-bottom: 1px solid var(--border);
+          color: var(--text); font-size: var(--fs-base); line-height: 1.4; cursor: pointer;
+          transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+        }
+        .rp_dd_item:last-child { border-bottom: 0; }
+        .rp_dd_item .rp_dd_ic { margin-top: 2px; }
+        .rp_dd_body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+        .rp_dd_it { font-weight: 500; overflow-wrap: anywhere; }
+        .rp_dd_im { margin-top: 2px; font-size: var(--fs-xs); color: var(--text-muted); overflow-wrap: anywhere; }
+        .rp_dd_check {
+          flex: 0 0 auto; width: 15px; height: 15px; margin-top: 3px; color: var(--brand-600);
+          opacity: 0; transform: scale(.5);
+          transition: opacity var(--t-fast) var(--ease), transform var(--t) var(--ease);
+        }
+        .rp_dd_item.is_focus { background: var(--brand-50); }
+        .rp_dd_item.is_selected { color: var(--brand-800); }
+        .rp_dd_item.is_selected .rp_dd_it { font-weight: 600; }
+        .rp_dd_item.is_selected .rp_dd_check { opacity: 1; transform: none; }
+        .rp_dd_item.is_disabled { opacity: .45; cursor: not-allowed; }
+        .rp_dd_group {
+          padding: 10px 14px 4px; font-size: 11px; font-weight: 700;
+          letter-spacing: .06em; text-transform: uppercase; color: var(--text-faint);
+          background: var(--surface-sunken);
+        }
+        .rp_dd_empty { padding: 20px 14px; text-align: center; font-size: var(--fs-sm); color: var(--text-muted); }
+        .rp_dd_panel.is_enter .rp_dd_item {
+          animation: rp-dd-in .24s var(--ease) backwards;
+          animation-delay: calc(var(--i, 0) * 16ms);
+        }
+        @keyframes rp-dd-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+        @media (max-width: 576px) { .rp_dd_search { font-size: 16px; } }
+
+        .nightmode .rp_dd_trigger { background: var(--surface-night-5); border-color: var(--night-line-strong); color: var(--on-dark); }
+        .nightmode .rp_dd_trigger:hover { border-color: var(--brand-400); }
+        .nightmode .rp_dd_trigger:focus-visible,
+        .nightmode .rp_dd.is_open .rp_dd_trigger { background: var(--surface-night-3); border-color: var(--night-accent); }
+        .nightmode .rp_dd_m, .nightmode .rp_dd_im, .nightmode .rp_dd_empty { color: var(--on-dark-muted); }
+        .nightmode .rp_dd_ic, .nightmode .rp_dd_chev, .nightmode .rp_dd_check { color: var(--night-accent); }
+        .nightmode .rp_dd_panel { background: var(--surface-night-3); border-color: var(--night-line-strong); }
+        .nightmode .rp_dd_item { color: var(--on-dark); border-bottom-color: var(--night-line); }
+        .nightmode .rp_dd_item.is_focus { background: var(--surface-night-4); }
+        .nightmode .rp_dd_item.is_selected { color: var(--night-accent); }
+        .nightmode .rp_dd_group { background: var(--surface-night-5); color: var(--on-dark-muted); }
+        .nightmode .rp_dd_searchwrap { background: var(--surface-night-5); border-color: var(--night-line); }
+        .nightmode .rp_dd_search { color: var(--on-dark); }
       </style>
 
       <!-- ================================================================== -->
@@ -503,55 +672,59 @@
       <!--  3. PLATFORM FILTERS                                               -->
       <!--     onclick / filter value / gif stay exactly as the panel expects  -->
       <!-- ================================================================== -->
-      <div class="np_filters" id="categoryFIlterWraper">
-        <button class="btn_filter" onclick="filterStarted(this,'all')">
-          <img src="https://fiverr-res.cloudinary.com/images/t_main1,q_auto,f_auto,q_auto,f_auto/v1/attachments/delivery/asset/43ac02a557532c5bb2f7cfe1fd35332e-1601735589/02/send-101-animated-gif-icons.gif" alt="" />
-          <span class="filter_txt">Everything</span>
-        </button>
-        <button class="btn_filter" onclick="filterStarted(this,'facebook')">
-          <img src="https://i.imgur.com/4lx5ygT.gif" alt="" />
-          <span class="filter_txt">Facebook</span>
-        </button>
-        <button class="btn_filter" onclick="filterStarted(this,'youtube')">
-          <img src="https://i.imgur.com/13YIO23.gif" alt="" />
-          <span class="filter_txt">YouTube</span>
-        </button>
-        <button class="btn_filter" onclick="filterStarted(this,'instagram')">
-          <img src="https://i.imgur.com/O4M48wc.gif" alt="" />
-          <span class="filter_txt">Instagram</span>
-        </button>
-        <button class="btn_filter" onclick="filterStarted(this,'Twitter')">
-          <img src="https://i.imgur.com/n0AWMxV.gif" alt="" />
-          <span class="filter_txt">Twitter</span>
-        </button>
-        <button class="btn_filter" onclick="filterStarted(this,'Spotify')">
-          <img src="https://i.imgur.com/LoDSGV0.gif" alt="" />
-          <span class="filter_txt">Spotify</span>
-        </button>
-        <button class="btn_filter" onclick="filterStarted(this,'Tiktok')">
-          <img src="https://i.imgur.com/q9X8m1T.gif" alt="" />
-          <span class="filter_txt">TikTok</span>
-        </button>
-        <button class="btn_filter" onclick="filterStarted(this,'Linkedin')">
-          <img src="https://i.imgur.com/PNCFiL7.gif" alt="" />
-          <span class="filter_txt">LinkedIn</span>
-        </button>
-        <button class="btn_filter" onclick="filterStarted(this,'Telegram')">
-          <img src="https://i.imgur.com/WDUlBuc.gif" alt="" />
-          <span class="filter_txt">Telegram</span>
-        </button>
-        <button class="btn_filter" onclick="filterStarted(this,'Discord')">
-          <img src="https://i.imgur.com/715qJNp.gif" alt="" />
-          <span class="filter_txt">Discord</span>
-        </button>
-        <button class="btn_filter" onclick="filterStarted(this,'Traffic')">
-          <img src="https://i.imgur.com/HbNZjR6.gif" alt="" />
-          <span class="filter_txt">Website Traffic</span>
-        </button>
-        <button class="btn_filter" onclick="filterOthers(this,'Soundcloud')">
-          <img src="https://i.imgur.com/voQJhVj.gif" alt="" />
-          <span class="filter_txt">SoundCloud</span>
-        </button>
+      <div class="np_platforms" id="npPlatforms">
+        <div class="np_filters_wrap" id="npFiltersWrap">
+          <div class="np_filters" id="categoryFIlterWraper">
+            <button class="btn_filter activeItem" type="button" title="All platforms" data-label="All platforms" onclick="filterStarted(this,'all')">
+              <i class="fas fa-th-large" aria-hidden="true"></i>
+              <span class="filter_txt">Everything</span>
+            </button>
+            <button class="btn_filter" type="button" title="Facebook" data-label="Facebook" onclick="filterStarted(this,'facebook')">
+              <i class="fab fa-facebook-f" aria-hidden="true"></i>
+              <span class="filter_txt">Facebook</span>
+            </button>
+            <button class="btn_filter" type="button" title="YouTube" data-label="YouTube" onclick="filterStarted(this,'youtube')">
+              <i class="fab fa-youtube" aria-hidden="true"></i>
+              <span class="filter_txt">YouTube</span>
+            </button>
+            <button class="btn_filter" type="button" title="Instagram" data-label="Instagram" onclick="filterStarted(this,'instagram')">
+              <i class="fab fa-instagram" aria-hidden="true"></i>
+              <span class="filter_txt">Instagram</span>
+            </button>
+            <button class="btn_filter" type="button" title="Twitter" data-label="Twitter" onclick="filterStarted(this,'Twitter')">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+              <span class="filter_txt">Twitter</span>
+            </button>
+            <button class="btn_filter" type="button" title="Spotify" data-label="Spotify" onclick="filterStarted(this,'Spotify')">
+              <i class="fab fa-spotify" aria-hidden="true"></i>
+              <span class="filter_txt">Spotify</span>
+            </button>
+            <button class="btn_filter" type="button" title="TikTok" data-label="TikTok" onclick="filterStarted(this,'Tiktok')">
+              <i class="fab fa-tiktok" aria-hidden="true"></i>
+              <span class="filter_txt">TikTok</span>
+            </button>
+            <button class="btn_filter" type="button" title="LinkedIn" data-label="LinkedIn" onclick="filterStarted(this,'Linkedin')">
+              <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+              <span class="filter_txt">LinkedIn</span>
+            </button>
+            <button class="btn_filter" type="button" title="Telegram" data-label="Telegram" onclick="filterStarted(this,'Telegram')">
+              <i class="fab fa-telegram-plane" aria-hidden="true"></i>
+              <span class="filter_txt">Telegram</span>
+            </button>
+            <button class="btn_filter" type="button" title="Discord" data-label="Discord" onclick="filterStarted(this,'Discord')">
+              <i class="fab fa-discord" aria-hidden="true"></i>
+              <span class="filter_txt">Discord</span>
+            </button>
+            <button class="btn_filter" type="button" title="Website Traffic" data-label="Website Traffic" onclick="filterStarted(this,'Traffic')">
+              <i class="fas fa-globe" aria-hidden="true"></i>
+              <span class="filter_txt">Website Traffic</span>
+            </button>
+            <button class="btn_filter" type="button" title="SoundCloud" data-label="SoundCloud" onclick="filterOthers(this,'Soundcloud')">
+              <i class="fab fa-soundcloud" aria-hidden="true"></i>
+              <span class="filter_txt">SoundCloud</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- ================================================================== -->
@@ -600,14 +773,14 @@
                 <form method="post" action="">
                   <div class="form-group">
                     <label class="control-label" for="orderCategory">[addorder.form.category]</label>
-                    <select name="category" id="orderCategory" class="custom-select form-control">
+                    <select name="category" id="orderCategory" class="custom-select form-control" data-rp-select data-rp-icons>
                       [addorder.form.category.list]
                     </select>
                   </div>
 
                   <div class="form-group">
                     <label class="control-label" for="OrderService">[addorder.form.service]</label>
-                    <select name="service_id" onchange="addon_details(event)" id="OrderService"
+                    <select name="service_id" onchange="addon_details(event)" id="OrderService" data-rp-select data-rp-icons
                       class="form-control custom-select">
                       [addorder.form.services.list]
                     </select>
@@ -703,7 +876,7 @@
                     <div class="row">
                       <div class="col-md-6">
                         <label class="control-label" for="field-orderform-fields-delay">[addorder.form.delay]</label>
-                        <select class="form-control" name="delay" id="field-orderform-fields-delay">
+                        <select class="form-control" name="delay" id="field-orderform-fields-delay" data-rp-select>
                           <option value="0">No delay</option>
                           <option value="300">5 minutes</option>
                           <option value="600">10 minutes</option>
@@ -873,6 +1046,382 @@
 
       <!-- panel-injected content and its scripts stay at the very end -->
       <div class="mt-4">[addorder.bottom-content]</div>
+
+      <script>
+        /* Animated dropdown for every <select data-rp-select>.
+           The native select is kept (hidden) and stays the source of truth:
+           choosing an item sets it and fires a real "change" event, and any
+           script that rewrites its options or sets .value is picked up too. */
+        (function () {
+          if (!window.MutationObserver) return;
+
+          var valueDesc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+          var indexDesc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "selectedIndex");
+          var phone = window.matchMedia("(max-width: 576px)");
+          var current = null;
+
+          var CHEV = '<svg class="rp_dd_chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+          var CHECK = '<svg class="rp_dd_check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+          /* brand icon for an option: data-icon wins, else the first platform
+             name found in its text */
+          var BRANDS = [
+            ["facebook", "fab fa-facebook"], ["instagram", "fab fa-instagram"],
+            ["youtube", "fab fa-youtube"], ["twitter", "fab fa-twitter"],
+            ["spotify", "fab fa-spotify"], ["tiktok", "fab fa-tiktok"],
+            ["linkedin", "fab fa-linkedin"], ["telegram", "fab fa-telegram-plane"],
+            ["discord", "fab fa-discord"], ["soundcloud", "fab fa-soundcloud"],
+            ["whatsapp", "fab fa-whatsapp"], ["snapchat", "fab fa-snapchat-ghost"],
+            ["traffic", "fas fa-globe"], ["website", "fas fa-globe"]
+          ];
+          function iconFor(opt, text) {
+            var di = opt && opt.getAttribute("data-icon");
+            if (di && /^[\w\s-]+$/.test(di)) return di;
+            var low = text.toLowerCase(), best = -1, cls = "fas fa-layer-group";
+            for (var i = 0; i < BRANDS.length; i++) {
+              var at = low.indexOf(BRANDS[i][0]);
+              if (at > -1 && (best < 0 || at < best)) { best = at; cls = BRANDS[i][1]; }
+            }
+            return cls;
+          }
+
+          function clean(t) { return String(t || "").replace(/\s+/g, " ").trim(); }
+
+          /* "Name [Min: 100][Max: 5000] - $ 1.2"  ->  title + meta line */
+          function split(text) {
+            var m = text.match(/^([\s\S]*?)\s*(\[\s*Min[\s\S]*)$/i);
+            return m && m[1] ? { title: m[1], meta: m[2] } : { title: text, meta: "" };
+          }
+
+          function el(tag, cls, text) {
+            var n = document.createElement(tag);
+            if (cls) n.className = cls;
+            if (text !== undefined) n.textContent = text;
+            return n;
+          }
+
+          function Dropdown(select) {
+            var self = this;
+            this.select = select;
+            this.items = [];
+            this.focus = -1;
+            this.query = "";
+            this.raf = 0;
+
+            var label = select.id ? document.querySelector('label[for="' + select.id + '"]') : null;
+            this.title = label ? clean(label.textContent) : "Select";
+
+            this.wrap = el("div", "rp_dd");
+            select.parentNode.insertBefore(this.wrap, select);
+
+            this.trigger = el("button", "rp_dd_trigger");
+            this.trigger.type = "button";
+            this.trigger.setAttribute("aria-haspopup", "listbox");
+            this.trigger.setAttribute("aria-expanded", "false");
+            this.icons = select.hasAttribute("data-rp-icons");
+            this.trigger.innerHTML = (this.icons ? '<i class="rp_dd_ic"></i>' : "") +
+              '<span class="rp_dd_value"></span>' + CHEV;
+            this.iconEl = this.icons ? this.trigger.firstChild : null;
+            this.valueEl = this.trigger.querySelector(".rp_dd_value");
+
+            this.wrap.appendChild(this.trigger);
+            this.wrap.appendChild(select);
+            select.classList.add("rp_dd_native");
+            select.setAttribute("tabindex", "-1");
+            select.setAttribute("aria-hidden", "true");
+
+            this.panel = el("div", "rp_dd_panel");
+            this.panel.innerHTML =
+              '<div class="rp_dd_searchwrap"><i class="fas fa-search"></i>' +
+              '<input type="text" class="rp_dd_search" placeholder="Search…" autocomplete="off" aria-label="Search" /></div>' +
+              '<ul class="rp_dd_list" role="listbox" tabindex="-1"></ul>';
+            this.searchWrap = this.panel.querySelector(".rp_dd_searchwrap");
+            this.search = this.panel.querySelector(".rp_dd_search");
+            this.list = this.panel.querySelector(".rp_dd_list");
+            document.body.appendChild(this.panel);
+
+            /* trigger */
+            this.trigger.addEventListener("click", function () { self.isOpen() ? self.close() : self.open(); });
+            this.trigger.addEventListener("keydown", function (e) {
+              if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                if (!self.isOpen()) self.open();
+              }
+            });
+            if (label) {
+              label.addEventListener("click", function (e) { e.preventDefault(); self.trigger.focus(); });
+            }
+
+            /* panel */
+            this.list.addEventListener("click", function (e) {
+              var li = e.target.closest(".rp_dd_item");
+              if (li && !li.classList.contains("is_disabled")) self.choose(+li.getAttribute("data-index"));
+            });
+            this.list.addEventListener("mousemove", function (e) {
+              var li = e.target.closest(".rp_dd_item");
+              if (!li || li.classList.contains("is_disabled")) return;
+              for (var i = 0; i < self.items.length; i++) {
+                if (self.items[i].el === li) { if (i !== self.focus) self.setFocus(i, false); break; }
+              }
+            });
+            this.search.addEventListener("input", function () {
+              self.query = self.search.value;
+              self.render();
+              self.place();
+            });
+            this.panel.addEventListener("keydown", function (e) { self.onKey(e); });
+
+            /* keep in sync with whatever else touches the native select */
+            select.addEventListener("change", function () { self.schedule(); });
+            Object.defineProperty(select, "value", {
+              configurable: true,
+              get: function () { return valueDesc.get.call(select); },
+              set: function (v) { valueDesc.set.call(select, v); self.schedule(); }
+            });
+            Object.defineProperty(select, "selectedIndex", {
+              configurable: true,
+              get: function () { return indexDesc.get.call(select); },
+              set: function (v) { indexDesc.set.call(select, v); self.schedule(); }
+            });
+            new MutationObserver(function () { self.schedule(); }).observe(select, {
+              childList: true, subtree: true, characterData: true, attributes: true,
+              attributeFilter: ["style", "disabled", "hidden", "selected", "label"]
+            });
+
+            this.sync();
+          }
+
+          Dropdown.prototype.isOpen = function () { return current === this; };
+
+          Dropdown.prototype.schedule = function () {
+            var self = this;
+            if (this.raf) return;
+            this.raf = requestAnimationFrame(function () {
+              self.raf = 0;
+              self.sync();
+              if (self.isOpen()) {
+                var top = self.list.scrollTop;
+                self.render(true);
+                self.list.scrollTop = top;
+                self.place();
+              }
+            });
+          };
+
+          Dropdown.prototype.sync = function () {
+            var sel = this.select;
+            var o = sel.options[indexDesc.get.call(sel)];
+            var text = o ? clean(o.textContent) : "";
+            this.valueEl.innerHTML = "";
+            if (!text) {
+              this.valueEl.appendChild(el("span", "rp_dd_t rp_dd_ph", "Select…"));
+            } else {
+              var p = split(text);
+              this.valueEl.appendChild(el("span", "rp_dd_t", p.title));
+              if (p.meta) this.valueEl.appendChild(el("span", "rp_dd_m", p.meta));
+            }
+            if (this.iconEl) {
+              this.iconEl.className = "rp_dd_ic " + (text ? iconFor(o, text) : "fas fa-layer-group");
+            }
+            this.trigger.disabled = sel.disabled;
+          };
+
+          Dropdown.prototype.countVisible = function () {
+            var n = 0, opts = this.select.options;
+            for (var i = 0; i < opts.length; i++) {
+              if (opts[i].style.display !== "none" && !opts[i].hidden) n++;
+            }
+            return n;
+          };
+
+          Dropdown.prototype.render = function (keepFocus) {
+            var sel = this.select, q = this.query.toLowerCase(), list = this.list;
+            var selected = indexDesc.get.call(sel), group = "", shown = 0;
+            var prevFocus = this.focus >= 0 && this.items[this.focus] ? this.items[this.focus].index : -1;
+
+            list.innerHTML = "";
+            this.items = [];
+
+            for (var i = 0; i < sel.options.length; i++) {
+              var o = sel.options[i];
+              if (o.style.display === "none" || o.hidden) continue;
+              var text = clean(o.textContent);
+              if (q && text.toLowerCase().indexOf(q) === -1) continue;
+
+              var g = o.parentNode && o.parentNode.tagName === "OPTGROUP" ? o.parentNode.label : "";
+              if (g && g !== group) list.appendChild(el("li", "rp_dd_group", g));
+              group = g;
+
+              var li = el("li", "rp_dd_item" + (i === selected ? " is_selected" : "") + (o.disabled ? " is_disabled" : ""));
+              li.setAttribute("role", "option");
+              li.setAttribute("aria-selected", i === selected ? "true" : "false");
+              li.setAttribute("data-index", i);
+              li.style.setProperty("--i", Math.min(shown, 12));
+
+              if (this.icons) li.appendChild(el("i", "rp_dd_ic " + iconFor(o, text)));
+              var parts = split(text), body = el("span", "rp_dd_body");
+              body.appendChild(el("span", "rp_dd_it", parts.title));
+              if (parts.meta) body.appendChild(el("span", "rp_dd_im", parts.meta));
+              li.appendChild(body);
+              li.insertAdjacentHTML("beforeend", CHECK);
+
+              list.appendChild(li);
+              this.items.push({ el: li, index: i, disabled: o.disabled });
+              shown++;
+            }
+
+            if (!shown) { list.appendChild(el("li", "rp_dd_empty", "No results found")); this.focus = -1; return; }
+
+            var f = -1, want = keepFocus ? prevFocus : selected;
+            for (var k = 0; k < this.items.length; k++) { if (this.items[k].index === want) { f = k; break; } }
+            if (f < 0) { for (var j = 0; j < this.items.length; j++) { if (!this.items[j].disabled) { f = j; break; } } }
+            this.focus = -1;
+            this.setFocus(f, false);
+          };
+
+          Dropdown.prototype.setFocus = function (idx, scroll) {
+            if (this.focus >= 0 && this.items[this.focus]) this.items[this.focus].el.classList.remove("is_focus");
+            this.focus = idx;
+            if (idx < 0 || !this.items[idx]) return;
+            var li = this.items[idx].el, list = this.list;
+            li.classList.add("is_focus");
+            if (scroll === "center") {
+              list.scrollTop = li.offsetTop - (list.clientHeight - li.offsetHeight) / 2;
+            } else if (scroll) {
+              if (li.offsetTop < list.scrollTop + 4) list.scrollTop = li.offsetTop - 4;
+              else if (li.offsetTop + li.offsetHeight > list.scrollTop + list.clientHeight - 4)
+                list.scrollTop = li.offsetTop + li.offsetHeight - list.clientHeight + 4;
+            }
+          };
+
+          Dropdown.prototype.move = function (dir) {
+            var n = this.focus;
+            do { n += dir; } while (this.items[n] && this.items[n].disabled);
+            if (this.items[n]) this.setFocus(n, true);
+          };
+
+          Dropdown.prototype.onKey = function (e) {
+            if (e.key === "Escape") { e.preventDefault(); this.close(); this.trigger.focus(); }
+            else if (e.key === "ArrowDown") { e.preventDefault(); this.move(1); }
+            else if (e.key === "ArrowUp") { e.preventDefault(); this.move(-1); }
+            else if (e.key === "Enter") {
+              e.preventDefault();
+              if (this.items[this.focus]) this.choose(this.items[this.focus].index);
+            }
+            else if (e.key === "Tab") { this.close(); }
+          };
+
+          Dropdown.prototype.place = function () {
+            var p = this.panel, list = this.list;
+            var r = this.trigger.getBoundingClientRect(), vh = window.innerHeight, vw = window.innerWidth;
+            if (r.bottom < 0 || r.top > vh) { this.close(); return; }
+
+            var chrome = this.searchWrap.style.display === "none" ? 2 : 54;
+            var below = vh - r.bottom - 14, above = r.top - 14;
+            var want = Math.min(list.scrollHeight, 420) + chrome;
+            var up = below < want && above > below;
+            var avail = up ? above : below;
+
+            list.style.maxHeight = Math.max(160, Math.min(420, avail - chrome - 6)) + "px";
+            p.style.width = r.width + "px";
+            p.style.left = Math.max(8, Math.min(r.left, vw - r.width - 8)) + "px";
+            if (up) { p.style.top = "auto"; p.style.bottom = (vh - r.top + 6) + "px"; }
+            else { p.style.bottom = "auto"; p.style.top = (r.bottom + 6) + "px"; }
+            p.classList.toggle("is_up", up);
+          };
+
+          Dropdown.prototype.open = function () {
+            var self = this;
+            if (this.trigger.disabled) return;
+            if (current && current !== this) current.close();
+
+            this.query = "";
+            this.search.value = "";
+            this.searchWrap.style.display = this.countVisible() > 8 ? "" : "none";
+            this.render();
+
+            current = this;
+            this.wrap.classList.add("is_open");
+            this.trigger.setAttribute("aria-expanded", "true");
+            this.panel.classList.add("is_open", "is_enter");
+            this.place();
+            this.setFocus(this.focus, "center");
+
+            if (!phone.matches && this.searchWrap.style.display !== "none") this.search.focus({ preventScroll: true });
+            else this.list.focus({ preventScroll: true });
+
+            setTimeout(function () { self.panel.classList.remove("is_enter"); }, 500);
+          };
+
+          Dropdown.prototype.close = function () {
+            this.panel.classList.remove("is_open");
+            this.wrap.classList.remove("is_open");
+            this.trigger.setAttribute("aria-expanded", "false");
+            if (current === this) {
+              current = null;
+            }
+          };
+
+          Dropdown.prototype.choose = function (idx) {
+            var sel = this.select, changed = indexDesc.get.call(sel) !== idx;
+            if (changed) {
+              indexDesc.set.call(sel, idx);
+              sel.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+            this.sync();
+            this.close();
+            this.trigger.focus({ preventScroll: true });
+          };
+
+          /* one set of global listeners */
+          function outside(e) {
+            if (!current) return;
+            if (current.panel.contains(e.target) || current.trigger.contains(e.target)) return;
+            current.close();
+          }
+          document.addEventListener("mousedown", outside);
+          document.addEventListener("touchstart", outside, { passive: true });
+
+          var ticking = false;
+          function reposition(e) {
+            if (!current || ticking) return;
+            if (e && e.target && current.panel.contains(e.target)) return;
+            ticking = true;
+            requestAnimationFrame(function () { ticking = false; if (current) current.place(); });
+          }
+          window.addEventListener("resize", reposition);
+          window.addEventListener("scroll", reposition, true);
+
+          var selects = document.querySelectorAll("select[data-rp-select]");
+          for (var s = 0; s < selects.length; s++) new Dropdown(selects[s]);
+        })();
+      </script>
+
+      <script>
+        /* platform tiles: stagger in, collapse bar, selected-name label */
+        (function () {
+          var wrap = document.getElementById("categoryFIlterWraper");
+          var box = document.getElementById("npPlatforms");
+          var bar = document.getElementById("npPlatformBar");
+          var label = document.getElementById("npPlatformLabel");
+          if (!wrap) return;
+
+          var tiles = wrap.querySelectorAll(".btn_filter");
+          for (var i = 0; i < tiles.length; i++) tiles[i].style.setProperty("--i", i);
+
+          wrap.addEventListener("click", function (e) {
+            var b = e.target.closest(".btn_filter");
+            if (b && label) label.textContent = b.getAttribute("data-label") || "All platforms";
+          });
+
+          if (bar && box) {
+            bar.addEventListener("click", function () {
+              var collapsed = box.classList.toggle("is_collapsed");
+              bar.setAttribute("aria-expanded", collapsed ? "false" : "true");
+            });
+          }
+        })();
+      </script>
 
       <script>
         /* platform filter: the options already exist in the category select,
