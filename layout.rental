@@ -1298,7 +1298,7 @@ a.balance {
 }
 
 /* explicit hooks used by the sidebar partial */
-#main_container.header_toggling { min-height: 100vh; }
+
 #rpSidebarMenu { list-style: none; }
 #avatar1,
 #avatar2,
