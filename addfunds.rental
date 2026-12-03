@@ -1,220 +1,576 @@
-
 <div class="main_container" id="main_container">
   <div class="content_area">
-    <div class="content">
-      <div class="row">
-        <div class="col-md-12">
-          <div class="card card_v2 mb-5">
-            <div class="card-body">[addfunds.content.top]</div>
+    <div class="content addfunds_page">
+
+      <!-- ===================================================================
+           ADD FUNDS · page styles
+           Global shell / forms / cards / tables come from layout.rental.
+           Everything below is scoped to .addfunds_page.
+           ==================================================================== -->
+      <style>
+        /* ---- 1. page head --------------------------------------------------- */
+        .addfunds_page .af_head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--s-3);
+          margin-bottom: var(--s-4);
+        }
+        .addfunds_page .af_head_title {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          min-width: 0;
+        }
+        .addfunds_page .af_head_title .af_icon {
+          display: grid;
+          place-items: center;
+          flex: 0 0 auto;
+          width: 42px;
+          height: 42px;
+          border-radius: var(--radius-sm);
+          background: var(--brand-gradient-fallback);
+          background: var(--brand-gradient);
+          color: #fff;
+          font-size: 16px;
+        }
+        .addfunds_page .af_head_title h1 {
+          margin: 0;
+          font-size: var(--fs-xl);
+          font-weight: 700;
+          color: var(--text-strong);
+          line-height: 1.2;
+        }
+        .addfunds_page .af_head_title p {
+          margin: 2px 0 0;
+          color: var(--text-muted);
+          font-size: var(--fs-sm);
+        }
+        .addfunds_page .af_balance {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 8px 14px;
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-pill);
+          font-size: var(--fs-sm);
+          font-weight: 600;
+          color: var(--text-muted);
+          white-space: nowrap;
+        }
+        .addfunds_page .af_balance b { color: var(--brand-700); font-size: var(--fs-md); }
+        .nightmode .addfunds_page .af_head_title h1 { color: var(--text); }
+        .nightmode .addfunds_page .af_balance { background: var(--surface-muted); border-color: var(--border-strong); }
+        .nightmode .addfunds_page .af_balance b { color: var(--brand-100); }
+
+        /* ---- 2. layout ------------------------------------------------------ */
+        .addfunds_page .af_grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+          gap: var(--s-4);
+          align-items: start;
+        }
+        .addfunds_page .af_card {
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          box-shadow: var(--shadow-xs);
+          overflow: hidden;
+        }
+        .addfunds_page .af_card_body { padding: 18px; }
+        .addfunds_page .af_card_head {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 14px 18px;
+          border-bottom: 1px solid var(--border);
+          background: var(--surface-sunken);
+        }
+        .addfunds_page .af_card_head i {
+          display: grid;
+          place-items: center;
+          width: 30px;
+          height: 30px;
+          border-radius: var(--radius-sm);
+          background: var(--brand-gradient-fallback);
+          background: var(--brand-gradient);
+          color: #fff;
+          font-size: 13px;
+        }
+        .addfunds_page .af_card_head h3 {
+          margin: 0;
+          font-size: var(--fs-md);
+          font-weight: 700;
+          color: var(--text-strong);
+        }
+        .nightmode .addfunds_page .af_card { background: var(--surface-muted); border-color: var(--border-strong); }
+        .nightmode .addfunds_page .af_card_head { background: var(--surface-night-4); border-color: var(--border-strong); }
+        .nightmode .addfunds_page .af_card_head h3 { color: var(--text); }
+
+        /* ---- 3. tabs -------------------------------------------------------- */
+        .addfunds_page .af_tabs {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          margin-bottom: var(--s-4);
+          padding: 4px;
+          background: var(--surface-muted);
+          border: 1px solid var(--border);
+          border-radius: var(--radius);
+        }
+        .addfunds_page .af_tabs .nav-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
+          padding: 9px 16px;
+          border: 1px solid transparent;
+          border-radius: var(--radius-sm);
+          background: transparent;
+          color: var(--text-muted);
+          font-size: var(--fs-sm);
+          font-weight: 600;
+          cursor: pointer;
+        }
+        .addfunds_page .af_tabs .nav-link:hover { background: var(--brand-50); color: var(--brand-800); }
+        .addfunds_page .af_tabs .nav-link.active {
+          background: var(--surface);
+          border-color: var(--border);
+          color: var(--brand-800);
+          box-shadow: var(--shadow-xs);
+        }
+        .nightmode .addfunds_page .af_tabs { background: var(--surface-inset); border-color: var(--border-strong); }
+        .nightmode .addfunds_page .af_tabs .nav-link { color: var(--text-muted); }
+        .nightmode .addfunds_page .af_tabs .nav-link.active {
+          background: var(--surface-night-4);
+          border-color: var(--border-strong);
+          color: var(--brand-100);
+        }
+
+        /* ---- 4. payment method blocks --------------------------------------- */
+        .addfunds_page #payment_type {
+          height: 46px;
+          font-weight: 600;
+        }
+        /* gateway logo / QR the panel injects */
+        .addfunds_page #image_areaa {
+          margin-bottom: var(--s-4);
+          padding: 12px;
+          background: var(--surface-sunken);
+          border: 1px dashed var(--border-strong);
+          border-radius: var(--radius-sm);
+          text-align: center;
+        }
+        .addfunds_page #image_areaa img {
+          display: inline-block;
+          max-width: 100%;
+          max-height: 220px;
+          object-fit: contain;
+          border-radius: var(--radius-xs);
+        }
+        .addfunds_page #instruction_div #instructions {
+          padding: 12px 14px;
+          background: var(--surface-sunken);
+          border: 1px dashed var(--border-strong);
+          border-radius: var(--radius-sm);
+          color: var(--text-muted);
+          font-size: var(--fs-sm);
+          line-height: 1.6;
+          word-break: break-word;
+        }
+        .addfunds_page #instruction_div #instructions:empty { display: none; }
+        .addfunds_page #amount {
+          font-size: var(--fs-md);
+          font-weight: 700;
+        }
+        .addfunds_page .af_check {
+          display: flex;
+          align-items: flex-start;
+          gap: 9px;
+          margin: var(--s-3) 0;
+          padding: 10px 12px;
+          background: var(--surface-sunken);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-sm);
+          color: var(--text-muted);
+          font-size: var(--fs-sm);
+          line-height: 1.5;
+          cursor: pointer;
+        }
+        .addfunds_page .af_check input {
+          flex: 0 0 auto;
+          width: 17px;
+          height: 17px;
+          margin: 2px 0 0;
+          accent-color: var(--brand-700);
+        }
+        .addfunds_page .af_check a { color: var(--brand-700); font-weight: 600; }
+
+        /* amount quick-pick chips */
+        .addfunds_page .af_quick {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin: -4px 0 var(--s-3);
+        }
+        .addfunds_page .af_quick button {
+          padding: 6px 14px;
+          background: var(--brand-50);
+          border: 1px solid var(--brand-200);
+          border-radius: var(--radius-pill);
+          color: var(--brand-800);
+          font-size: var(--fs-xs);
+          font-weight: 700;
+          cursor: pointer;
+          transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+        }
+        .addfunds_page .af_quick button:hover {
+          background: var(--brand-gradient-fallback);
+          background: var(--brand-gradient);
+          border-color: transparent;
+          color: #fff;
+        }
+        .nightmode .addfunds_page .af_quick button { background: var(--surface-inset); border-color: var(--border-strong); color: var(--brand-100); }
+
+        /* submit */
+        .addfunds_page .af_submit {
+          display: flex;
+          align-items: center;
+          gap: var(--s-3);
+          margin-top: var(--s-4);
+          padding-top: var(--s-4);
+          border-top: 1px solid var(--border);
+        }
+        .addfunds_page .af_submit .btn {
+          flex: 1 1 auto;
+          padding: 12px 22px;
+          font-size: var(--fs-md);
+        }
+        .addfunds_page .af_submit .af_secure {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          flex: 0 0 auto;
+          color: var(--text-muted);
+          font-size: var(--fs-xs);
+          white-space: nowrap;
+        }
+        .addfunds_page .af_submit .af_secure i { color: var(--brand-600); }
+
+        /* ---- 5. history table ----------------------------------------------- */
+        .addfunds_page .af_history { padding: 4px; }
+        .addfunds_page .af_history .table { margin: 0; }
+        .addfunds_page .af_history .table > thead > tr > th {
+          padding: 11px 12px;
+          background: var(--surface-sunken);
+          border-bottom: 1px solid var(--border);
+          color: var(--text-muted);
+          font-size: var(--fs-xs);
+          font-weight: 700;
+          letter-spacing: .05em;
+          text-transform: uppercase;
+          white-space: nowrap;
+        }
+        .addfunds_page .af_history .table > tbody > tr > td {
+          padding: 11px 12px;
+          border-bottom: 1px solid var(--border);
+          color: var(--text);
+          font-size: var(--fs-sm);
+          vertical-align: middle;
+        }
+        .addfunds_page .af_history .table > tbody > tr:last-child > td { border-bottom: 0; }
+        .addfunds_page .af_history .table > tbody > tr:hover > td { background: var(--surface-sunken); }
+        .nightmode .addfunds_page .af_history .table > thead > tr > th { background: var(--surface-night-4); border-color: var(--border-strong); }
+        .nightmode .addfunds_page .af_history .table > tbody > tr > td { border-color: var(--border-strong); color: var(--text); }
+
+        /* ---- 6. how-to card ------------------------------------------------- */
+        .addfunds_page .af_how .af_how_title {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-bottom: var(--s-3);
+        }
+        .addfunds_page .af_how .af_how_title .icon {
+          display: grid;
+          place-items: center;
+          flex: 0 0 auto;
+          width: 38px;
+          height: 38px;
+          border-radius: var(--radius-sm);
+          background: var(--surface-muted);
+          color: var(--brand-700);
+          font-size: 15px;
+        }
+        .addfunds_page .af_how .af_how_title .name {
+          font-size: var(--fs-md);
+          font-weight: 700;
+          color: var(--text-strong);
+        }
+        .addfunds_page .af_how .video-container {
+          position: relative;
+          overflow: hidden;
+          padding-top: 56.25%;
+          border-radius: var(--radius);
+          background: var(--surface-sunken);
+          border: 1px solid var(--border);
+        }
+        .addfunds_page .af_how .video-container iframe {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          border: 0;
+        }
+        .addfunds_page .af_steps {
+          margin: var(--s-4) 0 0;
+          padding: 0;
+          list-style: none;
+          counter-reset: af-step;
+        }
+        .addfunds_page .af_steps li {
+          position: relative;
+          display: flex;
+          gap: 10px;
+          padding: 9px 0;
+          border-bottom: 1px solid var(--border);
+          color: var(--text-muted);
+          font-size: var(--fs-sm);
+          line-height: 1.55;
+        }
+        .addfunds_page .af_steps li:last-child { border-bottom: 0; }
+        .addfunds_page .af_steps li::before {
+          counter-increment: af-step;
+          content: counter(af-step);
+          display: grid;
+          place-items: center;
+          flex: 0 0 auto;
+          width: 20px;
+          height: 20px;
+          margin-top: 2px;
+          border-radius: 50%;
+          background: var(--brand-50);
+          color: var(--brand-800);
+          font-size: 11px;
+          font-weight: 800;
+        }
+        .addfunds_page .af_steps li b { color: var(--text); font-weight: 600; }
+        .nightmode .addfunds_page .af_how .af_how_title .name { color: var(--text); }
+        .nightmode .addfunds_page .af_how .af_how_title .icon { background: var(--surface-inset); color: var(--brand-100); }
+        .nightmode .addfunds_page .af_steps li { border-color: var(--border-strong); }
+
+        /* ---- 7. responsive -------------------------------------------------- */
+        @media (max-width: 992px) {
+          .addfunds_page .af_grid { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 768px) {
+          .addfunds_page .af_card_body { padding: 14px; }
+          .addfunds_page .af_submit { flex-direction: column; align-items: stretch; }
+          .addfunds_page .af_submit .af_secure { justify-content: center; }
+          .addfunds_page .af_head_title h1 { font-size: var(--fs-lg); }
+        }
+        @media (max-width: 576px) {
+          .addfunds_page .af_tabs { flex-wrap: nowrap; overflow-x: auto; }
+          .addfunds_page .af_tabs .nav-link { white-space: nowrap; }
+          .addfunds_page .af_head { flex-direction: column; align-items: flex-start; }
+        }
+      </style>
+
+      <!-- ================================================================== -->
+      <!--  1. PAGE HEAD                                                      -->
+      <!-- ================================================================== -->
+      <div class="af_head">
+        <div class="af_head_title">
+          <div class="af_icon"><i class="fas fa-wallet"></i></div>
+          <div>
+            <h1>Add funds</h1>
+            <p>Top up your balance — pick a method, pay, then submit the details.</p>
           </div>
         </div>
+        <span class="af_balance">
+          <i class="fas fa-coins"></i> Balance
+          <b>[panel.currency.symbol][user.available_funds]</b>
+        </span>
       </div>
 
-      <!-- page and other top info -->
+      <!-- panel's own top content stays untouched -->
+      <div class="card card_v2 mb-4">
+        <div class="card-body">[addfunds.content.top]</div>
+      </div>
+
       <div class="page_top_info" id="page_top_info"></div>
 
-      <div class="def_wraper">
-        <div class="container-fluid">
-          <div class="row">
-            <div class="col-md-6">
-              <div class="card card_v2">
-                <div class="card-body">
-                  <div id="newOrderTabsWrap">
-                    <ul
-                      class="nav nav-pills tab_btn_wrap mb-3"
-                      id="pills-tab"
-                      role="tablist"
-                    >
-                      <li class="nav-item active" role="presentation">
-                        <button
-                          class="nav-link active"
-                          id="pills-order-tab"
-                          data-toggle="pill"
-                          href="#pills-order"
-                          type="button"
-                          role="tab"
-                          aria-controls="pills-order"
-                          aria-selected="false"
-                        >
-                          <i class="far fa-credit-card"></i> Add Fund
-                        </button>
-                      </li>
-                      <li class="nav-item active" role="presentation">
-                        <button
-                          class="nav-link"
-                          id="pills-favorite-tab"
-                          data-toggle="pill"
-                          href="#pills-favorite"
-                        >
-                          <i class="fas fa-redo-alt"></i> Fund History
-                        </button>
-                      </li>
-                    </ul>
+      <!-- ================================================================== -->
+      <!--  2. FORM + HOW-TO                                                  -->
+      <!-- ================================================================== -->
+      <div class="af_grid">
+
+        <!-- ---------------- payment card ---------------- -->
+        <div class="af_card">
+          <div class="af_card_head">
+            <i class="fas fa-credit-card"></i>
+            <h3>Payment</h3>
+          </div>
+          <div class="af_card_body" id="newOrderTabsWrap">
+
+            <ul class="nav nav-pills af_tabs" id="pills-tab" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="pills-order-tab" data-toggle="pill" data-target="#pills-order"
+                  type="button" role="tab" aria-controls="pills-order" aria-selected="true">
+                  <i class="far fa-credit-card"></i> Add fund
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-favorite-tab" data-toggle="pill" data-target="#pills-favorite"
+                  type="button" role="tab" aria-controls="pills-favorite" aria-selected="false">
+                  <i class="fas fa-history"></i> Fund history
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content" id="pills-tabContent">
+              <div class="tab-pane fade active show" id="pills-order" role="tabpanel"
+                aria-labelledby="pills-order-tab">
+
+                [error_message]
+
+                <form method="post" action="" data-parsley-validate id="demo-form2" novalidate>
+                  <div class="form-group">
+                    <label class="control-label" for="payment_type">[add_funds.form.method]</label>
+                    <select name="payment_type" id="payment_type" class="form-control custom-select">
+                      [add_funds.form.method.list]
+                    </select>
+                    <p class="help-block help-block-error"></p>
                   </div>
-                  <div class="tab-content tab_wrap" id="pills-tabContent">
-                    <div
-                      class="tab-pane fade active show in"
-                      id="pills-order"
-                      role="tabpanel"
-                      aria-labelledby="pills-order-tab"
-                    >
-                      [error_message]
-                      <form
-                        method="post"
-                        action=""
-                        data-parsley-validate=""
-                        id="demo-form2"
-                        novalidate=""
-                      >
-                        <div class="form-group">
-                          <label class="control-label" for="payment_type">
-                            [add_funds.form.method]
-                          </label>
-                          <select
-                            name="payment_type"
-                            id="payment_type"
-                            class="form-control"
-                          >
-                            [add_funds.form.method.list]
-                          </select>
-                          <p class="help-block help-block-error"></p>
-                        </div>
 
-                        <div
-                          class="form-group row"
-                          id="image_areaa"
-                          style="display: none"
-                        >
-                          <div class="col-md-12">
-                            <img
-                              src=""
-                              id="iiimaaageID"
-                              class="img-fluid"
-                              style="max-width: 100%"
-                            />
-                          </div>
-                        </div>
-
-                        <div
-                          class="form-group"
-                          id="instruction_div"
-                          style="display: none"
-                        >
-                          <label
-                            class="control-label"
-                            for="instructions"
-                          ></label>
-                          <div
-                            class="panel-body border-solid border-rounded"
-                            id="instructions"
-                          ></div>
-                        </div>
-
-                        <div
-                          class="form-group"
-                          id="transaction_area"
-                          style="display: none"
-                        >
-                          <label
-                            class="control-label"
-                            id="transaction_id_dvi"
-                            for="transaction_id"
-                          ></label>
-                          <input
-                            class="form-control"
-                            name="transaction_id"
-                            id="transaction_id"
-                            type="text"
-                          />
-                          <p class="help-block help-block-error"></p>
-                        </div>
-
-                        <div class="form-group">
-                          <label
-                            class="control-label"
-                            id="amount_id_dvi"
-                            for="amount"
-                          ></label>
-                          <input
-                            class="form-control"
-                            name="amount"
-                            id="amount"
-                            required
-                            type="text"
-                          />
-                          <p class="help-block help-block-error"></p>
-                        </div>
-
-                        <div class="form-group">
-                          <label
-                            ><input type="checkbox" name="checkbox" />
-                            [add_funds.form.charge_back_text]
-                          </label>
-                        </div>
-
-                        [panel.csrf_protection]
-                        <button type="submit" class="btn btn-default">
-                          [add_funds.form.pay_button]
-                        </button>
-                      </form>
-                    </div>
-                    <div
-                      class="tab-pane fade in"
-                      id="pills-favorite"
-                      role="tabpanel"
-                      aria-labelledby="pills-favorite-tab"
-                    >
-                      <div class="table-responsive addfund_responsive">
-                        <table class="table">
-                          <thead>
-                            <tr>
-                            <th>[payments.table.id]</th>
-                                            <th>Payment Name</th>
-                                            <th>[payments.table.old_payments]</th>
-                                            <th>[panel.currency.symbol] [payments.table.amount]</th>
-                                            <th>[payments.table.Date]</th>
-                       
-                            </tr>
-                          </thead>
-                          <tbody>
-                            [template.payments.table.items]
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
+                  <div class="form-group" id="image_areaa" style="display: none">
+                    <img src="" id="iiimaaageID" class="img-fluid" alt="Payment instructions" />
                   </div>
+
+                  <div class="form-group" id="instruction_div" style="display: none">
+                    <label class="control-label" for="instructions"></label>
+                    <div class="panel-body" id="instructions"></div>
+                  </div>
+
+                  <div class="form-group" id="transaction_area" style="display: none">
+                    <label class="control-label" id="transaction_id_dvi" for="transaction_id"></label>
+                    <input class="form-control" name="transaction_id" id="transaction_id" type="text" />
+                    <p class="help-block help-block-error"></p>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="control-label" id="amount_id_dvi" for="amount"></label>
+                    <input class="form-control" name="amount" id="amount" type="text" required
+                      placeholder="Enter amount" inputmode="decimal" />
+                    <p class="help-block help-block-error"></p>
+                  </div>
+
+                  <!-- quick amounts: they only fill #amount, nothing else -->
+                  <div class="af_quick" id="afQuickAmounts">
+                    <button type="button" data-amount="5">+ [panel.currency.symbol]5</button>
+                    <button type="button" data-amount="10">+ [panel.currency.symbol]10</button>
+                    <button type="button" data-amount="25">+ [panel.currency.symbol]25</button>
+                    <button type="button" data-amount="50">+ [panel.currency.symbol]50</button>
+                    <button type="button" data-amount="100">+ [panel.currency.symbol]100</button>
+                  </div>
+
+                  <label class="af_check" style="display: block">
+                    <input type="checkbox" name="checkbox" />
+                    <span>[add_funds.form.charge_back_text]</span>
+                  </label>
+
+                  [panel.csrf_protection]
+
+                  <div class="af_submit">
+                    <button type="submit" class="btn btn-primary">
+                      <i class="fas fa-arrow-circle-up"></i> [add_funds.form.pay_button]
+                    </button>
+                    <span class="af_secure"><i class="fas fa-lock"></i> Secure payment</span>
+                  </div>
+                </form>
+              </div>
+
+              <!-- ---------------- fund history ---------------- -->
+              <div class="tab-pane fade" id="pills-favorite" role="tabpanel" aria-labelledby="pills-favorite-tab">
+                <div class="table-responsive addfund_responsive af_history">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>[payments.table.id]</th>
+                        <th>Payment name</th>
+                        <th>[payments.table.old_payments]</th>
+                        <th>[panel.currency.symbol] [payments.table.amount]</th>
+                        <th>[payments.table.Date]</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      [template.payments.table.items]
+                    </tbody>
+                  </table>
                 </div>
               </div>
             </div>
-            <div class="col-md-6">
-              <div class="card card_v2">
-                <div class="card-body">
-                  <div id="def_side_title">
-                    <div class="icon">
-                      <i class="far fa-landmark"></i>
-                    </div>
-                    <div class="name">How To Add Funds</div>
-                  </div>
-                  <div class="video-container">
-        <iframe 
-            src="https://www.facebook.com/61570933605514/videos/9682414365124205" 
-            title="YouTube video player" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen>
-        </iframe>
-    </div>
+          </div>
+        </div>
+
+        <!-- ---------------- how to add funds ---------------- -->
+        <div class="af_card af_how">
+          <div class="af_card_head">
+            <i class="fas fa-circle-question"></i>
+            <h3>How to add funds</h3>
+          </div>
+          <div class="af_card_body">
+            <div id="def_side_title">
+              <div class="af_how_title">
+                <div class="icon"><i class="far fa-landmark"></i></div>
+                <div class="name">Watch the short guide</div>
+              </div>
             </div>
+
+            <div class="video-container">
+              <iframe
+                src="https://www.facebook.com/61570933605514/videos/9682414365124205"
+                title="How to add funds"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+
+            <ol class="af_steps">
+              <li><span>Pick a <b>payment method</b> from the dropdown and read the instructions shown.</span></li>
+              <li><span>Send the amount to the given <b>wallet / account</b> and keep the transaction ID.</span></li>
+              <li><span>Enter the <b>amount</b> and the <b>transaction ID</b>, then press the pay button.</span></li>
+              <li><span>Balance is added once the payment is confirmed — usually within minutes.</span></li>
+            </ol>
           </div>
         </div>
       </div>
 
-      <div class="row">
-        <div class="col-md-12">
-          <div class="card card_v2 mb-5">
-            <div class="card-body">[add_funds.content.bottom]</div>
-          </div>
-        </div>
+      <!-- panel content -->
+      <div class="card card_v2 mt-4">
+        <div class="card-body">[add_funds.content.bottom]</div>
       </div>
+
+      <!-- ================================================================== -->
+      <!--  SCRIPTS                                                           -->
+      <!-- ================================================================== -->
+      <script>
+        /* quick amount chips simply fill the amount field */
+        document.addEventListener("DOMContentLoaded", function () {
+          var wrap = document.getElementById("afQuickAmounts");
+          var amount = document.getElementById("amount");
+          if (!wrap || !amount) return;
+
+          wrap.addEventListener("click", function (e) {
+            var btn = e.target.closest("button[data-amount]");
+            if (!btn) return;
+            amount.value = btn.getAttribute("data-amount");
+            amount.dispatchEvent(new Event("input", { bubbles: true }));
+            amount.focus();
+          });
+        });
+      </script>
+
     </div>
   </div>
 </div>
