@@ -163,11 +163,13 @@
     }
     .fc_page .fc_stats span { color: var(--text-faint); font-size: var(--fs-xs); }
 
-    /* live order pill */
+    /* live order pill — four stacked rows that cross-fade every few seconds */
     .fc_page .fc_toast {
-      display: inline-flex;
+      position: relative;
+      display: flex;
       align-items: center;
       gap: 10px;
+      min-height: 42px;
       margin-top: 22px;
       padding: 9px 14px 9px 9px;
       background: var(--surface);
@@ -176,6 +178,12 @@
       box-shadow: var(--shadow-sm);
       font-size: var(--fs-xs);
       color: var(--text-muted);
+      overflow: hidden;
+    }
+    .fc_page .fc_toast .fc_live {
+      position: relative;
+      z-index: 2;
+      flex: 0 0 auto;
     }
     .fc_page .fc_toast .fc_live {
       display: inline-flex;
@@ -198,6 +206,53 @@
       animation: fc_pulse 1.6s infinite;
     }
     .fc_page .fc_toast strong { color: var(--text); font-weight: 600; }
+
+    /* the rotating part: one absolute row at a time */
+    .fc_page .fc_toast_track {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 18px;
+    }
+    .fc_page .fc_toast_line {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(7px);
+      transition: opacity .45s var(--ease), transform .45s var(--ease);
+      pointer-events: none;
+    }
+    .fc_page .fc_toast_line.is_on {
+      position: relative;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fc_page .fc_toast_line .fc_ago {
+      color: var(--text-faint);
+      font-size: 10.5px;
+    }
+    .fc_page .fc_toast_line .fc_plat_dot {
+      display: inline-grid;
+      place-items: center;
+      width: 16px;
+      height: 16px;
+      margin-right: 1px;
+      border-radius: 50%;
+      background: var(--surface-inset);
+      color: var(--brand-700);
+      font-size: 8px;
+    }
+    @media (max-width: 575.98px) {
+      .fc_page .fc_toast { font-size: 11px; gap: 8px; }
+      .fc_page .fc_toast_track { height: 16px; }
+      .fc_page .fc_toast_line { font-size: 11px; }
+      .fc_page .fc_toast_line .fc_ago { font-size: 10px; }
+      .fc_page .fc_toast_line .fc_plat_dot { width: 14px; height: 14px; font-size: 7px; }
+    }
     @keyframes fc_pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: .35; transform: scale(.75); }
@@ -1392,9 +1447,16 @@
             <div><b>42s</b><span>Avg. order start</span></div>
           </div>
 
-          <div class="fc_toast">
+          <!-- live order strip: rows are written by the script at the bottom -->
+          <div class="fc_toast" id="fcLive" aria-live="off">
             <span class="fc_live"><i></i>LIVE</span>
-            Someone ordered <strong>25K Spotify plays</strong> &nbsp;·&nbsp; 6s ago
+            <span class="fc_toast_track" id="fcLiveTrack">
+              <span class="fc_toast_line is_on">
+                <span class="fc_plat_dot"><i class="fab fa-spotify"></i></span>
+                Someone ordered <strong>25K Spotify plays</strong>
+                <span class="fc_ago">6s ago</span>
+              </span>
+            </span>
           </div>
         </div>
 
@@ -2278,6 +2340,46 @@
   <script>
     /* page interactions — vanilla, so they work with or without Bootstrap JS */
     (function () {
+      /* ---- live order strip -------------------------------------------
+         10 orders, one shown at a time, swapped every 3.2s. Uses the
+         .is_on class only, so it needs no animation library. */
+      (function () {
+        var track = document.getElementById("fcLiveTrack");
+        if (!track) return;
+
+        var orders = [
+          { icon: "fab fa-facebook-f", plat: "Facebook",  what: "5,000 page followers",  ago: "12s ago" },
+          { icon: "fab fa-tiktok",     plat: "TikTok",    what: "100K video views",      ago: "9s ago"  },
+          { icon: "fab fa-instagram",  plat: "Instagram", what: "2,500 followers",       ago: "24s ago" },
+          { icon: "fab fa-youtube",    plat: "YouTube",   what: "10K views + 4K watch hours", ago: "31s ago" },
+          { icon: "fab fa-instagram",  plat: "Instagram", what: "15K reel views",        ago: "45s ago" },
+          { icon: "fab fa-facebook-f", plat: "Facebook",  what: "1,200 post likes",      ago: "1m ago"  },
+          { icon: "fab fa-tiktok",     plat: "TikTok",    what: "3,000 followers",       ago: "2m ago"  },
+          { icon: "fab fa-spotify",    plat: "Spotify",   what: "25K plays",             ago: "3m ago"  },
+          { icon: "fab fa-twitter",    plat: "Twitter",   what: "800 retweets",          ago: "4m ago"  },
+          { icon: "fab fa-telegram-plane", plat: "Telegram", what: "5,000 channel members", ago: "6m ago" }
+        ];
+
+        /* build every row once; only .is_on moves */
+        track.innerHTML = "";
+        var lines = orders.map(function (o, i) {
+          var el = document.createElement("span");
+          el.className = "fc_toast_line" + (i === 0 ? " is_on" : "");
+          el.innerHTML =
+            '<span class="fc_plat_dot"><i class="' + o.icon + '"></i></span>' +
+            "Someone ordered <strong>" + o.what + "</strong>" +
+            '<span class="fc_ago">' + o.ago + "</span>";
+          track.appendChild(el);
+          return el;
+        });
+        var at = 0;
+        setInterval(function () {
+          lines[at].classList.remove("is_on");
+          at = (at + 1) % lines.length;
+          lines[at].classList.add("is_on");
+        }, 3200);
+      })();
+
       /* password peek */
       var peek = document.getElementById("fcPeek");
       var pw = document.getElementById("password");
